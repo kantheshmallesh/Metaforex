@@ -1,0 +1,410 @@
+:root {
+    --tv-bg: #050b14;
+    --tv-accent: #00f2fe;
+    --tv-green: #10b981;
+    --tv-red: #ef4444;
+}
+
+body.tv-mode {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background: var(--tv-bg);
+    color: #e2e8f0;
+    font-family: 'Inter', sans-serif;
+    height: 100vh;
+    width: 100vw;
+}
+
+.tv-dashboard {
+    position: relative;
+    height: 100vh;
+    width: 100vw;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.tv-bg-glow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 100vmax;
+    height: 100vmax;
+    background: radial-gradient(circle at center, rgba(45, 212, 191, 0.1) 0%, transparent 40%);
+    transform: translate(-50%, -50%);
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* Mega Header Stack */
+.tv-header-stack {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 2rem 4rem 1.5rem 4rem;
+    z-index: 10;
+}
+
+.tv-logo-mega {
+    display: flex;
+    align-items: center;
+    gap: 2.5rem;
+}
+
+.tv-icon-mega {
+    height: 90px;
+    object-fit: contain;
+    filter: drop-shadow(0 0 25px rgba(45, 212, 191, 0.7));
+}
+
+.tv-text-mega {
+    height: 60px;
+    object-fit: contain;
+}
+
+.tv-time-badge {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    color: var(--tv-green);
+    font-size: 1.8rem;
+    font-weight: 700;
+    background: rgba(16, 185, 129, 0.1);
+    padding: 1rem 2rem;
+    border-radius: 3rem;
+    border: 1px solid rgba(16, 185, 129, 0.3);
+    box-shadow: 0 0 25px rgba(16, 185, 129, 0.2);
+}
+
+/* Glass Panel Reusability */
+.glass-panel {
+    background: linear-gradient(145deg, rgba(20, 25, 35, 0.7), rgba(10, 15, 20, 0.8));
+    border: 1px solid rgba(45, 212, 191, 0.2);
+    border-radius: 24px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), inset 0 0 40px rgba(45, 212, 191, 0.05);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    overflow: hidden;
+}
+
+/* 3-Column Grid Layout */
+.tv-content-grid {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1.2fr 2fr 1.2fr;
+    gap: 2.5rem;
+    padding: 0 4rem 2rem 4rem;
+    z-index: 10;
+}
+
+/* Side Advertisement Billboards */
+.tv-side-ad {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.tv-ad-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 3rem;
+    height: 100%;
+    position: relative;
+    z-index: 2;
+}
+
+.tv-ad-radial-glow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle at center, rgba(45, 212, 191, 0.15) 0%, transparent 50%);
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+.tv-ad-hero-icon {
+    color: var(--tv-accent);
+    margin-bottom: 2.5rem;
+    filter: drop-shadow(0 0 20px rgba(45, 212, 191, 0.8));
+    position: relative;
+    z-index: 1;
+}
+
+.tv-ad-hero-title {
+    font-size: 3rem;
+    font-weight: 800;
+    margin-bottom: 2rem;
+    line-height: 1.2;
+    background: linear-gradient(135deg, #fff 0%, #a5b4fc 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    position: relative;
+    z-index: 1;
+}
+
+.tv-ad-hero-desc {
+    font-size: 1.5rem;
+    color: #cbd5e1;
+    line-height: 1.6;
+    position: relative;
+    z-index: 1;
+}
+
+/* Center Rates Board */
+.tv-center-rates {
+    display: flex;
+    flex-direction: column;
+    padding: 1rem 2rem;
+}
+
+.tv-table {
+    width: 100%;
+    border-collapse: collapse;
+    height: 100%;
+}
+
+.tv-table th {
+    text-align: left;
+    padding: 1rem 1.5rem;
+    font-size: 1.2rem;
+    color: #94a3b8;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+}
+
+.tv-table th.right-align,
+.tv-table td.right-align {
+    text-align: right;
+}
+
+.tv-table tr {
+    transition: all 0.3s ease;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.tv-table tr:hover {
+    background: rgba(45, 212, 191, 0.05);
+}
+
+.tv-table td {
+    padding: 1.2rem 1.5rem;
+    font-size: 2.2rem;
+    font-weight: 700;
+}
+
+.tv-currency-cell {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.tv-flag {
+    font-size: 3rem;
+    filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.8));
+}
+
+.tv-code {
+    color: #fff;
+    font-weight: 800;
+    font-size: 2rem;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+}
+
+.tv-currency-name {
+    font-size: 0.9rem;
+    color: #94a3b8;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.tv-buy-rate,
+.tv-sell-rate {
+    font-family: 'Inter', monospace;
+    text-shadow: 0 0 15px currentColor;
+}
+
+.tv-buy-rate {
+    color: var(--tv-green);
+}
+
+.tv-sell-rate {
+    color: #3b82f6;
+}
+
+/* Bottom Marketing Ticker */
+.tv-bottom-ticker {
+    height: 80px;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    background: rgba(10, 15, 20, 0.95);
+    border-top: 1px solid rgba(45, 212, 191, 0.3);
+    border-bottom: none;
+    border-left: none;
+    border-right: none;
+    border-radius: 0;
+    box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.5);
+    overflow: hidden;
+    white-space: nowrap;
+    position: relative;
+}
+
+.tv-bottom-ticker::before,
+.tv-bottom-ticker::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    width: 15rem;
+    height: 100%;
+    z-index: 2;
+}
+
+.tv-bottom-ticker::before {
+    left: 0;
+    background: linear-gradient(to right, rgba(5, 11, 20, 1), transparent);
+}
+
+.tv-bottom-ticker::after {
+    right: 0;
+    background: linear-gradient(to left, rgba(5, 11, 20, 1), transparent);
+}
+
+.tv-ticker-track {
+    display: flex;
+    gap: 2rem;
+    width: max-content;
+    animation: tv-ticker-scroll 45s linear infinite;
+    padding-left: 2rem;
+}
+
+.tv-ticker-text {
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: var(--tv-accent);
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    text-shadow: 0 0 15px rgba(0, 242, 254, 0.5);
+}
+
+@keyframes tv-ticker-scroll {
+    0% {
+        transform: translateX(0);
+    }
+
+    100% {
+        transform: translateX(calc(-50% - 1rem));
+    }
+}
+
+/* Hidden Settings Button */
+.tv-settings-btn {
+    position: absolute;
+    bottom: 100px;
+    right: 2rem;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: rgba(255, 255, 255, 0.3);
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    z-index: 100;
+}
+
+.tv-settings-btn:hover {
+    background: rgba(45, 212, 191, 0.2);
+    color: var(--tv-accent);
+    transform: rotate(90deg);
+}
+
+/* Settings Modal */
+.tv-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(10px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.tv-settings-modal {
+    width: 800px;
+    max-width: 90vw;
+    padding: 3rem;
+    position: relative;
+    border-radius: 24px;
+}
+
+.tv-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.tv-modal-header h3 {
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+.tv-close-btn {
+    background: none;
+    border: none;
+    color: #94a3b8;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.tv-close-btn:hover {
+    color: #fff;
+}
+
+.tv-currency-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1rem;
+    max-height: 50vh;
+    overflow-y: auto;
+    padding-right: 1rem;
+}
+
+.tv-currency-toggle {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 1rem 1.5rem;
+    border-radius: 12px;
+    color: #fff;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.tv-currency-toggle:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.tv-currency-toggle.active {
+    background: rgba(16, 185, 129, 0.15);
+    border-color: rgba(16, 185, 129, 0.5);
+    box-shadow: 0 0 15px rgba(16, 185, 129, 0.1);
+}

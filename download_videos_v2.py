@@ -5,7 +5,9 @@ target_dir = r"C:\Users\Kanthesh\Downloads\Images Meta\Videos"
 os.makedirs(target_dir, exist_ok=True)
 
 # Function to fetch Pexels videos directly via free API
-API_KEY = "563492ad6f91700001000001bc201eb94dd84f3eb5e03b715a31e1fc" # Public/Shared Pexels API Key
+API_KEY = os.getenv("PEXELS_API_KEY")
+if not API_KEY:
+    raise RuntimeError("Set PEXELS_API_KEY before running this downloader.")
 headers = {"Authorization": API_KEY}
 
 queries = [
