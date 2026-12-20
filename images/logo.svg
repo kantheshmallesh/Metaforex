@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="100%" height="100%">
+  <defs>
+    <!-- Cyan Neon Gradient for METAFOREX Text -->
+    <linearGradient id="cyanGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ccffff" />
+      <stop offset="30%" stop-color="#66ffd9" />
+      <stop offset="60%" stop-color="#00e6e6" />
+      <stop offset="100%" stop-color="#008080" />
+    </linearGradient>
+
+    <!-- Metallic Gold Gradient for Sphere and Arrow -->
+    <linearGradient id="goldGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fff5cc" />
+      <stop offset="25%" stop-color="#ffcc00" />
+      <stop offset="50%" stop-color="#b38600" />
+      <stop offset="75%" stop-color="#ffcc00" />
+      <stop offset="100%" stop-color="#4d3900" />
+    </linearGradient>
+
+    <!-- Metallic Silver/Blue Gradient for Outer Rings -->
+    <linearGradient id="silverGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#b3c6ff" />
+      <stop offset="25%" stop-color="#4d79ff" />
+      <stop offset="50%" stop-color="#002b80" />
+      <stop offset="75%" stop-color="#3366ff" />
+      <stop offset="100%" stop-color="#000d33" />
+    </linearGradient>
+
+    <!-- Drop Shadow / Glow Filters -->
+    <filter id="glowCyan" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="6" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <filter id="glowGold" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="4" result="blur" />
+      <feComponentTransfer in="blur" result="glow">
+        <feFuncA type="linear" slope="0.8" />
+      </feComponentTransfer>
+      <feMerge>
+        <feMergeNode in="glow" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <g transform="translate(400, 250)">
+    <!-- Outer Silver Rings -->
+    <circle cx="0" cy="0" r="160" fill="none" stroke="url(#silverGradient)" stroke-width="12" />
+    <circle cx="0" cy="0" r="145" fill="none" stroke="url(#silverGradient)" stroke-width="6" />
+    <circle cx="0" cy="0" r="130" fill="none" stroke="url(#silverGradient)" stroke-width="3" />
+    
+    <!-- Inner Dark Circle Backdrop -->
+    <circle cx="0" cy="0" r="125" fill="#050a1f" stroke="url(#goldGradient)" stroke-width="4" />
+
+    <!-- Gold Network/Sphere Lines -->
+    <path d="M -100 -75 Q 0 -130 100 -75 Q 70 0 100 75 Q 0 130 -100 75 Q -70 0 -100 -75" fill="none" stroke="url(#goldGradient)" stroke-width="8" stroke-linecap="round" />
+    <path d="M -75 -100 Q 0 -50 75 -100 M -75 100 Q 0 50 75 100" fill="none" stroke="url(#goldGradient)" stroke-width="6" stroke-linecap="round" />
+    <circle cx="0" cy="0" r="80" fill="none" stroke="url(#goldGradient)" stroke-width="4" />
+
+    <!-- Currency Symbols -->
+    <text x="-40" y="-30" font-family="Arial, sans-serif" font-weight="bold" font-size="48" fill="url(#goldGradient)" text-anchor="middle" filter="url(#glowGold)">$</text>
+    <text x="40" y="-10" font-family="Arial, sans-serif" font-weight="bold" font-size="48" fill="url(#goldGradient)" text-anchor="middle" filter="url(#glowGold)">€</text>
+    <text x="-30" y="50" font-family="Arial, sans-serif" font-weight="bold" font-size="48" fill="url(#goldGradient)" text-anchor="middle" filter="url(#glowGold)">¥</text>
+    <text x="30" y="70" font-family="Arial, sans-serif" font-weight="bold" font-size="48" fill="url(#goldGradient)" text-anchor="middle" filter="url(#glowGold)">£</text>
+
+    <!-- Upward Swooping Arrow -->
+    <path d="M -120 40 Q -50 120 70 20 L 140 -60 L 60 -50 L 90 -20 Q 0 60 -100 0 Z" fill="url(#goldGradient)" filter="url(#glowGold)" />
+  </g>
+
+  <!-- Typography -->
+  <!-- METAFOREX -->
+  <text x="400" y="500" font-family="'Arial Black', Impact, sans-serif" font-weight="900" font-size="88" fill="url(#cyanGradient)" text-anchor="middle" letter-spacing="4" filter="url(#glowCyan)" stroke="#00ffff" stroke-width="1">METAFOREX</text>
+  
+  <!-- Tagline -->
+  <text x="400" y="550" font-family="Arial, sans-serif" font-weight="bold" font-size="28" fill="#ccffff" text-anchor="middle" letter-spacing="6" opacity="0.8" filter="url(#glowCyan)">RBI Authorized FFMC</text>
+</svg>

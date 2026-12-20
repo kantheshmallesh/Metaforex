@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="100%" height="100%">
+  <defs>
+    <!-- Background filter for the dark glow -->
+    <rect id="bg" width="1200" height="300" fill="#020813" />
+
+    <!-- Main Cyan to Aquamarine Gradient for text -->
+    <linearGradient id="textGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fffbea" />      <!-- Top edge slightly off-white/yellowish -->
+      <stop offset="20%" stop-color="#ccffee" />     <!-- Soft mint/cyan -->
+      <stop offset="60%" stop-color="#00ffcc" />     <!-- Bright cyan -->
+      <stop offset="95%" stop-color="#00b3b3" />     <!-- Deep cyan/teal bottom -->
+      <stop offset="100%" stop-color="#006666" />
+    </linearGradient>
+
+    <!-- Glowing Drop Shadow Filter for Text -->
+    <filter id="glowCyan" x="-10%" y="-10%" width="120%" height="120%">
+      <feGaussianBlur stdDeviation="6" result="blur1" />
+      <feGaussianBlur stdDeviation="15" result="blur2" />
+      <feMerge>
+        <feMergeNode in="blur2" />
+        <feMergeNode in="blur1" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <!-- Tagline Glow -->
+    <filter id="glowTagline" x="-10%" y="-10%" width="120%" height="120%">
+       <feGaussianBlur stdDeviation="3" result="blur" />
+       <feMerge>
+         <feMergeNode in="blur" />
+         <feMergeNode in="SourceGraphic" />
+       </feMerge>
+    </filter>
+
+    <!-- Bottom Light Flare Gradient -->
+    <linearGradient id="flareGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0" />
+      <stop offset="40%" stop-color="#ccffff" stop-opacity="0.5" />
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="1" />
+      <stop offset="60%" stop-color="#ccffff" stop-opacity="0.5" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+
+  <!-- Solid Dark Background -->
+  <rect width="1200" height="300" fill="#000000" />
+  
+  <!-- Subtle background glow behind the text -->
+  <circle cx="600" cy="120" r="300" fill="#004d4d" opacity="0.4" filter="blur(60px)" />
+
+  <!-- Main METAFOREX Text -->
+  <g transform="translate(600, 150)">
+    <text 
+      font-family="Arial Black, Impact, sans-serif" 
+      font-weight="900" 
+      font-size="160" 
+      text-anchor="middle" 
+      fill="url(#textGradient)" 
+      filter="url(#glowCyan)"
+      letter-spacing="2">METAFOREX</text>
+  </g>
+
+  <!-- Thin Light Flare Lines Underneath Main Text -->
+  <rect x="150" y="240" width="900" height="2" fill="url(#flareGradient)" />
+  <rect x="250" y="239" width="700" height="4" fill="url(#flareGradient)" filter="blur(2px)" />
+
+  <!-- Tagline Text -->
+  <g transform="translate(600, 230)">
+    <!-- Dark shadow/outline for readability against the flare -->
+    <text 
+      font-family="Arial, Helvetica, sans-serif" 
+      font-weight="bold" 
+      font-size="34" 
+      fill="#000000" 
+      text-anchor="middle" 
+      letter-spacing="2"
+      stroke="#000000"
+      stroke-width="8">RBI Authorized FFMC</text>
+      
+    <!-- Bright white text -->
+    <text 
+      font-family="Arial, Helvetica, sans-serif" 
+      font-weight="bold" 
+      font-size="34" 
+      fill="#ffffff" 
+      text-anchor="middle" 
+      letter-spacing="2"
+      filter="url(#glowTagline)">RBI Authorized FFMC</text>
+  </g>
+</svg>
