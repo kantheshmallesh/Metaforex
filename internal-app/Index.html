@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<!-- Cache Buster: 2026-04-25T17:25:00Z -->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meta Forex Internal Portal</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Alpine.js -->
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            blue: '#1E3A8A', // Deep Blue
+                            gold: '#D4AF37', // Premium Gold
+                            dark: '#0B1120', // Very Dark Blue
+                            light: '#F8FAFC' // Slate 50
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-brand-light text-gray-800 antialiased" x-data="appData()">
+
+    <!-- GLOBAL TOAST NOTIFICATION -->
+    <div x-show="toast" 
+         x-transition.opacity.duration.300ms
+         class="fixed top-4 right-4 z-50 flex items-center p-4 mb-4 rounded-lg shadow-lg"
+         :class="{'bg-green-100 text-green-800': toast?.type === 'success', 'bg-red-100 text-red-800': toast?.type === 'error'}"
+         style="display: none;">
+        <div class="ml-3 text-sm font-medium" x-text="toast?.message"></div>
+    </div>
+
+    <!-- MAIN APP MASK (LOGIN) -->
+    <template x-if="!isAuthenticated">
+        <?!= include('Login'); ?>
+    </template>
+
+    <!-- AUTHORIZED APP LAYOUT -->
+    <template x-if="isAuthenticated">
+        <div class="flex h-screen overflow-hidden bg-brand-light">
+            
+            <!-- Sidebar -->
+            <?!= include('Sidebar'); ?>
+            
+            <!-- Main Content -->
+            <div class="relative flex flex-col flex-1 overflow-y-auto overflow-x-hidden">
+                
+                <!-- Header -->
+                <?!= include('Header'); ?>
+                
+                <!-- Page Content -->
+                <main class="flex-grow p-4 md:p-8">
+                    
+                    <template x-if="currentPage === 'dashboard'">
+                        <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-8 text-center">
+                            <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-brand-blue/10 mb-4">
+                                <i class="fa-solid fa-chart-line text-2xl text-brand-blue"></i>
+                            </div>
+                            <h2 class="text-2xl font-bold text-brand-dark mb-2">Welcome to the Meta Forex Portal</h2>
+                            <p class="text-gray-500 max-w-md mx-auto">Select a tool from the sidebar to generate invoices, calculate margins, or track B2B deals securely.</p>
+                        </div>
+                    </template>
+
+                    <template x-if="currentPage === 'calculator'">
+                        <?!= include('Page_DecisionEngine'); ?>
+                    </template>
+
+                    <template x-if="currentPage === 'invoice'">
+                        <?!= include('Page_Invoice'); ?>
+                    </template>
+
+                    <template x-if="currentPage === 'b2b'">
+                        <?!= include('Page_B2B'); ?>
+                    </template>
+                    
+                </main>
+            </div>
+        </div>
+    </template>
+
+    <script>
+        function appData() {
+            return {
+                isAuthenticated: false, // Default false to enforce login
+                currentPage: 'dashboard',
+                isLoading: false,
+                toast: null,
+                
+                showToast(message, type = 'success') {
+                    this.toast = { message, type };
+                    setTimeout(() => { this.toast = null; }, 4000);
+                }
+            }
+        }
+    </script>
+</body>
+</html>

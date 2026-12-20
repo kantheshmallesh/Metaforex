@@ -1,0 +1,49 @@
+<aside class="w-64 bg-brand-dark text-white flex flex-col shadow-xl z-20 shrink-0 hidden md:flex">
+    <div class="h-16 flex items-center px-6 border-b border-white/10">
+        <div class="w-8 h-8 rounded bg-brand-blue flex items-center justify-center mr-3">
+            <i class="fa-solid fa-bolt text-brand-gold"></i>
+        </div>
+        <span class="text-lg font-bold tracking-wider">META <span class="text-brand-gold">PORTAL</span></span>
+    </div>
+    
+    <nav class="flex-1 py-6 px-3 space-y-1">
+        <a href="#" @click.prevent="currentPage = 'dashboard'" 
+           class="flex items-center px-3 py-3 rounded-lg transition-colors group"
+           :class="currentPage === 'dashboard' ? 'bg-brand-blue text-white shadow-md' : 'text-gray-400 hover:bg-white/5 hover:text-white'">
+            <i class="fa-solid fa-house w-6 text-center" :class="currentPage === 'dashboard' ? 'text-brand-gold' : 'group-hover:text-gray-300'"></i>
+            <span class="ml-3 font-medium">Dashboard</span>
+        </a>
+        
+        <div class="pt-6 pb-2">
+            <p class="px-3 text-xs font-semibold text-gray-500 uppercase tracking-wider">Core Tools</p>
+        </div>
+
+        <a href="#" @click.prevent="currentPage = 'calculator'" 
+           class="flex items-center px-3 py-3 rounded-lg transition-colors group"
+           :class="currentPage === 'calculator' ? 'bg-brand-blue text-white shadow-md' : 'text-gray-400 hover:bg-white/5 hover:text-white'">
+            <i class="fa-solid fa-calculator w-6 text-center" :class="currentPage === 'calculator' ? 'text-brand-gold' : 'group-hover:text-gray-300'"></i>
+            <span class="ml-3 font-medium">Decision Engine</span>
+        </a>
+
+        <a href="#" @click.prevent="currentPage = 'invoice'" 
+           class="flex items-center px-3 py-3 rounded-lg transition-colors group"
+           :class="currentPage === 'invoice' ? 'bg-brand-blue text-white shadow-md' : 'text-gray-400 hover:bg-white/5 hover:text-white'">
+            <i class="fa-solid fa-file-invoice-dollar w-6 text-center" :class="currentPage === 'invoice' ? 'text-brand-gold' : 'group-hover:text-gray-300'"></i>
+            <span class="ml-3 font-medium">Invoices</span>
+        </a>
+
+        <a href="#" @click.prevent="currentPage = 'b2b'" 
+           class="flex items-center px-3 py-3 rounded-lg transition-colors group"
+           :class="currentPage === 'b2b' ? 'bg-brand-blue text-white shadow-md' : 'text-gray-400 hover:bg-white/5 hover:text-white'">
+            <i class="fa-solid fa-handshake w-6 text-center" :class="currentPage === 'b2b' ? 'text-brand-gold' : 'group-hover:text-gray-300'"></i>
+            <span class="ml-3 font-medium">B2B Deals</span>
+        </a>
+    </nav>
+    
+    <div class="p-4 border-t border-white/10">
+        <button @click="isAuthenticated = false; currentPage = 'dashboard'; showToast('Logged out securely');" class="flex items-center w-full px-3 py-2 text-sm text-gray-400 hover:text-white hover:bg-white/5 rounded-lg transition-colors">
+            <i class="fa-solid fa-arrow-right-from-bracket w-6 text-center"></i>
+            <span class="ml-2 font-medium">Secure Logout</span>
+        </button>
+    </div>
+</aside>
