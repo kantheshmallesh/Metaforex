@@ -1,0 +1,82 @@
+.kyc-section {
+    padding: 4rem 0;
+    position: relative;
+    z-index: 5;
+}
+
+.kyc-header {
+    text-align: center;
+    margin-bottom: 3rem;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.kyc-header h2 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+}
+
+.kyc-header p {
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+}
+
+.kyc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.kyc-card {
+    padding: 2.5rem;
+    border-radius: 20px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.kyc-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0, 255, 255, 0.1);
+}
+
+.kyc-icon-wrapper {
+    width: 60px;
+    height: 60px;
+    background: rgba(0, 255, 255, 0.1);
+    color: var(--accent);
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+}
+
+.kyc-card h3 {
+    font-size: 1.4rem;
+    margin-bottom: 0.5rem;
+    color: var(--text-primary);
+}
+
+.kyc-card p {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    margin-bottom: 1.5rem;
+    line-height: 1.5;
+}
+
+.kyc-card ul li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 0.8rem;
+    color: var(--text-primary);
+    font-size: 0.95rem;
+}
+
+.text-accent {
+    color: var(--accent);
+    flex-shrink: 0;
+    margin-top: 2px;
+}

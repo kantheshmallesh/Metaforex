@@ -1,0 +1,342 @@
+/* Contact Page Global Wrapper */
+.contact-page-wrapper {
+    min-height: 100vh;
+    background: var(--bg-primary);
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Immersive Dark Hero */
+.cp-hero {
+    position: relative;
+    padding: 12rem 0 8rem 0;
+    min-height: 80vh;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.02);
+}
+
+.cp-hero-bg-glow {
+    position: absolute;
+    top: -20%;
+    left: 10%;
+    width: 80vw;
+    height: 80vw;
+    background: radial-gradient(circle at center, rgba(45, 212, 191, 0.08) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+.cp-hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+}
+
+.cp-hero-text {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.cp-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1.25rem;
+    background: rgba(16, 185, 129, 0.1);
+    color: #10b981;
+    border: 1px solid rgba(16, 185, 129, 0.2);
+    border-radius: 2rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 2rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+.live-dot {
+    width: 8px;
+    height: 8px;
+    background: #10b981;
+    border-radius: 50%;
+    box-shadow: 0 0 10px #10b981;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(0.95);
+        box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+    }
+
+    70% {
+        transform: scale(1);
+        box-shadow: 0 0 0 10px rgba(16, 185, 129, 0);
+    }
+
+    100% {
+        transform: scale(0.95);
+        box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+    }
+}
+
+.cp-title {
+    font-size: 4.5rem;
+    line-height: 1.1;
+    font-weight: 800;
+    margin-bottom: 1.5rem;
+    color: var(--text-primary);
+}
+
+.cp-subtitle {
+    font-size: 1.25rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+/* Branch Grid Visualizer */
+.cp-branches-section {
+    padding: -4rem 0 6rem 0;
+    /* Pulling up slightly into hero */
+    position: relative;
+    z-index: 10;
+}
+
+.cp-branches-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 2rem;
+    margin-top: -6rem;
+    /* Overlaps Hero Section */
+}
+
+.cp-branch-card {
+    padding: 3rem;
+    border-radius: 24px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.cp-branch-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(45, 212, 191, 0.3);
+}
+
+.hq-card {
+    background: rgba(15, 20, 30, 0.8);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(45, 212, 191, 0.15);
+}
+
+.card-glow {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle at top right, rgba(45, 212, 191, 0.1), transparent 70%);
+    pointer-events: none;
+}
+
+.branch-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.branch-header h3 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.branch-header h4 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.accent-icon {
+    color: var(--accent);
+}
+
+.hq-badge {
+    background: rgba(45, 212, 191, 0.1);
+    color: var(--accent);
+    padding: 0.25rem 0.75rem;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-left: auto;
+}
+
+.branch-details p {
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin-bottom: 1rem;
+}
+
+.contact-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-weight: 500;
+}
+
+.contact-row .lucide {
+    color: var(--accent);
+    opacity: 0.8;
+}
+
+.cp-nav-btn {
+    margin-top: 2rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+}
+
+.cp-secondary-nodes {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.minor-card {
+    padding: 2rem;
+    background: rgba(10, 15, 25, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.minor-card .branch-header {
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+}
+
+.node-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.85rem;
+    color: #10b981;
+    margin-top: 1rem;
+    font-weight: 600;
+}
+
+.status-offline {
+    color: #f59e0b;
+    /* Amber */
+}
+
+.offline-dot {
+    width: 8px;
+    height: 8px;
+    background-color: #f59e0b;
+    border-radius: 50%;
+    position: relative;
+    /* No dramatic pulse, just a solid amber dot to indicate resting */
+    box-shadow: 0 0 8px rgba(245, 158, 11, 0.5);
+}
+
+.phone-link {
+    color: var(--text-secondary);
+    text-decoration: none;
+    transition: color 0.2s ease, text-shadow 0.2s ease;
+}
+
+.phone-link:hover {
+    color: var(--accent);
+    text-shadow: 0 0 8px rgba(45, 212, 191, 0.4);
+}
+
+.cp-support-card {
+    background: linear-gradient(135deg, rgba(45, 212, 191, 0.1) 0%, rgba(10, 15, 25, 0.6) 100%);
+    border-color: rgba(45, 212, 191, 0.2);
+    margin-top: auto;
+}
+
+.cp-support-card h4 {
+    color: var(--accent);
+    margin-bottom: 0.5rem;
+}
+
+.cp-support-card p {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+/* Contact Form Overrides for Dedicated Page */
+.cp-form-section {
+    padding: 6rem 0;
+    position: relative;
+    background: rgba(0, 0, 0, 0.2);
+    border-top: 1px solid rgba(255, 255, 255, 0.02);
+}
+
+.cp-form-header {
+    text-align: center;
+    margin-bottom: -2rem;
+    /* Pull form up closer to header */
+}
+
+.cp-form-header h2 {
+    font-size: 3rem;
+    font-weight: 800;
+    margin-bottom: 1rem;
+}
+
+.cp-form-header p {
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+    max-width: 600px;
+    margin: 0 auto;
+    line-height: 1.6;
+}
+
+/* Injecting the global contact component without its own padding/background */
+.cp-contact-inject .contact-section {
+    padding: 4rem 0 0 0;
+    background: transparent;
+    border-top: none;
+}
+
+.cp-contact-inject .contact-grid {
+    /* Optionally center the form if we want to drop the side info, 
+       but keeping it consistent with the global one is usually better. */
+}
+
+@media (max-width: 1024px) {
+    .cp-title {
+        font-size: 3.5rem;
+    }
+
+    .cp-branches-grid {
+        grid-template-columns: 1fr;
+        margin-top: -2rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .cp-hero {
+        min-height: 60vh;
+        padding: 10rem 0 6rem 0;
+    }
+
+    .cp-title {
+        font-size: 2.5rem;
+    }
+
+    .cp-branch-card {
+        padding: 2rem;
+    }
+}

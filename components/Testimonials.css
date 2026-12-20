@@ -1,0 +1,91 @@
+.testimonials-section {
+    padding: 6rem 0;
+    position: relative;
+    z-index: 5;
+    background: radial-gradient(circle at center, rgba(3, 8, 22, 0) 0%, rgba(3, 8, 22, 1) 100%);
+}
+
+.testi-header {
+    text-align: center;
+    margin-bottom: 4rem;
+}
+
+.testi-header h2 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+}
+
+.testi-header p {
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.testi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 2rem;
+}
+
+.testi-card {
+    padding: 2.5rem;
+    border-radius: 20px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.testi-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(0, 255, 255, 0.08);
+}
+
+.testi-quote-icon {
+    position: absolute;
+    top: 2rem;
+    right: 2rem;
+    color: rgba(255, 255, 255, 0.05);
+    transform: scale(2);
+}
+
+.testi-stars {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 1.5rem;
+}
+
+.testi-text {
+    font-size: 1.05rem;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.9);
+    margin-bottom: 2rem;
+    flex-grow: 1;
+    font-style: italic;
+}
+
+.testi-author {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    padding-top: 1.5rem;
+}
+
+.testi-author h4 {
+    font-size: 1.1rem;
+    margin-bottom: 0.25rem;
+    color: var(--text-primary);
+}
+
+.testi-type {
+    font-size: 0.85rem;
+    color: var(--accent);
+    font-weight: 500;
+}
+
+.testi-time {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}

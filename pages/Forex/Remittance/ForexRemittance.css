@@ -1,0 +1,526 @@
+/* Forex Remittance Page Styles */
+.forex-remit-page {
+    min-height: 100vh;
+    background: var(--bg-primary);
+    overflow-x: hidden;
+}
+
+/* Service Hero Layout */
+.remit-hero-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+}
+
+.remit-glow-blob {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    right: 5%;
+    width: 60vw;
+    height: 60vw;
+    background: radial-gradient(circle at center, rgba(139, 92, 246, 0.1) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Interactive Map Container */
+.interactive-map-wrapper {
+    width: 100%;
+    position: relative;
+    z-index: 2;
+}
+
+.remit-map-container {
+    background: rgba(15, 20, 30, 0.7);
+    padding: 2.5rem;
+    border-radius: 24px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(20px);
+}
+
+.map-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+.map-header h3 {
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.status-badge {
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 0.4rem 1rem;
+    border-radius: 2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.status-badge.ready {
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--text-secondary);
+}
+
+.status-badge.transmitting {
+    background: rgba(16, 185, 129, 0.15);
+    color: #10b981;
+    border: 1px solid rgba(16, 185, 129, 0.3);
+    animation: flash 1s infinite alternate;
+}
+
+@keyframes flash {
+    from {
+        opacity: 0.7;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* Map Visualizer Screen */
+.map-visualizer {
+    position: relative;
+    width: 100%;
+    height: 250px;
+    background: radial-gradient(circle at center, rgba(139, 92, 246, 0.1) 0%, rgba(0, 0, 0, 0.5) 100%);
+    border-radius: 16px;
+    border: 1px solid rgba(139, 92, 246, 0.2);
+    overflow: hidden;
+    margin-bottom: 2rem;
+}
+
+/* Base SVG Layer */
+.svg-map {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+.base-node {
+    fill: var(--accent);
+    filter: drop-shadow(0 0 4px var(--accent));
+}
+
+.dest-node {
+    fill: rgba(255, 255, 255, 0.3);
+    transition: all 0.3s ease;
+}
+
+.dest-node-group.active .dest-node {
+    fill: #10b981;
+    r: 2;
+    filter: drop-shadow(0 0 6px #10b981);
+}
+
+.transmission-line {
+    fill: none;
+    stroke: #10b981;
+    stroke-width: 0.5;
+    filter: drop-shadow(0 0 4px rgba(16, 185, 129, 0.8));
+    stroke-linecap: round;
+}
+
+/* Interactive HTML Overlay */
+.html-map-labels {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+}
+
+.map-label {
+    position: absolute;
+    transform: translate(-50%, -150%);
+    font-size: 0.65rem;
+    font-weight: 700;
+    color: var(--accent);
+    text-shadow: 0 0 10px rgba(0, 0, 0, 0.8);
+    pointer-events: none;
+    display: flex;
+    align-items: center;
+    gap: 0.2rem;
+}
+
+.dest-btn {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    background: rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--text-secondary);
+    font-size: 0.65rem;
+    padding: 0.3rem 0.6rem;
+    border-radius: 12px;
+    cursor: pointer;
+    backdrop-filter: blur(4px);
+    transition: all 0.3s ease;
+    white-space: nowrap;
+}
+
+.dest-btn:hover {
+    border-color: rgba(139, 92, 246, 0.5);
+    color: white;
+    z-index: 10;
+}
+
+.dest-btn.active {
+    background: rgba(16, 185, 129, 0.2);
+    border-color: #10b981;
+    color: white;
+    z-index: 10;
+    pointer-events: none;
+}
+
+/* Map Footer metrics */
+.map-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 2rem;
+}
+
+.transfer-metrics {
+    display: flex;
+    gap: 2rem;
+}
+
+.metric {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: white;
+    line-height: 1.4;
+}
+
+.metric span {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-weight: 600;
+}
+
+/* Swift Dropdown Controls */
+.swift-controls {
+    display: flex;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.swift-select-group {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.swift-select-group label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    font-weight: 600;
+}
+
+.swift-select {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    color: white;
+    font-size: 0.95rem;
+    outline: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.swift-select:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.swift-select:focus {
+    border-color: var(--accent);
+}
+
+.swift-select option {
+    background: #0f172a;
+    color: white;
+}
+
+/* Legal Disclaimer Neon Glow */
+.remit-disclaimer.neon-glow {
+    font-size: 0.725rem;
+    color: #10b981;
+    margin-top: 1.5rem;
+    text-align: center;
+    line-height: 1.4;
+    font-style: italic;
+    font-weight: 500;
+    text-shadow: 0 0 8px rgba(16, 185, 129, 0.6), 0 0 12px rgba(16, 185, 129, 0.4);
+    opacity: 0.9;
+    letter-spacing: 0.02em;
+}
+
+/* Remit Modal Overlay */
+.remit-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(8px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+.remit-modal-content {
+    background: rgba(15, 20, 30, 0.95);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    padding: 2.5rem;
+    border-radius: 24px;
+    width: 90%;
+    max-width: 500px;
+    position: relative;
+}
+
+.remit-modal-close {
+    position: absolute;
+    top: 1.5rem;
+    right: 1.5rem;
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+.remit-modal-close:hover {
+    color: white;
+}
+
+.remit-modal-header {
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+.remit-modal-header h3 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    color: white;
+}
+
+.remit-modal-header p {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+.remit-form-group {
+    margin-bottom: 1.5rem;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.remit-form-group label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.remit-input-icon {
+    position: absolute;
+    bottom: 12px;
+    left: 12px;
+    color: #10b981;
+}
+
+.remit-form-group input {
+    width: 100%;
+    padding: 0.8rem 1rem 0.8rem 2.5rem;
+    background: rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    color: white;
+    font-family: inherit;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+.remit-form-group input:focus {
+    outline: none;
+    border-color: #10b981;
+    box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.2);
+}
+
+.remit-form-submit {
+    width: 100%;
+    padding: 1rem;
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 1rem;
+}
+
+.remit-form-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(16, 185, 129, 0.3);
+}
+
+.remit-success-feedback {
+    color: #10b981;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-align: center;
+    margin-top: 1.5rem;
+    padding: 1.5rem;
+    background: rgba(16, 185, 129, 0.1);
+    border-radius: 8px;
+    border: 1px solid rgba(16, 185, 129, 0.2);
+    animation: fadeIn 0.5s ease forwards;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Services Feature Grid - Injected for Remittance Local Scope */
+.service-features-section {
+    padding: 6rem 0;
+}
+
+.service-features-header {
+    text-align: center;
+    margin-bottom: 4rem;
+}
+
+.service-features-header h2 {
+    font-size: 2.5rem;
+    font-weight: 800;
+}
+
+.service-features-header p {
+    color: var(--text-secondary);
+    max-width: 600px;
+    margin: 1rem auto;
+}
+
+.service-features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.service-feature-card {
+    background: rgba(15, 20, 30, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 20px;
+    padding: 2.5rem;
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: blur(10px);
+}
+
+.feature-icon {
+    color: var(--accent);
+    margin-bottom: 1.5rem;
+}
+
+.service-feature-card h3 {
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    color: white;
+}
+
+.service-feature-card p {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+@media (max-width: 1024px) {
+    .remit-hero-layout {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+    }
+
+    .map-footer {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .transfer-metrics {
+        justify-content: space-between;
+    }
+
+    .swift-controls {
+        flex-direction: column;
+        gap: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .remit-map-container {
+        padding: 1rem;
+    }
+
+    .map-header h3 {
+        font-size: 1.2rem;
+    }
+
+    .map-visualizer {
+        height: 180px;
+    }
+
+    .transfer-metrics {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .swift-controls {
+        gap: 0.75rem;
+        padding-bottom: 1rem;
+        margin-bottom: 1rem;
+    }
+
+    .remit-modal-content {
+        padding: 1.5rem;
+    }
+}

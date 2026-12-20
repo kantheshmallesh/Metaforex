@@ -1,0 +1,121 @@
+.google-reviews-section {
+    padding: 0 0 6rem 0;
+    margin-top: -3rem; /* Tighter integration with the Marquee */
+    background: transparent;
+    position: relative;
+    z-index: 10;
+}
+
+.gr-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.gr-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    background: rgba(45, 212, 191, 0.1);
+    color: var(--accent-primary);
+    border: 1px solid rgba(45, 212, 191, 0.2);
+    border-radius: 2rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    margin-bottom: 1rem;
+}
+
+.gr-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    margin-bottom: 3rem;
+}
+
+.gr-card {
+    padding: 2rem;
+    border-radius: 16px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.gr-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(45, 212, 191, 0.05);
+}
+
+.gr-quote-icon {
+    position: absolute;
+    top: 2rem;
+    right: 2rem;
+    color: rgba(255, 255, 255, 0.05);
+}
+
+.gr-stars {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 1.5rem;
+}
+
+.gr-text {
+    flex-grow: 1;
+    font-size: 1.05rem;
+    line-height: 1.6;
+    color: var(--text-secondary);
+    margin-bottom: 2rem;
+    font-style: italic;
+}
+
+.gr-author {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    padding-top: 1.5rem;
+    position: relative;
+}
+
+.gr-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-weight: 600;
+    font-size: 1.2rem;
+}
+
+.gr-author h4 {
+    margin: 0;
+    font-size: 1rem;
+    color: var(--text-primary);
+}
+
+.gr-author span {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+.gr-google-icon {
+    margin-left: auto;
+}
+
+.gr-footer {
+    text-align: center;
+    margin-top: 2rem;
+}
+
+@media (max-width: 768px) {
+    .google-reviews-section {
+        padding: 4rem 0;
+    }
+    
+    .gr-grid {
+        grid-template-columns: 1fr;
+    }
+}

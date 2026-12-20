@@ -1,0 +1,425 @@
+/* Certificate Attestation Page Styles */
+.attestation-page {
+    min-height: 100vh;
+    background: var(--bg-primary);
+    overflow-x: hidden;
+}
+
+/* Service Hero Layout */
+.attestation-hero-layout {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 4rem;
+    align-items: center;
+}
+
+.attestation-glow-blob {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    right: 5%;
+    width: 60vw;
+    height: 60vw;
+    background: radial-gradient(circle at center, rgba(37, 99, 235, 0.1) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Interactive Document Scanner Wrapper */
+.interactive-scanner-wrapper {
+    background: rgba(15, 20, 30, 0.7);
+    padding: 2.5rem;
+    border-radius: 24px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(20px);
+    width: 100%;
+}
+
+.scanner-header h3 {
+    font-size: 1.5rem;
+    font-weight: 800;
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+/* Category Selector */
+.doc-category-selector {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 2rem;
+    background: rgba(0, 0, 0, 0.3);
+    padding: 0.5rem;
+    border-radius: 12px;
+}
+
+.category-btn {
+    flex: 1;
+    background: transparent;
+    border: none;
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 0.75rem 0.5rem;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.category-btn:hover {
+    color: white;
+}
+
+.category-btn.active {
+    background: rgba(37, 99, 235, 0.2);
+    color: white;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.category-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Scanner Dropzone */
+.scanner-dropzone {
+    height: 280px;
+    border: 2px dashed rgba(255, 255, 255, 0.2);
+    border-radius: 16px;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    background: rgba(255, 255, 255, 0.02);
+    transition: all 0.3s ease;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.scanner-dropzone:hover:not(.scanning):not(.success) {
+    border-color: rgba(37, 99, 235, 0.5);
+    background: rgba(37, 99, 235, 0.05);
+}
+
+.scanner-dropzone.scanning {
+    border: 2px solid rgba(16, 185, 129, 0.5);
+    cursor: default;
+}
+
+.scanner-dropzone.success {
+    border: 2px solid #10b981;
+    cursor: default;
+    background: rgba(16, 185, 129, 0.05);
+}
+
+/* Dropzone States */
+.dropzone-idle {
+    padding: 2rem;
+}
+
+.upload-icon {
+    color: var(--text-secondary);
+    margin-bottom: 1rem;
+}
+
+.dropzone-idle h4 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 0.5rem;
+}
+
+.dropzone-idle p {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+/* Active Scanning State */
+.dropzone-active {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: rgba(15, 20, 30, 0.9);
+}
+
+.document-icon {
+    color: white;
+    opacity: 0.8;
+}
+
+.scanning-pulse {
+    animation: scan-pulse 1s infinite alternate;
+}
+
+@keyframes scan-pulse {
+    from {
+        filter: drop-shadow(0 0 5px rgba(16, 185, 129, 0));
+    }
+
+    to {
+        filter: drop-shadow(0 0 15px rgba(16, 185, 129, 0.8));
+    }
+}
+
+.scanning-status {
+    position: absolute;
+    bottom: 2rem;
+    color: #10b981;
+    font-size: 0.9rem;
+    font-family: monospace;
+    font-weight: 600;
+}
+
+/* CSS Laser Animation */
+.scanner-laser {
+    position: absolute;
+    width: 100%;
+    height: 3px;
+    background: #10b981;
+    box-shadow: 0 0 15px 5px rgba(16, 185, 129, 0.4);
+    top: 0;
+    left: 0;
+    animation: scan-move 1.5s linear infinite alternate;
+}
+
+@keyframes scan-move {
+    0% {
+        top: 10%;
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 1;
+    }
+
+    90% {
+        opacity: 1;
+    }
+
+    100% {
+        top: 90%;
+        opacity: 0;
+    }
+}
+
+/* Success State */
+.dropzone-success {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 2rem;
+}
+
+.success-circle {
+    width: 64px;
+    height: 64px;
+    background: #10b981;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 5px 15px rgba(16, 185, 129, 0.4);
+}
+
+.dropzone-success h4 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 0.5rem;
+}
+
+.dropzone-success p {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    margin-bottom: 1.5rem;
+}
+
+.reset-scanner-btn {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: white;
+    padding: 0.5rem 1.5rem;
+    border-radius: 2rem;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.reset-scanner-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+/* Attestation Data Capture Modal */
+.visa-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(5, 11, 20, 0.85);
+    backdrop-filter: blur(8px);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+}
+
+.visa-modal-content {
+    background: rgba(15, 20, 30, 0.95);
+    border: 1px solid rgba(37, 99, 235, 0.2);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+    padding: 3rem;
+    border-radius: 24px;
+    width: 100%;
+    max-width: 420px;
+    position: relative;
+    text-align: center;
+}
+
+.modal-close-btn {
+    position: absolute;
+    top: 1.5rem;
+    right: 1.5rem;
+    background: rgba(255, 255, 255, 0.05);
+    border: none;
+    color: var(--text-secondary);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.modal-close-btn:hover {
+    background: rgba(239, 68, 68, 0.1);
+    color: #ef4444;
+}
+
+.visa-modal-content h3 {
+    font-size: 1.5rem;
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+    color: white;
+}
+
+.visa-modal-content .modal-subtitle {
+    color: var(--text-secondary);
+    margin-bottom: 2.5rem;
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+.visa-booking-form {
+    text-align: left;
+}
+
+.visa-booking-form .form-group {
+    margin-bottom: 1.5rem;
+}
+
+.visa-booking-form label {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-weight: 600;
+}
+
+.visa-booking-form input {
+    width: 100%;
+    padding: 1rem;
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    color: white;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    box-sizing: border-box;
+    font-family: inherit;
+}
+
+.visa-booking-form input:disabled {
+    background: rgba(255, 255, 255, 0.02);
+    color: var(--accent);
+    cursor: not-allowed;
+    border-color: rgba(37, 99, 235, 0.2);
+}
+
+.visa-booking-form input:focus {
+    outline: none;
+    border-color: var(--accent);
+    background: rgba(37, 99, 235, 0.05);
+}
+
+.block-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.spin-icon {
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.modal-success-state {
+    padding: 2rem 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.modal-success-state h3 {
+    color: white;
+    margin-bottom: 1rem;
+}
+
+.modal-success-state p {
+    color: var(--text-secondary);
+    line-height: 1.6;
+}
+
+/* Steps Grid */
+.step-count {
+    font-size: 3rem;
+    font-weight: 900;
+    color: rgba(255, 255, 255, 0.05);
+    margin-bottom: 1rem;
+    line-height: 1;
+}
+
+@media (max-width: 1024px) {
+    .attestation-hero-layout {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+    }
+
+    .doc-category-selector {
+        flex-direction: column;
+    }
+}
