@@ -1,0 +1,436 @@
+/* Global Tours Page Styles */
+.gt-global-tours-page {
+    min-height: 100vh;
+    background: var(--bg-primary);
+    overflow-x: hidden;
+}
+
+/* Service Hero Layout */
+.gt-tours-hero {
+    padding-bottom: 2rem;
+}
+
+.gt-tours-hero-layout {
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    gap: 2rem;
+    align-items: center;
+}
+
+.gt-tours-glow-blob {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    right: -10%;
+    width: 60vw;
+    height: 60vw;
+    background: radial-gradient(circle at center, rgba(37, 99, 235, 0.15) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Interactive Accordion Carousel */
+.gt-accordion-carousel-container {
+    width: 100%;
+    height: 500px;
+    position: relative;
+    z-index: 2;
+}
+
+.gt-accordion-wrapper {
+    display: flex;
+    gap: 1rem;
+    width: 100%;
+    height: 100%;
+}
+
+.gt-accordion-card {
+    position: relative;
+    height: 100%;
+    min-width: 80px;
+    flex: 1;
+    border-radius: 24px;
+    overflow: hidden;
+    cursor: pointer;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    /* Add subtle glass border */
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.gt-accordion-card.active {
+    flex: 5;
+    cursor: default;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.2) inset;
+}
+
+.gt-card-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    transition: transform 0.8s ease;
+}
+
+.gt-accordion-card:hover .gt-card-bg {
+    transform: scale(1.05);
+}
+
+.gt-card-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to top, rgba(15, 23, 42, 0.9) 0%, rgba(15, 23, 42, 0.2) 50%, rgba(15, 23, 42, 0.8) 100%);
+}
+
+.gt-card-content {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+}
+
+/* Collapsed Title */
+.gt-card-title-vertical {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%) rotate(180deg);
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    text-transform: uppercase;
+    font-weight: 800;
+    letter-spacing: 0.2em;
+    font-size: 0.9rem;
+    color: white;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+    opacity: 0.8;
+    max-height: calc(100% - 4rem);
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+}
+
+.gt-accordion-card:hover .gt-card-title-vertical {
+    color: var(--accent);
+    opacity: 1;
+}
+
+/* Expanded Content */
+.gt-card-details {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+}
+
+.gt-details-header {
+    margin-bottom: 1.5rem;
+}
+
+.gt-details-header h3 {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: white;
+    margin-bottom: 0.25rem;
+    line-height: 1.1;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+}
+
+.gt-details-header span {
+    color: var(--accent);
+    font-weight: 600;
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+.gt-details-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 2rem 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+.gt-details-list li {
+    display: flex;
+    align-items: center;
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 1rem;
+    font-weight: 500;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+}
+
+.gt-details-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.gt-price {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: white;
+}
+
+.gt-book-btn {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #0f172a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    border: none;
+    transition: transform 0.3s ease;
+}
+
+.gt-book-btn:hover {
+    transform: scale(1.1) rotate(-45deg);
+}
+
+@media (max-width: 1024px) {
+    .gt-tours-hero-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .gt-accordion-carousel-container {
+        height: 600px;
+    }
+
+    .gt-accordion-wrapper {
+        flex-direction: column;
+    }
+
+    .gt-accordion-card {
+        min-height: 60px;
+        min-width: auto;
+    }
+
+    .gt-card-title-vertical {
+        bottom: auto;
+        left: 2rem;
+        top: 50%;
+        transform: translateY(-50%);
+        writing-mode: horizontal-tb;
+    }
+
+    .gt-details-header h3 {
+        font-size: 1.8rem;
+    }
+}
+
+/* Tours Expertise Section */
+.gt-tours-expertise-section {
+    padding: 6rem 0;
+    position: relative;
+    background: rgba(10, 15, 25, 0.4);
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.gt-expertise-header {
+    text-align: center;
+    margin-bottom: 4rem;
+}
+
+.gt-expertise-header h2 {
+    font-size: 3rem;
+    font-weight: 800;
+    margin-bottom: 1.5rem;
+}
+
+.gt-expertise-header p {
+    color: var(--text-secondary);
+    font-size: 1.15rem;
+    max-width: 700px;
+    margin: 0 auto;
+    line-height: 1.6;
+}
+
+.gt-expertise-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 2.5rem;
+}
+
+.gt-expertise-card {
+    padding: 2.5rem;
+    background: rgba(20, 25, 35, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 24px;
+    transition: all 0.4s ease;
+    text-align: left;
+}
+
+.gt-expertise-card:hover {
+    transform: translateY(-10px);
+    background: rgba(25, 30, 45, 0.9);
+    border-color: rgba(45, 212, 191, 0.3);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+}
+
+.gt-expertise-icon-wrapper {
+    width: 60px;
+    height: 60px;
+    background: rgba(45, 212, 191, 0.1);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+    border: 1px solid rgba(45, 212, 191, 0.2);
+}
+
+.gt-expertise-icon {
+    color: var(--accent);
+}
+
+.gt-expertise-card h3 {
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    color: white;
+}
+
+.gt-expertise-card p {
+    color: var(--text-secondary);
+    line-height: 1.6;
+    font-size: 1rem;
+}
+
+/* Tour Booking Modal */
+.gt-tour-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(5, 11, 20, 0.85);
+    backdrop-filter: blur(8px);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+}
+
+.gt-tour-modal-content {
+    background: rgba(15, 20, 30, 0.95);
+    border: 1px solid rgba(45, 212, 191, 0.2);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+    padding: 3rem;
+    border-radius: 24px;
+    width: 100%;
+    max-width: 500px;
+    position: relative;
+    text-align: center;
+}
+
+.gt-modal-close-btn {
+    position: absolute;
+    top: 1.5rem;
+    right: 1.5rem;
+    background: rgba(255, 255, 255, 0.05);
+    border: none;
+    color: var(--text-secondary);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.gt-modal-close-btn:hover {
+    background: rgba(239, 68, 68, 0.1);
+    color: #ef4444;
+}
+
+.gt-tour-modal-content h3 {
+    font-size: 2rem;
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+    color: white;
+}
+
+.gt-modal-subtitle {
+    color: var(--text-secondary);
+    margin-bottom: 2.5rem;
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+.gt-tour-booking-form {
+    text-align: left;
+}
+
+.gt-tour-booking-form .gt-form-group {
+    margin-bottom: 1.5rem;
+}
+
+.gt-tour-booking-form label {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-weight: 600;
+}
+
+.gt-tour-booking-form input {
+    width: 100%;
+    padding: 1rem;
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    color: white;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    box-sizing: border-box;
+}
+
+.gt-tour-booking-form input:focus {
+    outline: none;
+    border-color: var(--accent);
+    background: rgba(45, 212, 191, 0.05);
+}
+
+.gt-modal-success-state {
+    padding: 2rem 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.gt-modal-success-state h3 {
+    color: white;
+    margin-bottom: 1rem;
+}
+
+.gt-modal-success-state p {
+    color: var(--text-secondary);
+    line-height: 1.6;
+}
+
+.gt-spin-icon {
+    animation: spin 1s linear infinite;
+}
