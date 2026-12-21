@@ -27,8 +27,9 @@ const HeroGlobe = () => {
     useEffect(() => {
         // Load GeoJSON data for countries from local public folder for speed
         fetch(`${import.meta.env.BASE_URL}ne_110m_admin_0_countries.geojson`)
-            .then(res => res.json())
-            .then(setCountries);
+            .then(res => { if (!res.ok) throw new Error(`GeoJSON ${res.status}`); return res.json(); })
+            .then(setCountries)
+            .catch(() => setCountries({ features: [] }));
 
         getReferenceRates()
             .then((data) => {

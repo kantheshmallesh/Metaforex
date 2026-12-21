@@ -108,7 +108,7 @@ const SuspenseFallback = () => (
 
 function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={import.meta.env.BASE_URL}>
         <Routes>
         {/* Core Pages */}
         <Route path="/" element={<LandingPage />} />
