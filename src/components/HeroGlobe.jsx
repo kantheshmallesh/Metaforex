@@ -26,7 +26,7 @@ const HeroGlobe = () => {
 
     useEffect(() => {
         // Load GeoJSON data for countries from local public folder for speed
-        fetch('/ne_110m_admin_0_countries.geojson')
+        fetch(`${import.meta.env.BASE_URL}ne_110m_admin_0_countries.geojson`)
             .then(res => res.json())
             .then(setCountries);
 
@@ -50,7 +50,7 @@ const HeroGlobe = () => {
             globeRef.current.controls().autoRotateSpeed = isHovering ? 0 : 0.5; // Lock the globe for reading
             globeRef.current.controls().enableZoom = false; // Disable ThreeJS zoom
         }
-    }, [isHovering]); // Watch the new hover state to toggle rotation speeds
+    }, [isHovering, Globe]); // Reapply after deferred globe load and on hover
 
     // Dynamic Front-Facing Country Highlighter
     useEffect(() => {
@@ -341,6 +341,7 @@ const HeroGlobe = () => {
                             }
                         }}
                         polygonsTransitionDuration={300}
+                        onGlobeReady={() => { if (globeRef.current) { const c = globeRef.current.controls(); c.autoRotate = true; c.autoRotateSpeed = 0.5; c.enableZoom = false; } }}
                     /> : <div aria-hidden="true" style={{width:600,height:600,maxWidth:'100%'}} />}
                 </motion.div>
             </div>
