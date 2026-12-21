@@ -32,7 +32,7 @@ const Navigation = () => {
     const financialServices = [
         { name: "Foreign Exchange", path: "/forex/exchange", icon: <TrendingUp size={16} /> },
         { name: "Forex Cards", path: "/forex/cards", icon: <CreditCard size={16} /> },
-        { name: "Inward & Outward Remittance", path: "/forex/remittance", icon: <ArrowRightLeft size={16} /> }
+        { name: "Outward Remittance", path: "/forex/remittance", icon: <ArrowRightLeft size={16} /> }
     ];
 
     const travelServices = [
@@ -47,10 +47,15 @@ const Navigation = () => {
         { name: "Certificate Attestation", path: "/travel/attestation", icon: <FileSearch size={16} /> }
     ];
 
+    const [alertError, setAlertError] = useState('');
     const handleAlertSubmit = async (e) => {
         e.preventDefault();
+        if (!/^[+0-9][0-9\s-]{9,14}$/.test(alertForm.phone.trim())) {
+            setAlertError('Please enter a valid phone number with at least 10 digits.');
+            return;
+        }
+        setAlertError('');
         setIsSending(true);
-
         const payload = {
             access_key: "f7a63d91-cd54-4690-aad4-878f14112e75",
             subject: `New Rate Alert Request from ${alertForm.name}`,
@@ -58,42 +63,34 @@ const Navigation = () => {
             message: `Rate Alert Request Details:\n\nName: ${alertForm.name}\nPhone: ${alertForm.phone}\nRequested Currency: ${alertForm.currency}`,
             ...alertForm
         };
-
         try {
             const response = await fetch("https://api.web3forms.com/submit", {
                 method: "POST",
-                headers: {
-                    "Content-Type": "application/json",
-                    Accept: "application/json"
-                },
+                headers: { "Content-Type": "application/json", Accept: "application/json" },
                 body: JSON.stringify(payload)
             });
-
-            if (response.ok) {
-                console.log("Web3Forms successfully submitted.");
-            } else {
-                console.error("Web3Forms returned an error.");
-            }
-
+            const result = await response.json().catch(() => ({}));
+            if (!response.ok || !result.success) throw new Error('Submission rejected');
             setIsSuccess(true);
             setTimeout(() => {
                 setIsSuccess(false);
                 setIsAlertModalOpen(false);
                 setAlertForm({ name: '', phone: '', currency: '' });
-            }, 3000);
-
+            }, 3500);
         } catch (error) {
             console.error("Error submitting rate alert:", error);
-            setIsSuccess(true);
-            setTimeout(() => {
-                setIsSuccess(false);
-                setIsAlertModalOpen(false);
-                setAlertForm({ name: '', phone: '', currency: '' });
-            }, 3000);
+            setAlertError('Could not send. Please WhatsApp +91 98453 57630 or call us. Your details are still on this form.');
         } finally {
             setIsSending(false);
         }
     };
+
+    useEffect(() => {
+        if (!isAlertModalOpen) return;
+        const onKey = (e) => { if (e.key === 'Escape') setIsAlertModalOpen(false); };
+        window.addEventListener('keydown', onKey);
+        return () => window.removeEventListener('keydown', onKey);
+    }, [isAlertModalOpen]);
 
     return (
         <nav className={`navbar ${scrolled ? 'scrolled' : ''}`}>
@@ -115,9 +112,9 @@ const Navigation = () => {
                         <div className="dropdown-menu">
                             {/* Forex Column */}
                             <div className="dropdown-column">
-                                <h4 className="dropdown-header">
+                                <p className="dropdown-header">
                                     <TrendingUp size={14} /> Forex
-                                </h4>
+                                </p>
                                 {financialServices.map((service, idx) => (
                                     <Link key={`finance-${idx}`} to={service.path} className="dropdown-item">
                                         <span className="dropdown-icon">{service.icon}</span>
@@ -128,9 +125,9 @@ const Navigation = () => {
 
                             {/* Travel Column */}
                             <div className="dropdown-column">
-                                <h4 className="dropdown-header">
+                                <p className="dropdown-header">
                                     <Globe size={14} /> Travel
-                                </h4>
+                                </p>
                                 {travelServices.map((service, idx) => (
                                     service.path.startsWith('http') ? (
                                         <a key={`travel-${idx}`} href={service.path} target="_blank" rel="noopener noreferrer" className="dropdown-item">
@@ -148,9 +145,9 @@ const Navigation = () => {
 
                             {/* Documentation Column */}
                             <div className="dropdown-column">
-                                <h4 className="dropdown-header">
+                                <p className="dropdown-header">
                                     <FileText size={14} /> Documentation
-                                </h4>
+                                </p>
                                 {documentationServices.map((service, idx) => (
                                     <Link key={`doc-${idx}`} to={service.path} className="dropdown-item">
                                         <span className="dropdown-icon">{service.icon}</span>
@@ -169,7 +166,7 @@ const Navigation = () => {
                 </div>
 
                 {/* Mobile Hamburger */}
-                <button className="mobile-menu-btn" onClick={() => setIsMenuOpen(!isMenuOpen)}>
+                <button className="mobile-menu-btn" aria-label={isMenuOpen ? "Close menu" : "Open menu"} aria-expanded={isMenuOpen} aria-controls="mobile-menu" onClick={() => setIsMenuOpen(!isMenuOpen)}>
                     {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
                 </button>
             </div>
@@ -178,6 +175,7 @@ const Navigation = () => {
             <AnimatePresence>
                 {isMenuOpen && (
                     <motion.div
+                        id="mobile-menu"
                         className="mobile-menu-drawer"
                         initial={{ opacity: 0, height: 0 }}
                         animate={{ opacity: 1, height: 'auto' }}
@@ -188,9 +186,9 @@ const Navigation = () => {
 
                             {/* Forex Section */}
                             <div className="mobile-drawer-section">
-                                <h4 className="mobile-drawer-header">
+                                <p className="mobile-drawer-header">
                                     <TrendingUp size={16} /> Forex
-                                </h4>
+                                </p>
                                 {financialServices.map((service, idx) => (
                                     <Link key={`m-fin-${idx}`} to={service.path} className="mobile-drawer-item" onClick={() => setIsMenuOpen(false)}>
                                         {service.name}
@@ -200,9 +198,9 @@ const Navigation = () => {
 
                             {/* Travel Section */}
                             <div className="mobile-drawer-section">
-                                <h4 className="mobile-drawer-header">
+                                <p className="mobile-drawer-header">
                                     <Globe size={16} /> Travel
-                                </h4>
+                                </p>
                                 {travelServices.map((service, idx) => (
                                     service.path.startsWith('http') ? (
                                         <a key={`m-trv-${idx}`} href={service.path} target="_blank" rel="noopener noreferrer" className="mobile-drawer-item" onClick={() => setIsMenuOpen(false)}>
@@ -218,9 +216,9 @@ const Navigation = () => {
 
                             {/* Documentation Section */}
                             <div className="mobile-drawer-section">
-                                <h4 className="mobile-drawer-header">
+                                <p className="mobile-drawer-header">
                                     <FileText size={16} /> Documentation
-                                </h4>
+                                </p>
                                 {documentationServices.map((service, idx) => (
                                     <Link key={`m-doc-${idx}`} to={service.path} className="mobile-drawer-item" onClick={() => setIsMenuOpen(false)}>
                                         {service.name}
@@ -245,31 +243,31 @@ const Navigation = () => {
                 {isAlertModalOpen && (
                     <div className="modal-overlay">
                         <motion.div
-                            className="modal-container"
+                            className="modal-container" role="dialog" aria-modal="true" aria-label="Set a rate alert"
                             initial={{ opacity: 0, scale: 0.95, y: 20 }}
                             animate={{ opacity: 1, scale: 1, y: 0 }}
                             exit={{ opacity: 0, scale: 0.95, y: 20 }}
                         >
-                            <button className="modal-close" onClick={() => setIsAlertModalOpen(false)}>
+                            <button className="modal-close" aria-label="Close rate alert form" onClick={() => setIsAlertModalOpen(false)}>
                                 <X size={24} />
                             </button>
 
                             {isSuccess ? (
                                 <div className="modal-success">
                                     <CheckCircle size={64} color="#10b981" />
-                                    <h3>Alert Hooked!</h3>
-                                    <p>Our experts will text or call you on <b>{alertForm.phone}</b> the moment {alertForm.currency} hits your target rate.</p>
+                                    <h3>Request Received</h3>
+                                    <p>We will contact you on <b>{alertForm.phone}</b> about {alertForm.currency}. Rates change during the day, so please confirm the dealing rate before you transact.</p>
                                 </div>
                             ) : (
                                 <form className="modal-form" onSubmit={handleAlertSubmit}>
-                                    <input type="checkbox" name="botcheck" className="hidden" style={{ display: 'none' }} />
+                                    <input aria-label="Botcheck" type="checkbox" name="botcheck" className="hidden" style={{ display: 'none' }} />
                                     <h2>Set Rate Alert</h2>
-                                    <p>Get notified instantly when your target currency hits the optimal exchange rate.</p>
+                                    <p>Tell us the currency you need and we will contact you with the current dealing rate and documents required.</p>
 
                                     <div className="form-group">
                                         <div className="input-icon-wrapper">
                                             <User size={18} />
-                                            <input
+                                            <input aria-label="Full Name"
                                                 type="text"
                                                 placeholder="Full Name"
                                                 required
@@ -282,9 +280,11 @@ const Navigation = () => {
                                     <div className="form-group">
                                         <div className="input-icon-wrapper">
                                             <Phone size={18} />
-                                            <input
+                                            <input aria-label="Phone Number"
                                                 type="tel"
                                                 placeholder="Phone Number"
+                                                pattern="[+0-9][0-9\s-]{9,14}"
+                                                title="Enter a valid phone number with at least 10 digits"
                                                 required
                                                 value={alertForm.phone}
                                                 onChange={e => setAlertForm({ ...alertForm, phone: e.target.value })}
@@ -295,7 +295,7 @@ const Navigation = () => {
                                     <div className="form-group">
                                         <div className="input-icon-wrapper">
                                             <Globe size={18} />
-                                            <input
+                                            <input aria-label="Target Currency (e.g. USD, EUR)"
                                                 type="text"
                                                 placeholder="Target Currency (e.g. USD, EUR)"
                                                 required
@@ -305,6 +305,7 @@ const Navigation = () => {
                                         </div>
                                     </div>
 
+                                    {alertError && <p role="alert" style={{ color: '#f87171', fontSize: '0.9rem' }}>{alertError}</p>}
                                     <button type="submit" className="btn-primary modal-submit" disabled={isSending}>
                                         {isSending ? 'Registering...' : 'Set Alert'}
                                     </button>

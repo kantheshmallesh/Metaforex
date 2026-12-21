@@ -76,7 +76,8 @@ const CertificateAttestation = () => {
                 })
             });
 
-            if (response.ok) {
+            const result = await response.json().catch(() => ({}));
+            if (response.ok && result.success) {
                 setIsSubmitting(false);
                 setIsSuccess(true);
                 setTimeout(() => {
@@ -88,10 +89,12 @@ const CertificateAttestation = () => {
             } else {
                 console.error("Form submission failed");
                 setIsSubmitting(false);
+                alert('Could not send. Please WhatsApp +91 98453 57630 or call us. Your details are still on this form.');
             }
         } catch (error) {
             console.error(error);
             setIsSubmitting(false);
+            alert('Could not send. Please WhatsApp +91 98453 57630 or call us. Your details are still on this form.');
         }
     };
 
@@ -108,7 +111,7 @@ const CertificateAttestation = () => {
             "@type": "Service",
             "serviceType": "Document Legalization and Apostille",
             "name": "MEA Apostille & Embassy Attestation Services",
-            "description": "Fast and secure document attestation, MEA apostille, and embassy legalization for educational and commercial certificates in Bengaluru and across India.",
+            "description": "Document attestation, MEA apostille and embassy legalization guidance for educational and commercial certificates in Bengaluru.",
             "provider": {
                 "@type": "LocalBusiness",
                 "name": "Meta Forex"
@@ -142,9 +145,8 @@ const CertificateAttestation = () => {
         <>
         <div className="service-page attestation-page">
             <SEO
-                title="Certificate Attestation & Apostille Services | Bengaluru & Pan-India"
-                description="Secure MEA Apostille and Embassy legalization for your educational, commercial, and personal documents. Meta Forex provides fast, safe attestation services across India."
-                keywords="certificate attestation Bengaluru, MEA apostille online, degree attestation UAE, embassy legalization India, document attestation Indiranagar, pan India document apostille"
+                title="Certificate Attestation and Apostille Services | Bengaluru"
+                description="Secure MEA Apostille and Embassy legalization for your educational, commercial, and personal documents. Meta Forex helps with attestation document checks and process guidance in Bengaluru."
                 url="https://metaforex.in/travel/attestation"
                 schemaMarkup={attestationSchema}
             />
@@ -175,7 +177,7 @@ const CertificateAttestation = () => {
                         <div className="service-trust-indicators">
                             <div className="trust-item">
                                 <ShieldCheck size={20} className="trust-icon" />
-                                <span>Ministry of External Affairs Approved</span>
+                                <span>MEA Apostille Guidance</span>
                             </div>
                         </div>
                     </motion.div>
@@ -188,7 +190,8 @@ const CertificateAttestation = () => {
                         transition={{ duration: 0.8, delay: 0.2 }}
                     >
                         <div className="scanner-header">
-                            <h3>Document Processing Simulator</h3>
+                        <p>Preview only: your file is not uploaded through this page. Share documents on WhatsApp or at the counter after we confirm requirements.</p>
+                            <h3>Document Checklist Preview</h3>
                         </div>
 
                         {/* Category Selector */}
@@ -207,6 +210,7 @@ const CertificateAttestation = () => {
 
                         {/* Hidden Native File Input */}
                         <input
+                            aria-label="Select a document to preview its file name locally"
                             type="file"
                             ref={fileInputRef}
                             style={{ display: 'none' }}
@@ -217,7 +221,11 @@ const CertificateAttestation = () => {
                         {/* Scanner Dropzone */}
                         <div
                             className={`scanner-dropzone ${isScanning ? 'scanning' : ''} ${scanComplete ? 'success' : ''}`}
+                            role="button"
+                            tabIndex={0}
+                            aria-label="Select a document to preview its file name locally. The file is not uploaded."
                             onClick={triggerFileSelect}
+                            onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); triggerFileSelect(); } }}
                         >
                             <AnimatePresence mode="wait">
                                 {!isScanning && !scanComplete && (
@@ -229,8 +237,8 @@ const CertificateAttestation = () => {
                                         exit={{ opacity: 0 }}
                                     >
                                         <UploadCloud size={48} className="upload-icon" />
-                                        <h4>Click to Select & Upload File</h4>
-                                        <p>Secure pipeline for {DOC_TYPES.find(d => d.id === selectedType)?.name}.</p>
+                                        <p><strong>Select a File to Preview</strong></p>
+                                        <p>Local preview only for {DOC_TYPES.find(d => d.id === selectedType)?.name}. Nothing is uploaded.</p>
                                     </motion.div>
                                 )}
 
@@ -248,7 +256,7 @@ const CertificateAttestation = () => {
                                         <div className="scanner-laser"></div>
 
                                         <div className="scanning-status">
-                                            Authenticating {selectedFile ? selectedFile.name : 'Origin Details'}...
+                                            Checking file name locally: {selectedFile ? selectedFile.name : 'document'}...
                                         </div>
                                     </motion.div>
                                 )}
@@ -264,10 +272,10 @@ const CertificateAttestation = () => {
                                         <div className="success-circle">
                                             <Check size={40} color="white" />
                                         </div>
-                                        <h4>Authentication Secured</h4>
-                                        <p>{selectedFile ? `'${selectedFile.name}'` : 'Document'} cleared for State HRD & MEA Apostille forwarding.</p>
+                                        <p><strong>File Selected Locally</strong></p>
+                                        <p>{selectedFile ? `'${selectedFile.name}'` : 'Document'} was selected on this device only. It has not been uploaded or authenticated. Share documents only after we confirm requirements.</p>
                                         <button className="reset-scanner-btn" onClick={(e) => { e.stopPropagation(); resetScanner(); }} aria-label="Reset Document Scanner">
-                                            Scan Another Document
+                                            Select Another Document
                                         </button>
                                     </motion.div>
                                 )}
@@ -398,7 +406,7 @@ const CertificateAttestation = () => {
                             <h3>MEA Apostille Stamp</h3>
                             <ul className="llmo-list">
                                 <li><strong>Hague Convention Validity:</strong> Affixation of the official Apostille sticker by the Ministry of External Affairs.</li>
-                                <li><strong>120+ Countries:</strong> Instant legal validity across nations like USA, UK, Germany, and Australia.</li>
+                                <li><strong>Destination Rules:</strong> Legal validity depends on the destination country and document type.</li>
                             </ul>
                         </motion.div>
                         <motion.div
@@ -421,11 +429,11 @@ const CertificateAttestation = () => {
         </div>
 
         <AeoFaqSection
-            title="Certificate Attestation & Apostille — Frequently Asked Questions"
+            title="Certificate Attestation & Apostille: Frequently Asked Questions"
             faqs={[
                 {
                     question: "What is the difference between MEA Apostille and Embassy Attestation?",
-                    answer: "MEA Apostille is a single standardized stamp accepted by all 120+ Hague Convention member countries (including USA, UK, Germany, France, Australia). Embassy Attestation is a country-specific embassy legalization required for non-Hague nations like UAE, Qatar, Saudi Arabia, Kuwait, and Oman. Apostille is NOT valid for UAE — you need a full attestation chain for the Gulf."
+                    answer: "MEA Apostille is a single standardized stamp accepted by all 120+ Hague Convention member countries (including USA, UK, Germany, France, Australia). Embassy Attestation is a country-specific embassy legalization required for non-Hague nations like UAE, Qatar, Saudi Arabia, Kuwait, and Oman. Apostille is NOT valid for UAE, you need a full attestation chain for the Gulf."
                 },
                 {
                     question: "How long does certificate attestation take for UAE from Bangalore?",

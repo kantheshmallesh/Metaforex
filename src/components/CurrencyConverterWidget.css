@@ -84,6 +84,8 @@
 }
 
 .ccx-currency-selector {
+    color: var(--text-primary);
+    font-family: inherit;
     display: flex;
     align-items: center;
     gap: 0.5rem;
@@ -260,6 +262,11 @@
 }
 
 .ccx-dropdown-item {
+    color: var(--text-primary);
+    font-family: inherit;
+    text-align: left;
+    background: none;
+    width: 100%;
     display: flex;
     align-items: center;
     justify-content: space-between;

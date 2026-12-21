@@ -4,6 +4,8 @@ import { MessageSquare, X, Send, Bot, Mail } from 'lucide-react';
 import { BLOG_POSTS } from '../pages/Blog/BlogData.jsx';
 import { CHATBOT_BRAIN } from './ChatbotBrain.jsx';
 import './ChatbotWidget.css';
+import { getReferenceRates, inrPerUnit } from '../services/rates';
+const escapeHtml = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 const currencyFlags = {
     USD: "🇺🇸", EUR: "🇪🇺", GBP: "🇬🇧", AUD: "🇦🇺", CAD: "🇨🇦",
@@ -14,7 +16,7 @@ const currencyFlags = {
 const ChatbotWidget = () => {
     const [isOpen, setIsOpen] = useState(false);
     const [messages, setMessages] = useState([
-        { role: 'bot', text: "Hello there! 👋 I'm **Meta AI**. I'm here to help you with live currency exchange rates, forex cards, or travel bookings. How can I assist you today?" }
+        { role: 'bot', text: "Hello. I am the Meta Forex Assistant. I can share indicative reference rates and help with forex cards, remittance and travel services. How can I assist you today?" }
     ]);
     const [inputValue, setInputValue] = useState('');
     const messagesEndRef = useRef(null);
@@ -144,9 +146,8 @@ const ChatbotWidget = () => {
             // Simple NLP parser for currency codes
             const currencyMatch = userText.match(/(USD|EUR|GBP|AUD|CAD|SGD|AED|JPY|CHF|CNY|ZAR|NZD|THB|DIRHAM|DOLLAR|POUND|YEN)/i);
 
-            if (ragResponse) {
-                botReply = ragResponse;
-            } else if (currencyMatch) {
+            const wantsRate = /\b(RATE|RATES|EXCHANGE|CONVERT|PRICE|HOW MUCH)\b/i.test(userText);
+            if (currencyMatch && wantsRate) {
                 let code = currencyMatch[0].toUpperCase();
 
                 // Map common words to ISO
@@ -156,39 +157,40 @@ const ChatbotWidget = () => {
                 if (code === 'YEN') code = 'JPY';
 
                 try {
-                    const response = await fetch('https://open.er-api.com/v6/latest/INR');
-                    const data = await response.json();
-
-                    if (data.rates && data.rates[code]) {
-                        // Inverse rate computation
-                        const rateInINR = (1 / data.rates[code]).toFixed(4);
-                        const flag = currencyFlags[code] || "💰";
-
-                        botReply = `The current live exchange rate is approximately:<br/><br/><b>1 ${code} ${flag} = ${rateInINR} INR 🇮🇳</b><br/><br/><i>*Note: This is a live market rate. For the final exchange rate and booking, please contact us at <a href="tel:+919845357630" style="color: var(--accent); text-decoration: underline;">+91 98453 57630</a>.*</i>`;
+                    const data = await getReferenceRates();
+                    const per = inrPerUnit(data.rates, code);
+                    if (per) {
+                        const flag = currencyFlags[code] || "";
+                        const source = data.source === 'ExchangeRate-API' ? 'Rates By Exchange Rate API' : `Rates: ${data.source}`;
+                        botReply = `Indicative reference rate${data.stale ? ' (last saved)' : ''}:<br/><br/><b>1 ${code} ${flag} = ${per.toFixed(4)} INR</b><br/><br/><i>${source}. This is not a dealing rate or rate lock. Confirm the final rate with Meta Forex at <a href="tel:+919845357630" style="color: var(--accent); text-decoration: underline;">+91 98453 57630</a>.</i>`;
+                    } else {
+                        botReply = "That currency is not in the reference rate list. Please WhatsApp +91 98453 57630 for a dealing quote.";
                     }
-                } catch (error) {
-                    console.error("Error fetching rates for chatbot", error);
+                } catch {
+                    botReply = "Reference rates are unavailable right now. Please WhatsApp +91 98453 57630 for a dealing quote.";
                 }
+            } else if (ragResponse) {
+                botReply = ragResponse;
             } else if (userText.match(/\b(HI|HELLO|HEY)\b/i)) {
-                botReply = "Hi! Welcome to Meta Forex. I can check live currency rates, help with visas, or guide you on travel insurance. What do you need?";
+                botReply = "Hi. Welcome to Meta Forex. I can share indicative reference rates and help with visas or travel insurance. What do you need?";
             } else if (userText.match(/\b(RATE|RATES)\b/i)) {
-                botReply = "I can fetch live, real-time exchange rates for you! 📈 Just type a currency code like **USD, EUR, GBP, AED** and I'll give you the latest conversion.";
+                botReply = "Type a currency code like **USD, EUR, GBP or AED** and I will share the indicative reference rate. The final dealing rate is confirmed by Meta Forex.";
             } else if (userText.match(/\b(VISA|VISAS)\b/i)) {
-                botReply = "We specialize in processing Tourist and Work Visas globally! ✈️ We handle documentation, embassy appointments, and complete tracking. Click 'Send to Experts' to start your application.";
+                botReply = "We help with visa documentation and application guidance. Approval is decided by the consulate. Click 'Send to Experts' to start.";
             } else if (userText.match(/\b(TICKET|TICKETS|FLIGHT|FLIGHTS|TOUR|TOURS)\b/i)) {
-                botReply = "We offer wholesale pricing on international flights and create bespoke global tour packages! 🏖️ Send your travel dates to our experts for a custom itinerary.";
+                botReply = "Send your travel dates and route and we will share flight or tour options with prices before you book.";
             } else if (userText.match(/\b(TRANSFER|TRANSFERS|TT|TELEGRAPHIC)\b/i)) {
-                botReply = "Our Telegraphic Transfers (TT) are lightning-fast and fully RBI compliant! 🏦 Perfect for university fees or medical bills abroad. Funds clear in 24-48 hours. Let us know your destination country!";
+                botReply = "We help with outward remittance for university fees, family maintenance and other permitted purposes. Share the destination, amount and purpose and we will confirm documents, charges and timeline.";
             } else if (userText.match(/\b(INSURANCE|MEDICAL)\b/i)) {
-                botReply = "Our comprehensive Travel Insurance covers medical emergencies, baggage loss, and flight delays worldwide. 🛡️ It's a must-have! Need a quick quote for your trip dates?";
+                botReply = "Travel insurance options can cover medical emergencies, baggage and delays, subject to policy terms. Share your trip dates for a quote.";
             } else if (userText.match(/\b(CARD|CARDS)\b/i)) {
-                botReply = "Our Multi-Currency Forex Cards are zero-markup and reloadable! 💳 Tap-to-pay abroad seamlessly without cross-currency fees. Shall we get one issued for your next trip?";
+                botReply = "Multi-currency forex cards can be loaded before travel. Ask us to explain the load rate, fees and ATM charges for your trip.";
             } else if (userText.match(/\b(RBI|AUTHORIZED|GENUINE)\b/i)) {
-                botReply = "Meta Forex is an **RBI Authorized Full Fledged Money Changer**. We operate with strict compliance, ensuring you get 100% genuine currency and secure transactions! 🛡️";
+                botReply = "Meta Forex is a currency exchange and travel services provider in Basavanagudi, Bengaluru. Please ask us for current licence details before transacting.";
             } else if (userText.match(/\b(TIME|TIMINGS|OPEN|HOURS)\b/i)) {
-                botReply = "Our corporate office is open **Monday to Saturday, from 9:30 AM to 6:30 PM**. ⏰ Let us know when you plan to visit!";
+                botReply = "We are open **Monday to Saturday, 9:30 AM to 7:30 PM, and Sunday, 10:30 AM to 2:00 PM**.";
             } else if (userText.match(/\b(OFFICE LOCATION|YOUR LOCATION|ADDRESS|WHERE ARE YOU|VISIT YOU|YOUR OFFICE|HEADQUARTERS)\b/i) && !userText.match(/\b(MY LOCATION)\b/i)) {
-                botReply = "We are located at: **#15/1, 2nd main road, 7th cross, N.R Colony, Bengaluru - 560019**. 📍 Click the map link in the footer to get directions!";
+                botReply = "We are located at: **#15/1, 2nd main road, 7th cross, N.R Colony, Bengaluru - 560004**. 📍 Click the map link in the footer to get directions!";
             } else if (userText.match(/\b(USA|AMERICA|UNITED STATES)\b/i)) {
                 botReply = "The United States uses the **US Dollar (USD) 💵**.";
             } else if (userText.match(/\b(UK|UNITED KINGDOM|ENGLAND|BRITAIN)\b/i)) {
@@ -210,7 +212,7 @@ const ChatbotWidget = () => {
             } else if (userText.match(/\b(AFRICA|SOUTH AFRICA)\b/i)) {
                 botReply = "South Africa specifically uses the **South African Rand (ZAR)**. Note that the African continent consists of many unique national currencies!";
             } else {
-                botReply = "Sorry, as a Meta AI Agent, I don't have knowledge on it. I would recommend reaching out to our experts at <a href='tel:+919845357630' style='color: var(--accent); text-decoration: underline;'>+91 98453 57630</a> or <a href='tel:+919845357637' style='color: var(--accent); text-decoration: underline;'>+91 98453 57637</a>.";
+                botReply = "Sorry, I do not have a reliable answer for that. Please contact Meta Forex at <a href='tel:+919845357630' style='color: var(--accent); text-decoration: underline;'>+91 98453 57630</a> or <a href='tel:+919845357637' style='color: var(--accent); text-decoration: underline;'>+91 98453 57637</a>.";
             }
 
             setIsTyping(false);
@@ -231,11 +233,11 @@ const ChatbotWidget = () => {
             }
             setLeadData(prev => ({ ...prev, name: inputVal }));
             setLeadStep(2);
-            setMessages(prev => [...prev, { role: 'bot', text: `Thanks, ${inputVal}. **Could you provide an Indian mobile number (10 digits)?**` }]);
+            setMessages(prev => [...prev, { role: 'bot', text: `Thanks, ${escapeHtml(inputVal)}. **Could you provide an Indian mobile number (10 digits)?**` }]);
         } 
         else if (leadStep === 2) {
             const phoneRegex = /^[6-9]\d{9}$/;
-            if (!phoneRegex.test(inputVal.replace(/\D/g, ''))) {
+            if (!phoneRegex.test(inputVal.replace(/\D/g, '').replace(/^91(?=\d{10}$)/, ''))) {
                 setMessages(prev => [...prev, { role: 'bot', text: "That doesn't look like a valid 10-digit Indian mobile number. Please try again." }]);
                 return;
             }
@@ -253,7 +255,7 @@ const ChatbotWidget = () => {
             setLeadData(finalData);
             setLeadStep(0);
             
-            const acknowledgment = `Thank you, ${finalData.name}! Sending your total inquiry to our experts right now...`;
+            const acknowledgment = `Thank you, ${escapeHtml(finalData.name)}! Sending your total inquiry to our experts right now...`;
             setMessages(prev => [...prev, { role: 'bot', text: acknowledgment }]);
             
             // Generate composite lead string
@@ -276,26 +278,26 @@ const ChatbotWidget = () => {
                 },
                 body: JSON.stringify({
                     access_key: "29089452-23e8-4631-8a88-b482d844240e",
-                    subject: `Meta AI Chatbot Lead: ${leadInfo}`,
-                    from_name: "Meta AI Assistant",
+                    subject: `Meta Forex Chatbot Lead: ${leadInfo}`,
+                    from_name: "Meta Forex Assistant",
                     email: "noreply@metaforex.in",
                     message: `New Chatbot Lead Captured:\nContact Details: ${leadInfo}\n\n=== CHAT TRANSCRIPT ===\n${transcript}`
                 })
             });
 
-            const result = await response.json();
-            if (result.success) {
+            const result = await response.json().catch(() => ({}));
+            if (response.ok && result.success) {
                 setMessages(prev => [
                     ...prev,
                     { role: 'bot', text: "✅ **Message Sent Successfully!** Our experts have received your inquiry and will contact you shortly." },
-                    { role: 'bot', text: "Orelse you can reach out to us on number <a href='tel:+919845357630' style='color: var(--accent); text-decoration: underline;'>+91 98453 57630</a>" }
+                    { role: 'bot', text: "You can also reach us on <a href='tel:+919845357630' style='color: var(--accent); text-decoration: underline;'>+91 98453 57630</a>" }
                 ]);
             } else {
                 console.error("Web3Forms Error:", result);
                 setMessages(prev => [...prev, { role: 'bot', text: "❌ **Transmission Failed.** There was an issue reaching the server. Please call us directly at +91 98453 57630." }]);
             }
-        } catch (error) {
-            console.error("Network Error:", error);
+        } catch {
+            console.error("Network Error");
             setMessages(prev => [...prev, { role: 'bot', text: "❌ **Network Error.** Please check your connection or call us directly." }]);
         } finally {
             setIsSending(false);
@@ -316,7 +318,7 @@ const ChatbotWidget = () => {
                         <div className="chatbot-header">
                             <div className="chatbot-header-title">
                                 <Bot size={20} className="logo-icon" style={{ color: 'var(--accent)' }} />
-                                <span className="text-gradient">Meta AI</span>
+                                <span className="text-gradient">Meta Forex Assistant</span>
                             </div>
                             <button className="chatbot-header-close" onClick={() => setIsOpen(false)} aria-label="Close Chat Assistant" title="Close Chat">
                                 <X size={20} />
@@ -368,14 +370,14 @@ const ChatbotWidget = () => {
                         )}
 
                         <form className="chatbot-input-area" onSubmit={handleSend}>
-                            <input
+                            <input aria-label="Type your message"
                                 type="text"
                                 className="chatbot-input"
                                 placeholder="Type your message..."
                                 value={inputValue}
                                 onChange={(e) => setInputValue(e.target.value)}
                             />
-                            <button type="submit" className="chatbot-send-btn">
+                            <button type="submit" className="chatbot-send-btn" aria-label="Send message">
                                 <Send size={16} />
                             </button>
                         </form>
@@ -391,7 +393,7 @@ const ChatbotWidget = () => {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.5 }}
-                aria-label="Open Meta AI Chat Assistant"
+                aria-label="Open Meta Forex chat assistant"
                 title="Open Chat Assistant"
             >
                 {isOpen ? <X size={24} /> : <MessageSquare size={24} />}

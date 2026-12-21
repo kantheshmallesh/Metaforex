@@ -10,7 +10,7 @@ const ArticleEuropeMoneyGuide = () => {
 
             <h2>The Core Strategy: The 85/15 Rule</h2>
             <p>
-                When traveling anywhere in the Schengen area, the most financially sound strategy is the <strong>85/15 Rule</strong>. You should hold exactly 85% of your total expected expenditures on a Zero-Markup Euro Forex Card, and 15% in physical Euro currency notes. 
+                When traveling anywhere in the Schengen area, the most financially sound strategy is the <strong>85/15 Rule</strong>. You should hold exactly 85% of your total expected expenditures on a Transparent-Pricing Euro Forex Card, and 15% in physical Euro currency notes. 
             </p>
 
             <h3>Why You Need Physical Cash (The 15%)</h3>
@@ -44,9 +44,9 @@ const ArticleEuropeMoneyGuide = () => {
                 Indian Credit Cards (HDFC, ICICI, SBI) implicitly charge a <strong>1.5% to 3.5%</strong> Foreign Currency Markup Fee every single time you swipe the card internationally. On top of this, Visa and Mastercard apply their own network conversion fees. Furthermore, 18% GST is added to all these markup fees.
             </p>
 
-            <h3>2. The Live Rate Fluctuation</h3>
+            <h3>2. Exchange Rate Movement</h3>
             <p>
-                If the Rupee depreciates against the Euro over the course of your 14-day holiday, every time you swipe your credit card, you are paying a higher, more expensive exchange rate. A Forex Card operates on a "Locked Rate." When you load €3,000 onto your Meta Forex card in Bengaluru, the exchange rate is permanently locked in. If the Euro skyrockets the next day, you are completely shielded from the volatility.
+                If the Rupee depreciates against the Euro over the course of your 14-day holiday, every time you swipe your credit card, you are paying a higher, more expensive exchange rate. A Forex Card operates on a "Locked Rate." When you load €3,000 onto your Meta Forex card in Bengaluru, the exchange rate is permanently requested. If the Euro skyrockets the next day, you are completely shielded from the volatility.
             </p>
 
             <h3>3. ATM Withdrawal Penalties</h3>

@@ -56,7 +56,7 @@ const VisaAssistance = () => {
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [isSuccess, setIsSuccess] = useState(false);
 
-    const filteredCountries = Object.entries(VISA_DATA).filter(([code, data]) => {
+    const filteredCountries = Object.entries(VISA_DATA).filter(([, data]) => {
         const matchName = data.name.toLowerCase().includes(searchTerm.toLowerCase());
         const matchKeyword = data.keywords.some(kw => kw.toLowerCase().includes(searchTerm.toLowerCase()));
         return matchName || matchKeyword;
@@ -84,7 +84,8 @@ const VisaAssistance = () => {
                 })
             });
 
-            if (response.ok) {
+            const result = await response.json().catch(() => ({}));
+            if (response.ok && result.success) {
                 setIsSubmitting(false);
                 setIsSuccess(true);
                 setTimeout(() => {
@@ -95,10 +96,12 @@ const VisaAssistance = () => {
             } else {
                 console.error("Form submission failed");
                 setIsSubmitting(false);
+                alert('Could not send. Please WhatsApp +91 98453 57630 or call us. Your details are still on this form.');
             }
         } catch (error) {
             console.error(error);
             setIsSubmitting(false);
+            alert('Could not send. Please WhatsApp +91 98453 57630 or call us. Your details are still on this form.');
         }
     };
 
@@ -128,7 +131,7 @@ const VisaAssistance = () => {
                     "name": "How long is the wait time for a US B1/B2 Visa interview in India?",
                     "acceptedAnswer": {
                         "@type": "Answer",
-                        "text": "Wait times at the Chennai, Mumbai, or Delhi consulates can exceed 300 days. Visa agencies like Meta Forex assist in monitoring for cancellations to secure expedited earlier slots."
+                        "text": "Wait times at the Chennai, Mumbai, or Delhi consulates can exceed 300 days. Appointment availability changes often. Check the official portal for current slots and prepare documents in advance."
                     }
                 },
                 {
@@ -147,10 +150,9 @@ const VisaAssistance = () => {
         <>
         <div className="service-page va-visa-assistance-page">
             <SEO
-                title="Best Visa Agents | US, UK & Schengen Visa in Bengaluru & Pan-India"
-                description="Secure your travel visas with a 98% approval rate. Meta Forex provides dedicated visa consulting, interview preparation, and eVisa assistance in Bengaluru and all over India."
-                keywords="best visa agents Bengaluru near me, US visa consultant Bangalore, Schengen visa expert Indiranagar, UK visa assistance Koramangala, visa consultant near me Bengaluru, eVisa Dubai online, fast track visa services Whitefield, visa agent Jayanagar, VFS appointment assistance Bangalore"
-                url="https://metaforex.in/travel/visas"
+                title="Visa Assistance | US, UK and Schengen Visa in Bengaluru"
+                description="Visa document checks, interview preparation and eVisa assistance in Bengaluru. Approval is decided by the consulate."
+                url="https://metaforex.in/travel/visa"
                 schemaMarkup={visaSchema}
             />
             <section className="service-hero va-visa-hero">
@@ -174,14 +176,14 @@ const VisaAssistance = () => {
                             Borders, <br /> <span className="text-gradient">Unlocked.</span>
                         </h1>
                         <p className="service-subtitle">
-                            Meta Forex provides <strong>expert visa consultation in Bengaluru</strong> and across India. We process tourist, business, and transit visas for over 25 destinations including the <strong>USA, UK, Schengen Area, UAE, and Singapore</strong>. Our services include end-to-end DS-160 filling, mock consular interviews, and absolute <strong>eVisa India consultation</strong>.
+                            Meta Forex provides <strong>visa consultation in Bengaluru</strong> for tourist, business and transit visas for destinations including the <strong>USA, UK, Schengen Area, UAE and Singapore</strong>. Services include DS-160 guidance, document checks, mock interview practice and eVisa assistance. Approval is decided by the consulate.
                         </p>
 
                         <div className="service-trust-indicators">
 
                             <div className="trust-item">
                                 <CheckCircle2 size={20} className="trust-icon" />
-                                <span>98% Approval Success</span>
+                                <span>Document-Led Preparation</span>
                             </div>
                             <div className="trust-item">
                                 <CheckCircle2 size={20} className="trust-icon" />
@@ -201,11 +203,11 @@ const VisaAssistance = () => {
 
                             <div className="va-visa-search-header">
                                 <h3>Visa Requirements Engine</h3>
-                                <p>Search your destination to pull live consular requirements.</p>
+                                <p>Search your destination to pull current consular requirements.</p>
 
                                 <div className="va-visa-search-box">
                                     <Search size={20} className="va-search-icon" />
-                                    <input
+                                    <input aria-label="e.g. United States, Schengen..."
                                         type="text"
                                         placeholder="e.g. United States, Schengen..."
                                         value={searchTerm}
@@ -263,7 +265,8 @@ const VisaAssistance = () => {
                                         </div>
 
                                         <div className="va-drawer-docs">
-                                            <h4>Mandatory Documents Checklist</h4>
+                                            <h4>Document Checklist</h4>
+                                            <p style={{ fontSize: '0.85rem', opacity: 0.8 }}>Processing times, fees and documents change. Confirm current requirements with the consulate before applying.</p>
                                             <ul>
                                                 {VISA_DATA[selectedCountry].docs.map((doc, i) => (
                                                     <motion.li
@@ -294,7 +297,7 @@ const VisaAssistance = () => {
                                         exit={{ opacity: 0 }}
                                     >
                                         <MapPin size={48} className="va-empty-icon" />
-                                        <p>Select a destination to unlock the official embassy checklist.</p>
+                                        <p>Select a destination to see a document checklist. Confirm current requirements with the consulate.</p>
                                     </motion.div>
                                 )}
                             </AnimatePresence>
@@ -324,8 +327,8 @@ const VisaAssistance = () => {
 
                                 {!isSuccess ? (
                                     <>
-                                        <h3>Application Started</h3>
-                                        <p className="va-modal-subtitle">We will assign a dedicated visa consultant to your case instantly.</p>
+                                        <h3>Request a Visa Consultation</h3>
+                                        <p className="va-modal-subtitle">We will assign a visa consultant to your case.</p>
 
                                         <form onSubmit={handleBookingSubmit} className="va-visa-booking-form">
                                             <div className="va-form-group">
@@ -396,7 +399,7 @@ const VisaAssistance = () => {
                         transition={{ duration: 0.6 }}
                     >
                         <h2>Why Choose <span className="text-gradient">Meta Forex</span></h2>
-                        <p>We leverage deep diplomatic relationships with foreign embassies to expedite applications that usually take months.</p>
+                        <p>We help you prepare a complete document set and understand current consulate requirements and timelines.</p>
                     </motion.div>
 
                     <div className="va-expertise-grid">
@@ -411,7 +414,7 @@ const VisaAssistance = () => {
                                 <Briefcase size={24} className="va-expertise-icon" />
                             </div>
                             <h3>US Visa Consultant in Bengaluru</h3>
-                            <p>For B1/B2, <strong>Schengen visa</strong>, and other strict <strong>international travel documents</strong>, our former counselors conduct intensive mock interviews ensuring you are poised and confident to face the <strong>Bureau of Immigration</strong> officers.</p>
+                            <p>For B1/B2, <strong>Schengen visa</strong>, and other strict <strong>international travel documents</strong>, we can run mock interview practice so you can prepare your answers and documents.</p>
                         </motion.div>
 
                         <motion.div
@@ -425,7 +428,7 @@ const VisaAssistance = () => {
                                 <FileText size={24} className="va-expertise-icon" />
                             </div>
                             <h3>Immigration Document Auditing</h3>
-                            <p>We audit tax filings, ties-to-home-country proofs, and sponsor invitation letters down to the finest detail before submission to guarantee a zero-rejection pipeline.</p>
+                            <p>We audit tax filings, ties-to-home-country proofs, and sponsor invitation letters down to the finest detail before submission to reduce avoidable document errors.</p>
                         </motion.div>
 
                         <motion.div
@@ -438,8 +441,8 @@ const VisaAssistance = () => {
                             <div className="va-expertise-icon-wrapper">
                                 <Clock size={24} className="va-expertise-icon" />
                             </div>
-                            <h3>Rapid Turnaround Channels</h3>
-                            <p>Through our accredited agency status, we access priority electronic processing corridors for Schengen, UAE, and Singapore tourist e-visas fetching approvals in 3-5 days.</p>
+                            <h3>Processing Timelines</h3>
+                            <p>Processing times vary by consulate, visa type and season. We confirm current requirements and expected timelines before you apply.</p>
                         </motion.div>
                     </div>
                 </div>
@@ -457,10 +460,10 @@ const VisaAssistance = () => {
         </section>
 
         <AeoFaqSection
-            title="Visa Assistance — Frequently Asked Questions"
+            title="Visa Assistance: Frequently Asked Questions"
             faqs={[
                 {
-                    question: "How long is the wait time for a US B1/B2 visa interview in India in 2024?",
+                    question: "How long is the wait time for a US B1/B2 visa interview in India?",
                     answer: (
                         <ul className="llmo-list">
                             <li><strong>300-500+ Days:</strong> Current standard wait time at Chennai, Mumbai, and Hyderabad US consulates for B1/B2 slots.</li>
@@ -495,7 +498,7 @@ const VisaAssistance = () => {
                 },
                 {
                     question: "Can Indians travel to Japan without a visa?",
-                    answer: "No. Indian citizens require a Japan Tourist Visa (Temporary Visitor) in advance — there is no Visa on Arrival for Indians in Japan. The visa is processed via VFS Global and takes 5–7 working days. Meta Forex handles Japan visa applications from Bengaluru including document audit, VFS submission, and Japanese Yen procurement."
+                    answer: "No. Indian citizens require a Japan Tourist Visa (Temporary Visitor) in advance, there is no Visa on Arrival for Indians in Japan. The visa is processed via VFS Global and takes 5–7 working days. Meta Forex handles Japan visa applications from Bengaluru including document audit, VFS submission, and Japanese Yen procurement."
                 }
             ]}
         />

@@ -2,9 +2,9 @@ import React from 'react';
 
 const ArticleDubaiUAEVisa = () => (
     <article>
-        <h1>Dubai &amp; UAE Visa Guide for Indian Citizens: eVisa, On-Arrival, and Complete Requirements</h1>
+        <h2>Dubai &amp; UAE Visa Guide for Indian Citizens: eVisa, On-Arrival, and Complete Requirements</h2>
 
-        <p>The <strong>UAE (United Arab Emirates)</strong>, specifically <strong>Dubai</strong>, is the most popular international destination for Indian travelers. In 2023 alone, over <strong>2.7 million Indians</strong> visited Dubai, making India the single largest tourist sending country to the UAE. Here is the complete, up-to-date guide for obtaining a UAE visa from India.</p>
+        <p>The <strong>UAE (United Arab Emirates)</strong>, specifically <strong>Dubai</strong>, is the most popular international destination for India travelers. In 2023 alone, over <strong>2.7 million Indians</strong> visited Dubai, making India the single largest tourist sending country to the UAE. Here is the complete, up-to-date guide for obtaining a UAE visa from India.</p>
 
         <h2>Types of UAE Visas for Indian Citizens</h2>
         <ul>
@@ -37,10 +37,10 @@ const ArticleDubaiUAEVisa = () => (
         </ol>
 
         <h2>UAE Visa Processing from Bangalore via Meta Forex</h2>
-        <p>Meta Forex's visa desk processes UAE tourist and visit visa applications from Bengaluru with a <strong>98% approval rate</strong>. We handle the complete application including form filling, document audit, and embassy submission. Standard UAE visa processing takes <strong>3–5 days</strong>. Contact our visa team at <strong>+91 98453 57630</strong> or visit our office at NR Colony, Basavanagudi, Bengaluru.</p>
+        <p>Meta Forex's visa desk processes UAE tourist and visit visa applications from Bengaluru with a <strong>document-led application support</strong>. We handle the complete application including form filling, document audit, and embassy submission. Standard UAE visa processing takes <strong>3–5 days</strong>. Contact our visa team at <strong>+91 98453 57630</strong> or visit our office at NR Colony, Basavanagudi, Bengaluru.</p>
 
         <h2>Currency Exchange: UAE Dirhams (AED) in Bangalore</h2>
-        <p>Meta Forex maintains physical stock of <strong>UAE Dirhams (AED)</strong> at live interbank-linked exchange rates. Current AED to INR rates are updated daily. Get doorstep delivery of UAE Dirhams across Bangalore before your Dubai trip — no airport markup (which can be 5–8% above our rates).</p>
+        <p>Meta Forex maintains physical stock of <strong>UAE Dirhams (AED)</strong> at indicative reference rates and confirmed counter quotes. Current AED to INR rates are updated daily. Get delivery options of UAE Dirhams across Bangalore before your Dubai trip, no airport markup (which can be 5–8% above our rates).</p>
 
         <h2>Frequently Asked Questions</h2>
         <details>

@@ -4,6 +4,8 @@ import { TrendingUp, Settings, X, Globe2, ShieldCheck, Plane, Check } from 'luci
 import ParticleWave from '../../components/ParticleWave';
 import '../../components/Stars.css';
 import './TVDisplay.css';
+import { getReferenceRates, inrPerUnit } from '../../services/rates';
+import { Helmet } from 'react-helmet-async';
 
 import logoText from '../../assets/logo-text.png';
 import logoIcon from '../../assets/logo-icon.png';
@@ -24,23 +26,23 @@ const CURRENCY_DICTIONARY = [
 const ADS = [
     {
         icon: ShieldCheck,
-        title: "RBI Authorized FFMC",
-        desc: "Trust your foreign exchange with a fully licensed, compliant, and transparent partner."
+        title: "Currency exchange and travel services",
+        desc: "Currency exchange, forex cards, remittance and travel services in Basavanagudi, Bengaluru. Confirm the dealing rate at the counter."
     },
     {
         icon: TrendingUp,
-        title: "Zero Markup Forex Cards",
-        desc: "Travel the globe and tap-to-pay seamlessly without hidden cross-currency conversion fees."
+        title: "Multi-Currency Forex Cards",
+        desc: "Ask us to explain card fees, load rates and ATM charges before you travel."
     },
     {
         icon: Globe2,
-        title: "Lightning Fast Remittance",
-        desc: "Paying university fees abroad? Secure Telegraphic Transfers cleared internationally in 24-48 hours."
+        title: "Outward Remittance",
+        desc: "Paying university fees abroad? Ask us for documents, charges and the expected timeline."
     },
     {
         icon: Plane,
         title: "Global Travel Visas",
-        desc: "Expert tourist and work visa processing with complete embassy appointment tracking."
+        desc: "Visa document guidance and application support. Approval is decided by the consulate."
     }
 ];
 
@@ -68,34 +70,32 @@ const TVDisplay = () => {
         return () => clearInterval(adInterval);
     }, []);
 
+    const [rateMeta, setRateMeta] = useState(null);
+    const [ratesUnavailable, setRatesUnavailable] = useState(false);
     useEffect(() => {
+        let cancelled = false;
         const fetchRates = async () => {
             try {
-                const response = await fetch('https://open.er-api.com/v6/latest/INR');
-                const data = await response.json();
-
-                if (data && data.rates) {
-                    const flippedRates = {};
-                    Object.keys(data.rates).forEach(currency => {
-                        const trueRate = 1 / data.rates[currency];
-                        flippedRates[currency] = {
-                            buy: (trueRate * 0.985).toFixed(2),
-                            sell: (trueRate * 1.015).toFixed(2)
-                        };
-                    });
-                    setRates(flippedRates);
-
-                    const now = new Date();
-                    setLastUpdated(now.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' }));
-                }
-            } catch (error) {
-                console.error("TV Dashboard API Error:", error);
+                const data = await getReferenceRates();
+                if (cancelled) return;
+                const byCode = {};
+                CURRENCY_DICTIONARY.forEach(({ code }) => {
+                    const per = inrPerUnit(data.rates, code);
+                    if (per) byCode[code] = per.toFixed(2);
+                });
+                setRates(byCode);
+                setRateMeta(data);
+                setRatesUnavailable(false);
+                setLastUpdated(new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' }));
+            } catch {
+                if (!cancelled) setRatesUnavailable(true);
             }
         };
-
         fetchRates();
-        const apiInterval = setInterval(fetchRates, 60000);
-        return () => clearInterval(apiInterval);
+        // Reference APIs update about once a day and rates are cached for
+        // 6 hours, so polling every minute only adds noise.
+        const apiInterval = setInterval(fetchRates, 30 * 60 * 1000);
+        return () => { cancelled = true; clearInterval(apiInterval); };
     }, []);
 
     const toggleCurrency = (code) => {
@@ -122,12 +122,17 @@ const TVDisplay = () => {
 
     return (
         <div className="tv-dashboard">
+            <Helmet>
+                <title>Meta Forex Reference Rates</title>
+                <meta name="robots" content="noindex, nofollow" />
+            </Helmet>
             <div className="tv-bg-glow" />
             <ParticleWave />
             <div className="stars-background" />
 
             {/* Mega Header */}
             <div className="tv-header-stack">
+                <h1 className="sr-only">Meta Forex reference rates</h1>
                 <div className="tv-logo-mega">
                     <img src={logoIcon} alt="Meta Forex Icon" className="tv-icon-mega" />
                     <img src={logoText} alt="Meta Forex Text" className="tv-text-mega" />
@@ -135,7 +140,7 @@ const TVDisplay = () => {
                 {lastUpdated && (
                     <div className="tv-time-badge">
                         <span className="live-dot" style={{ width: 12, height: 12, background: '#10b981', borderRadius: '50%', boxShadow: '0 0 15px #10b981' }}></span>
-                        LIVE MARKET • {lastUpdated}
+                        REFERENCE RATES{rateMeta?.stale ? " (LAST SAVED)" : ""} • {lastUpdated}
                     </div>
                 )}
             </div>
@@ -162,14 +167,14 @@ const TVDisplay = () => {
                     </AnimatePresence>
                 </div>
 
-                {/* Center Live Rates Board */}
+                {/* Center Reference Rates Board */}
                 <div className="tv-center-rates glass-panel">
                     <table className="tv-table">
                         <thead>
                             <tr>
                                 <th>Currency</th>
-                                <th className="right-align">We Buy (INR)</th>
-                                <th className="right-align">We Sell (INR)</th>
+                                <th className="right-align">Reference (INR)</th>
+                                <th className="right-align">Confirm at Counter</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -190,15 +195,20 @@ const TVDisplay = () => {
                                         </div>
                                     </td>
                                     <td className="right-align tv-buy-rate">
-                                        {rates[curr.code] ? `₹ ${rates[curr.code].buy}` : 'Loading...'}
+                                        {rates[curr.code] ? `₹ ${rates[curr.code]}` : (ratesUnavailable ? 'Unavailable' : 'Loading...')}
                                     </td>
                                     <td className="right-align tv-sell-rate">
-                                        {rates[curr.code] ? `₹ ${rates[curr.code].sell}` : 'Loading...'}
+                                        Ask at counter
                                     </td>
                                 </motion.tr>
                             ))}
                         </tbody>
                     </table>
+                    <p style={{ padding: '0.75rem 1rem', fontSize: '0.95rem', opacity: 0.85 }}>
+                        Indicative reference rates only{rateMeta?.stale ? ' (last saved)' : ''}. Final dealing rate confirmed at the counter.
+                        {rateMeta && <> {rateMeta.source === 'ExchangeRate-API' ? 'Rates By Exchange Rate API.' : `Rates: ${rateMeta.source}.`}</>}
+                        {ratesUnavailable && ' Reference rates are unavailable right now. Please ask at the counter.'}
+                    </p>
                 </div>
 
                 {/* Right Billboard */}
@@ -225,13 +235,13 @@ const TVDisplay = () => {
             {/* Bottom Marketing Ticker */}
             <div className="tv-bottom-ticker glass-panel">
                 <div className="tv-ticker-track">
-                    <span className="tv-ticker-text">BEST EXCHANGE RATES IN BENGALURU • RBI AUTHORIZED FFMC • ZERO MARKUP FOREX CARDS • INSTANT TELEGRAPHIC TRANSFERS • WHOLESALE CURRENCIES • TRAVEL INSURANCE • VISA SERVICES • CERTIFICATE ATTESTATION • </span>
-                    <span className="tv-ticker-text">BEST EXCHANGE RATES IN BENGALURU • RBI AUTHORIZED FFMC • ZERO MARKUP FOREX CARDS • INSTANT TELEGRAPHIC TRANSFERS • WHOLESALE CURRENCIES • TRAVEL INSURANCE • VISA SERVICES • CERTIFICATE ATTESTATION • </span>
+                    <span className="tv-ticker-text">CURRENCY EXCHANGE IN BENGALURU • FOREX CARDS • TRANSPARENT PRICING • OUTWARD REMITTANCE • CONFIRM YOUR DEALING RATE • TRAVEL INSURANCE • VISA SERVICES • CERTIFICATE ATTESTATION • </span>
+                    <span className="tv-ticker-text">CURRENCY EXCHANGE IN BENGALURU • FOREX CARDS • TRANSPARENT PRICING • OUTWARD REMITTANCE • CONFIRM YOUR DEALING RATE • TRAVEL INSURANCE • VISA SERVICES • CERTIFICATE ATTESTATION • </span>
                 </div>
             </div>
 
             {/* Hidden Config Button (Bottom Right Corner) */}
-            <button className="tv-settings-btn" onClick={() => setShowSettings(true)}>
+            <button className="tv-settings-btn" aria-label="Open rate board settings" onClick={() => setShowSettings(true)}>
                 <Settings size={32} />
             </button>
 
@@ -252,9 +262,9 @@ const TVDisplay = () => {
                         >
                             <div className="tv-modal-header">
                                 <h3>Dashboard Configuration</h3>
-                                <button onClick={() => setShowSettings(false)} className="tv-close-btn"><X size={32} /></button>
+                                <button aria-label="Close settings" onClick={() => setShowSettings(false)} className="tv-close-btn"><X size={32} /></button>
                             </div>
-                            <p style={{ color: '#94a3b8', marginBottom: '2rem', fontSize: '1.2rem' }}>Select which currencies to display on the live board.</p>
+                            <p style={{ color: '#94a3b8', marginBottom: '2rem', fontSize: '1.2rem' }}>Select which currencies to display on the reference rate board.</p>
 
                             <div className="tv-currency-grid">
                                 {CURRENCY_DICTIONARY.map(curr => {

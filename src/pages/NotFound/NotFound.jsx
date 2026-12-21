@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { Globe2, FileSearch, ArrowRight } from 'lucide-react';
 import './NotFound.css';
+import { Helmet } from 'react-helmet-async';
 
 const NotFound = () => {
   return (

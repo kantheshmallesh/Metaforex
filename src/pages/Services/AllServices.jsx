@@ -11,8 +11,8 @@ const HUB_DATA = [
         category: "Forex Hub",
         accent: "rgba(16, 185, 129, 0.4)", // Teal
         services: [
-            { title: "Live Currency Exchange", icon: <RefreshCcw size={28} />, desc: "RBI-Authorized FFMC providing instant OTC conversion for 50+ fiat currencies (USD, EUR, GBP, AED, SGD) at live interbank-linked rates with zero hidden commission.", path: "/forex/exchange" },
-            { title: "Multi-Currency Forex Cards", icon: <CreditCard size={28} />, desc: "Load up to 15 foreign currencies on a single reloadable card with 0% cross-currency markup — saving 3.5–5% vs standard bank credit cards on every international transaction.", path: "/forex/cards" },
+            { title: "Currency Exchange", icon: <RefreshCcw size={28} />, desc: "Currency exchange and travel services providing OTC conversion for major fiat currencies (USD, EUR, GBP, AED, SGD) at indicative reference rates and counter quotes with fees explained before you transact.", path: "/forex/exchange" },
+            { title: "Multi-Currency Forex Cards", icon: <CreditCard size={28} />, desc: "Load up to 15 foreign currencies on a single reloadable card with 0% cross-currency markup, saving 3.5–5% vs standard bank credit cards on every international transaction.", path: "/forex/cards" },
             { title: "Outward LRS Remittance", icon: <Key size={28} />, desc: "SWIFT-based outward transfers under the RBI Liberalised Remittance Scheme (LRS) up to $250,000 USD per financial year for university fees, family maintenance, and investments.", path: "/forex/remittance" }
         ]
     },
@@ -20,17 +20,17 @@ const HUB_DATA = [
         category: "Travel Hub",
         accent: "rgba(37, 99, 235, 0.4)", // Blue
         services: [
-            { title: "Air Ticketing", icon: <Plane size={28} />, desc: "IATA-compliant direct flight allocations from 250+ global airlines with corporate business-class rates, group booking discounts, and 24/7 post-landing support.", path: "/travel/air-ticketing" },
-            { title: "Global Tours", icon: <Map size={28} />, desc: "Fully curated private and group tour packages to Europe, Dubai, Southeast Asia, and Maldives — booked directly at wholesale B2B prices via our IATA-approved agency status.", path: "https://payanatrails.com/" },
-            { title: "Travel Insurance", icon: <ShieldCheck size={28} />, desc: "Zero-deductible policies providing up to $500,000 medical hospitalization coverage via a cashless network of 10,000+ global hospitals. Covers trip cancellations and lost baggage.", path: "/travel/insurance" }
+            { title: "Air Ticketing", icon: <Plane size={28} />, desc: "Flight options from major global airlines with corporate business-class rates, group booking discounts, and support during opening hours.", path: "/travel/air-ticketing" },
+            { title: "Global Tours", icon: <Map size={28} />, desc: "Fully curated private and group tour packages to Europe, Dubai, Southeast Asia, and Maldives, booked directly at prices confirmed before booking via our travel services.", path: "https://payanatrails.com/" },
+            { title: "Travel Insurance", icon: <ShieldCheck size={28} />, desc: "Travel insurance options with medical cover, cashless hospital network options and trip cancellation or baggage cover, subject to policy terms and deductible.", path: "/travel/insurance" }
         ]
     },
     {
         category: "Documentation Hub",
         accent: "rgba(139, 92, 246, 0.4)", // Purple
         services: [
-            { title: "Visa Assistance", icon: <Globe size={28} />, desc: "Expert visa consultation for 25+ destinations (USA, UK, Schengen, UAE, Singapore) with DS-160 support, mock consular interviews, and a 98% approval success rate.", path: "/travel/visa" },
-            { title: "Passport Consultancy", icon: <FileText size={28} />, desc: "Official Passport Seva consultancy covering Fresh Issuance, Tatkaal Expeditions (1–3 days), Lost Passport Reissues with FIR filing, and Police Clearance Certificates (PCC).", path: "/travel/passport" },
+            { title: "Visa Assistance", icon: <Globe size={28} />, desc: "Expert visa consultation for multiple destinations (USA, UK, Schengen, UAE, Singapore) with DS-160 support, document checks and interview preparation. Approval is decided by the consulate.", path: "/travel/visa" },
+            { title: "Passport Consultancy", icon: <FileText size={28} />, desc: "Passport assistance for fresh issuance, Tatkaal applications, lost passport reissue guidance and Police Clearance Certificates (PCC).", path: "/travel/passport" },
             { title: "Certificate Attestation", icon: <FileText size={28} />, desc: "Full MEA Apostille (State HRD → New Delhi MEA stamp) and Embassy Attestation for UAE/Qatar for Educational Degrees, Birth Certificates, and Commercial Registries.", path: "/travel/attestation" }
         ]
     }
@@ -79,7 +79,6 @@ const AllServices = () => {
             <SEO
                 title="All Services | Meta Forex - Money Exchange & Travel Solutions"
                 description="Explore Meta Forex's full suite of integrated financial and travel services: live currency exchange, forex cards, outward remittance, air ticketing, and visa assistance."
-                keywords="forex services Bangalore, buy forex cards online, foreign currency exchange, TT remittance from India, international flight ticketing, Schengen visa assistance, Thomas Cook Bangalore alternatives, BookMyForex exchange rates, KSTDC tour packages, passport agent near me"
                 url="https://metaforex.in/services"
                 schemaMarkup={servicesSchema}
             />
@@ -99,7 +98,7 @@ const AllServices = () => {
                 >
                     <h1 className="hub-title">The Complete <span className="text-gradient">Ecosystem.</span></h1>
                     <p className="hub-subtitle">
-                        Meta Forex is an <strong>RBI-Authorized Full Fledged Money Changer (FFMC)</strong> and <strong>IATA-approved travel agency</strong> in Bengaluru. Our integrated ecosystem covers live forex exchange (50+ currencies), LRS remittance (up to $250,000/year), zero-markup multi-currency cards, visa processing for 25+ countries, Tatkaal passport services, and MEA Apostille — all under one roof.
+                        Meta Forex is an <strong>currency exchange and travel services provider</strong> and <strong>travel services provider</strong> in Bengaluru. Our integrated ecosystem covers currency exchange (major currencies), LRS remittance (up to $250,000/year), transparent-pricing multi-currency cards, visa processing for multiple countries, Tatkaal passport services, and MEA Apostille, all under one roof.
                     </p>
                 </motion.div>
 

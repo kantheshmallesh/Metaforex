@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowRightLeft, ChevronDown, Check, X, Send, Lock, ArrowLeft, Mail, Phone, User, CheckCircle } from 'lucide-react';
 import './CurrencyConverterWidget.css';
+import { getReferenceRates } from '../services/rates';
 
 const CURRENCIES = [
     { code: 'INR', symbol: '₹', name: 'Indian Rupee', flag: '🇮🇳' },
@@ -46,28 +47,15 @@ const CurrencyConverterWidget = () => {
         }
     }, [step]);
 
-    // Fetch live rates natively relative to USD logic or generic Base
+    const [rateMeta, setRateMeta] = useState(null);
+    const [ratesUnavailable, setRatesUnavailable] = useState(false);
     useEffect(() => {
-        const fetchRates = async () => {
-            try {
-                // We use USD as the base from er-api
-                const res = await fetch("https://open.er-api.com/v6/latest/USD");
-                const data = await res.json();
-                if (data && data.rates) {
-                    setRates(data.rates);
-                }
-            } catch (err) {
-                console.error("Failed to fetch rates:", err);
-                // Fallback hardcoded rates (approximate for UI stability)
-                setRates({
-                    INR: 83.5, EUR: 0.92, GBP: 0.79, AED: 3.67, 
-                    AUD: 1.54, CAD: 1.37, SGD: 1.35, THB: 36.5, JPY: 155.0, USD: 1
-                });
-            } finally {
-                setIsLoadingRates(false);
-            }
-        };
-        fetchRates();
+        let cancelled = false;
+        getReferenceRates()
+            .then((data) => { if (!cancelled) { setRates(data.rates); setRateMeta(data); } })
+            .catch(() => { if (!cancelled) { setRateMeta(null); setRatesUnavailable(true); } })
+            .finally(() => { if (!cancelled) setIsLoadingRates(false); });
+        return () => { cancelled = true; };
     }, []);
 
     // Effect: Calculate when inputs or rates change
@@ -75,7 +63,9 @@ const CurrencyConverterWidget = () => {
         if (!isLoadingRates && rates[sendCurr.code] && rates[getCurr.code]) {
             // Conversion math: (Amount / SendRateToUSD) * GetRateToUSD
             // Example: send 1000 INR -> USD -> EUR
-            const amountInUSD = parseFloat(sendAmount) / rates[sendCurr.code];
+            const parsed = parseFloat(sendAmount);
+            if (!Number.isFinite(parsed) || parsed <= 0) { setGetAmount('0.00'); return; }
+            const amountInUSD = parsed / rates[sendCurr.code];
             const finalAmount = amountInUSD * rates[getCurr.code];
             
             // Add a small 1.5% margin simulation if dealing with foreign currencies, unless it's pure logic
@@ -86,7 +76,8 @@ const CurrencyConverterWidget = () => {
 
     // Derived Rate String
     const getRateString = () => {
-        if (isLoadingRates || !rates[sendCurr.code]) return 'Loading live rate...';
+        if (ratesUnavailable) return 'Reference rates are unavailable right now. WhatsApp +91 98453 57630 for a dealing quote.';
+        if (isLoadingRates || !rates[sendCurr.code]) return 'Loading reference rate...';
         const singleUnitInUSD = 1 / rates[sendCurr.code];
         const singleUnitConverted = singleUnitInUSD * rates[getCurr.code];
         return `1 ${sendCurr.code} = ${singleUnitConverted.toFixed(4)} ${getCurr.code}`;
@@ -121,9 +112,9 @@ const CurrencyConverterWidget = () => {
 
         const payload = {
             access_key: "29089452-23e8-4631-8a88-b482d844240e",
-            subject: `New Rate Lock-in Request from ${formData.name}`,
+            subject: `New Rate Quote Request from ${formData.name}`,
             from_name: "Meta Forex Calculator",
-            message: `User specifically locked in a rate via the Exchange Calculator!\n\nName: ${formData.name}\nPhone: ${formData.phone}\nEmail: ${formData.email}\n\nExchange Details:\nWanting to send: ${sendAmount} ${sendCurr.code}\nExpecting to get: ${getAmount} ${getCurr.code}\nRate Locked: ${getRateString()}`,
+            message: `User specifically requested a rate via the Exchange Calculator!\n\nName: ${formData.name}\nPhone: ${formData.phone}\nEmail: ${formData.email}\n\nExchange Details:\nWanting to send: ${sendAmount} ${sendCurr.code}\nExpecting to get: ${getAmount} ${getCurr.code}\nIndicative rate: ${getRateString()}`,
             ...formData
         };
 
@@ -134,7 +125,8 @@ const CurrencyConverterWidget = () => {
                 body: JSON.stringify(payload)
             });
 
-            if (response.ok) {
+            const result = await response.json().catch(() => ({}));
+            if (response.ok && result.success) {
                 setSubmitSuccess(true);
                 // Reset after 3 seconds
                 setTimeout(() => {
@@ -144,15 +136,11 @@ const CurrencyConverterWidget = () => {
                 }, 3500);
             } else {
                 console.error("Form submission failed.");
+                alert('Could not send. Please WhatsApp +91 98453 57630 or call us. Your details are still on this form.');
             }
         } catch (error) {
             console.error("Submission error:", error);
-            // Spoof success for demo robustness
-            setSubmitSuccess(true);
-            setTimeout(() => {
-                setStep(1);
-                setSubmitSuccess(false);
-            }, 3500);
+            alert('Could not send. Please WhatsApp +91 98453 57630.');
         } finally {
             setIsSubmitting(false);
         }
@@ -172,25 +160,36 @@ const CurrencyConverterWidget = () => {
                         <div className="ccx-header">
                             <h3>Currency Converter</h3>
                             <div className="live-rate-badge">
-                                <span className="live-dot" /> Live Rate
+                                <span className="live-dot" /> Reference Rate
                             </div>
                         </div>
 
+                        {rateMeta && (
+                            <p className="ccx-rate-note">
+                                Indicative reference rate{rateMeta.stale ? ' (last saved)' : ''}. Final dealing rate confirmed by Meta Forex.{' '}
+                                <a href={rateMeta.sourceUrl} target="_blank" rel="noopener noreferrer">
+                                    {rateMeta.source === 'ExchangeRate-API' ? 'Rates By Exchange Rate API' : `Rates: ${rateMeta.source}`}
+                                </a>
+                            </p>
+                        )}
                         {/* Send Group */}
                         <div className="ccx-field-group">
-                            <span className="ccx-label">You Send</span>
+                            <label className="ccx-label" htmlFor="ccx-send-amount">You Send</label>
                             <div className="ccx-input-row">
-                                <div className="ccx-currency-selector" onClick={() => openDropdown('send')}>
+                                <button type="button" className="ccx-currency-selector" aria-label={`Send currency: ${sendCurr.code}. Change currency`} onClick={() => openDropdown('send')}>
                                     {sendCurr.code} <ChevronDown size={16} />
-                                </div>
+                                </button>
                                 <div className="ccx-value-display">
                                     <span className="ccx-symbol">{sendCurr.symbol}</span>
-                                    <input 
-                                        type="number" 
-                                        className="ccx-input" 
-                                        value={sendAmount} 
+                                    <input
+                                        id="ccx-send-amount"
+                                        type="number"
+                                        inputMode="decimal"
+                                        className="ccx-input"
+                                        value={sendAmount}
                                         onChange={(e) => setSendAmount(e.target.value)}
                                         min="0"
+                                        aria-describedby="ccx-rate-note"
                                     />
                                 </div>
                             </div>
@@ -205,34 +204,41 @@ const CurrencyConverterWidget = () => {
 
                         {/* Get Group */}
                         <div className="ccx-field-group">
-                            <span className="ccx-label">You Get</span>
+                            <label className="ccx-label" htmlFor="ccx-get-amount">You Get (indicative)</label>
                             <div className="ccx-input-row">
-                                <div className="ccx-currency-selector" onClick={() => openDropdown('get')}>
+                                <button type="button" className="ccx-currency-selector" aria-label={`Receive currency: ${getCurr.code}. Change currency`} onClick={() => openDropdown('get')}>
                                     {getCurr.code} <ChevronDown size={16} />
-                                </div>
+                                </button>
                                 <div className="ccx-value-display">
                                     <span className="ccx-symbol">{getCurr.symbol}</span>
                                     {/* This input is purely visual/readonly as per conventional calculators */}
-                                    <input 
-                                        type="text" 
-                                        className="ccx-input" 
-                                        value={getAmount} 
+                                    <input
+                                        id="ccx-get-amount"
+                                        type="text"
+                                        className="ccx-input"
+                                        value={getAmount}
                                         readOnly
+                                        aria-label={`Indicative amount you get in ${getCurr.code}`}
                                     />
                                 </div>
                             </div>
                         </div>
 
-                        <div className="ccx-rate-display">
+                        <div className="ccx-rate-display" id="ccx-rate-note" role="status">
                             {getRateString()}
                         </div>
 
-                        <button className="btn-primary ccx-btn-block" onClick={() => setStep(2)}>
-                            Lock in Rate
+                        <button className="btn-primary ccx-btn-block" disabled={ratesUnavailable || !(parseFloat(sendAmount) > 0)} onClick={() => setStep(2)}>
+                            Get Dealing Quote
                         </button>
+                        {ratesUnavailable && (
+                            <p className="ccx-footer-note" role="alert">
+                                Reference rates could not be loaded. Please WhatsApp +91 98453 57630 for a dealing quote.
+                            </p>
+                        )}
                         
                         <div className="ccx-footer-note">
-                            * For actual rate reach out to Meta forex team. T&C apply.
+                            * Indicative reference rate. Confirm the dealing rate with Meta Forex.
                         </div>
                     </motion.div>
                 )}
@@ -251,29 +257,29 @@ const CurrencyConverterWidget = () => {
                                 <motion.div initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ type: 'spring' }}>
                                     <CheckCircle size={64} color="#10b981" />
                                 </motion.div>
-                                <h3>Rate Locked!</h3>
-                                <p style={{ color: 'var(--text-secondary)' }}>Our forex team will contact you shortly to process your exchange of {sendAmount} {sendCurr.code}.</p>
+                                <h3>Enquiry Sent</h3>
+                                <p style={{ color: 'var(--text-secondary)' }}>We will contact you to confirm the dealing rate for {sendAmount} {sendCurr.code}. No exchange has been booked yet.</p>
                             </div>
                         ) : (
                             <>
                                 <div className="ccx-header" style={{ marginBottom: '1rem' }}>
-                                    <h3>Secure this Rate</h3>
+                                    <h3>Request a Dealing Quote</h3>
                                     <button className="ccx-back-btn" onClick={() => setStep(1)}>
                                         <ArrowLeft size={16} /> Edit
                                     </button>
                                 </div>
                                 
                                 <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', marginBottom: '1rem' }}>
-                                    You are locking in an exchange to receive <strong>{getCurr.symbol}{getAmount}</strong>. Provide your details to continue.
+                                    Indicative amount: <strong>{getCurr.symbol}{getAmount}</strong> for {sendCurr.symbol}{sendAmount}. This is not a rate lock. We will confirm the dealing rate, fees and documents before any transaction.
                                 </p>
 
                                 <form onSubmit={handleFormSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-                                    <input type="checkbox" name="botcheck" className="hidden" style={{ display: 'none' }} />
+                                    <input aria-label="Botcheck" type="checkbox" name="botcheck" className="hidden" style={{ display: 'none' }} />
                                     <div className="ccx-form-group">
                                         <label className="ccx-label">Full Name</label>
                                         <div style={{ position: 'relative' }}>
                                             <User size={18} style={{ position: 'absolute', top: '50%', left: '12px', transform: 'translateY(-50%)', color: 'rgba(255,255,255,0.4)' }} />
-                                            <input 
+                                            <input aria-label="Full name" 
                                                 type="text" 
                                                 className="ccx-form-input" 
                                                 style={{ paddingLeft: '2.5rem', width: '100%' }}
@@ -288,12 +294,12 @@ const CurrencyConverterWidget = () => {
                                         <label className="ccx-label">Phone Number</label>
                                         <div style={{ position: 'relative' }}>
                                             <Phone size={18} style={{ position: 'absolute', top: '50%', left: '12px', transform: 'translateY(-50%)', color: 'rgba(255,255,255,0.4)' }} />
-                                            <input 
+                                            <input aria-label="Phone number" 
                                                 type="tel" 
                                                 className="ccx-form-input" 
                                                 style={{ paddingLeft: '2.5rem', width: '100%' }}
                                                 required 
-                                                placeholder="+91 98765 43210"
+                                                placeholder="+91 98765 43210" pattern="[+0-9][0-9\s-]{9,14}" title="Enter a valid phone number with at least 10 digits"
                                                 value={formData.phone}
                                                 onChange={(e) => setFormData({...formData, phone: e.target.value})}
                                             />
@@ -303,7 +309,7 @@ const CurrencyConverterWidget = () => {
                                         <label className="ccx-label">Email Address</label>
                                         <div style={{ position: 'relative' }}>
                                             <Mail size={18} style={{ position: 'absolute', top: '50%', left: '12px', transform: 'translateY(-50%)', color: 'rgba(255,255,255,0.4)' }} />
-                                            <input 
+                                            <input aria-label="Email address" 
                                                 type="email" 
                                                 className="ccx-form-input" 
                                                 style={{ paddingLeft: '2.5rem', width: '100%' }}
@@ -316,7 +322,7 @@ const CurrencyConverterWidget = () => {
                                     </div>
 
                                     <button type="submit" className="btn-primary ccx-btn-block" style={{ marginTop: '0.5rem', display: 'flex', justifyContent: 'center', gap: '0.5rem' }} disabled={isSubmitting}>
-                                        {isSubmitting ? 'Transmitting...' : <><Lock size={18} /> Confirm Lock-in</>}
+                                        {isSubmitting ? 'Sending...' : <><Lock size={18} /> Request Quote</>}
                                     </button>
                                 </form>
                             </>
@@ -336,12 +342,13 @@ const CurrencyConverterWidget = () => {
                     >
                         <div className="ccx-dropdown-header">
                             <h3>Select Currency</h3>
-                            <button onClick={() => setIsDropdownOpen(false)} style={{ color: 'white' }}><X size={24} /></button>
+                            <button aria-label="Close currency list" onClick={() => setIsDropdownOpen(false)} style={{ color: 'white' }}><X size={24} /></button>
                         </div>
                         <div className="ccx-dropdown-list">
                             {CURRENCIES.map(curr => (
-                                <div 
-                                    key={curr.code} 
+                                <button
+                                    type="button"
+                                    key={curr.code}
                                     className="ccx-dropdown-item"
                                     onClick={() => selectCurrency(curr)}
                                 >
@@ -355,7 +362,7 @@ const CurrencyConverterWidget = () => {
                                     {(dropdownTarget === 'send' ? sendCurr.code : getCurr.code) === curr.code && (
                                         <Check size={20} color="var(--accent)" />
                                     )}
-                                </div>
+                                </button>
                             ))}
                         </div>
                     </motion.div>

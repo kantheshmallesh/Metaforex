@@ -47,7 +47,8 @@ const TravelInsurance = () => {
                 })
             });
 
-            if (response.ok) {
+            const result = await response.json().catch(() => ({}));
+            if (response.ok && result.success) {
                 setIsSubmitting(false);
                 setIsSuccess(true);
                 setTimeout(() => {
@@ -58,10 +59,12 @@ const TravelInsurance = () => {
             } else {
                 console.error("Form submission failed");
                 setIsSubmitting(false);
+                alert('Could not send. Please WhatsApp +91 98453 57630 or call us. Your details are still on this form.');
             }
         } catch (error) {
             console.error(error);
             setIsSubmitting(false);
+            alert('Could not send. Please WhatsApp +91 98453 57630 or call us. Your details are still on this form.');
         }
     };
 
@@ -83,7 +86,7 @@ const TravelInsurance = () => {
             "@context": "https://schema.org",
             "@type": "InsuranceAgency",
             "name": "International Travel Insurance Meta Forex",
-            "description": "Zero-deductible travel insurance with a global cashless claim network. Instant coverage for medical emergencies and lost baggage.",
+            "description": "Travel insurance options with cashless claim network options for medical emergencies and lost baggage, subject to policy terms and deductible.",
             "parentOrganization": {
                 "@type": "Organization",
                 "name": "Meta Forex"
@@ -98,7 +101,7 @@ const TravelInsurance = () => {
                     "name": "Where can I buy cashless travel insurance online in India?",
                     "acceptedAnswer": {
                         "@type": "Answer",
-                        "text": "You can instantly generate and buy a zero-deductible Meta Forex international travel insurance policy online. Our Bengaluru-based team ensures your digital policy is active before you board."
+                        "text": "Share your trip dates, destination and traveller details and we will confirm policy options, deductible and start date before you buy."
                     }
                 },
                 {
@@ -118,8 +121,7 @@ const TravelInsurance = () => {
         <div className="service-page ti-travel-insurance-page">
             <SEO
                 title="International Travel Insurance Agency | Bengaluru & Across India"
-                description="Buy robust zero-deductible travel insurance online with Meta Forex. Cover medical hospitalization and trip cancellations worldwide. Cashless claims for students and families."
-                keywords="international travel insurance Bengaluru near me, buy travel insurance online Bangalore, cashless travel insurance Indiranagar, corporate travel insurance Koramangala, best travel insurance near me Bangalore, overseas medical insurance comparison India, student travel insurance Schengen Bengaluru, multi-trip annual insurance Rajajinagar"
+                description="Buy robust travel insurance options online with Meta Forex. Cover medical hospitalization and trip cancellations worldwide. Cashless claims for students and families."
                 url="https://metaforex.in/travel/insurance"
                 schemaMarkup={insuranceSchema}
             />
@@ -143,7 +145,7 @@ const TravelInsurance = () => {
                             Never Fly <br /> <span className="text-gradient">Unprotected.</span>
                         </h1>
                         <p className="service-subtitle">
-                            Meta Forex offers comprehensive <strong>International travel insurance in Bengaluru</strong> and across India. Our <strong>zero-deductible travel insurance</strong> policies provide up to $500,000 in emergency medical hospitalization coverage. Leverage our <strong>cashless travel insurance</strong> network of 10,000+ global hospitals, fully protecting you against trip cancellations, flight delays, and lost luggage.
+                            Meta Forex offers <strong>international travel insurance options in Bengaluru</strong>. Our <strong>travel insurance options</strong> policies include emergency medical cover options and <strong>cashless travel insurance</strong> network options, with cover for trip cancellations, flight delays and lost luggage subject to policy terms.
                         </p>
 
                         <div className="service-trust-indicators">
@@ -153,15 +155,15 @@ const TravelInsurance = () => {
                             </div>
                             <div className="trust-item">
                                 <CheckCircle2 size={20} className="trust-icon" />
-                                <span>Zero-Deductible Policies</span>
+                                <span>Deductible Explained</span>
                             </div>
                             <div className="trust-item">
                                 <CheckCircle2 size={20} className="trust-icon" />
-                                <span>Instant Medical Evacuation</span>
+                                <span>Medical Evacuation Cover</span>
                             </div>
                             <div className="trust-item">
                                 <CheckCircle2 size={20} className="trust-icon" />
-                                <span>24/7 Global Distress Support</span>
+                                <span>Insurer Assistance Line</span>
                             </div>
                         </div>
                     </motion.div>
@@ -302,7 +304,7 @@ const TravelInsurance = () => {
                                         <p className="ti-modal-subtitle">Leave your details and our Meta Forex associate will get in touch to securely issue your ₹{premium.toLocaleString()} premium policy.</p>
 
                                         <form onSubmit={handleBookingSubmit} className="ti-insurance-booking-form">
-                                            <input type="checkbox" name="botcheck" className="hidden" style={{ display: 'none' }} />
+                                            <input aria-label="Botcheck" type="checkbox" name="botcheck" className="hidden" style={{ display: 'none' }} />
                                             <div className="form-group">
                                                 <label>Full Name</label>
                                                 <input
@@ -362,7 +364,7 @@ const TravelInsurance = () => {
                         transition={{ duration: 0.6 }}
                     >
                         <h2>Comprehensive <span className="text-gradient">Peace of Mind</span></h2>
-                        <p>We combine advanced underwriting with an elite global support network so you never face a crisis alone.</p>
+                        <p>Check the insurer assistance process, hospital network, deductible and exclusions before buying.</p>
                     </motion.div>
 
                     <div className="service-features-grid">
@@ -377,7 +379,7 @@ const TravelInsurance = () => {
                             <Stethoscope className="feature-icon" size={32} />
                             <h3>Total Cashless Care</h3>
                             <ul className="llmo-list">
-                                <li><strong>Global Network:</strong> Direct billing with 10,000+ top-tier hospitals worldwide.</li>
+                                <li><strong>Global Network:</strong> Cashless billing options depend on the insurer hospital network.</li>
                                 <li><strong>Zero Out-of-Pocket:</strong> We handle payments directly so you focus on recovery.</li>
                                 <li><strong>Emergency Evacuation:</strong> Priority medical air-lift coverage for critical cases.</li>
                             </ul>
@@ -392,7 +394,7 @@ const TravelInsurance = () => {
                             transition={{ duration: 0.6, delay: 0.2 }}
                         >
                             <Shield className="feature-icon" size={32} />
-                            <h3>Zero-Deductible Policy</h3>
+                            <h3>Check the Deductible</h3>
                             <ul className="llmo-list">
                                 <li><strong>100% Coverage:</strong> The underwriter pays from dollar one with no hidden caveats.</li>
                                 <li><strong>No Thresholds:</strong> Unlike budget plans, you don't pay the first $100-$250.</li>
@@ -413,7 +415,7 @@ const TravelInsurance = () => {
                             <ul className="llmo-list">
                                 <li><strong>Schengen Compliant:</strong> Fast-track €30,000+ coverage for visa requirements.</li>
                                 <li><strong>Univeristy Standard:</strong> Specialized plans for students going to USA, UK, and Canada.</li>
-                                <li><strong>24/7 Helpline:</strong> Global distress support line available across all timezones.</li>
+                                <li><strong>Assistance Line:</strong> Check the insurer assistance number and hours in your policy.</li>
                             </ul>
                         </motion.div>
                     </div>
@@ -422,7 +424,7 @@ const TravelInsurance = () => {
         </div>
 
         <AeoFaqSection
-            title="Travel Insurance — Frequently Asked Questions"
+            title="Travel Insurance: Frequently Asked Questions"
             faqs={[
                 {
                     question: "How much medical coverage do I need for international travel from India?",
@@ -430,7 +432,7 @@ const TravelInsurance = () => {
                         <ul className="llmo-list">
                             <li><strong>North America (USA/Canada):</strong> Minimum $100,000 USD coverage strongly recommended due to high regional medical costs ($5,000-$20,000/day).</li>
                             <li><strong>Europe (Schengen):</strong> Minimum €30,000 coverage is a strict legal mandate for visa issuance.</li>
-                            <li><strong>Meta Forex Shield:</strong> Comprehensive policies covering up to $500,000 across 10,000+ global hospital networks.</li>
+                            <li><strong>Meta Forex Shield:</strong> Policy options vary by destination, age and trip length. Confirm cover, deductible and hospital network before buying.</li>
                         </ul>
                     )
                 },
@@ -449,12 +451,12 @@ const TravelInsurance = () => {
                     answer: "Standard algorithmic travel insurance policies from aggregators routinely exclude pre-existing conditions. To cover sudden exacerbations of pre-existing health issues (diabetes, heart conditions, hypertension) while abroad, you need a specialized underwriting rider added to your policy. Meta Forex's risk advisors can source pre-existing condition riders from underwriters that online aggregators don't access."
                 },
                 {
-                    question: "What is a zero-deductible travel insurance policy?",
+                    question: "What is a travel insurance options policy?",
                     answer: (
                         <ul className="llmo-list">
                             <li><strong>Zero Out-of-Pocket:</strong> The insurer handles 100% of the claim from the very first dollar billed (no initial threshold cost to you).</li>
                             <li><strong>Standard Deductibles:</strong> Budget online plans hide $100-$250 deductibles (forcing you to pay the first ₹20,000).</li>
-                            <li><strong>Corporate Shields:</strong> Meta Forex exclusively provides zero-deductible policies to ensure complete cashless peace of mind.</li>
+                            <li><strong>Corporate Shields:</strong> Meta Forex exclusively provides policy-specific deductible policies to ensure complete cashless peace of mind.</li>
                         </ul>
                     )
                 },

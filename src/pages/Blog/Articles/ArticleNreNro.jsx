@@ -30,11 +30,11 @@ const ArticleNreNro = () => {
             </ul>
 
             <h2>Why Meta Forex Beats the NRO Bank</h2>
-            <p>Indian banks usually penalize NRI outward remittances with a severe "Card Rate" spread. Because Meta Forex operates as an elite wholesale FFMC desk, we process NRO repatriations using real-time wholesale Spot Rates. On a $100,000 property sale, executing the repatriation through Meta Forex instead of a retail bank can save an NRI over $1,500 (₹1.25 Lakhs) in hidden exchange rate margins.</p>
+            <p>Indian banks usually penalize NRI outward remittances with a severe "Card Rate" spread. For NRO repatriation, compare the confirmed dealing rate, fees, documents and timeline before choosing a provider.</p>
 
             <div className="article-cta-box">
                 <h3>Clear Your NRO Repatriation Today</h3>
-                <p>Don't let your Indian capital rot in an NRO account. Our NRI Cell handles the CA tax compliance and executes the TT at wholesale currency rates.</p>
+                <p>Don't let your Indian capital rot in an NRO account. Our NRI Cell handles the CA tax compliance and executes the TT at confirmed dealing rates.</p>
                 <Link to="/contact" className="article-cta-btn">
                     Contact The NRI Desk <ArrowRight size={18} />
                 </Link>

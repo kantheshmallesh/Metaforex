@@ -1,7 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Send, Banknote, ShieldCheck, Clock, MapPin, X, User, Mail, Phone } from 'lucide-react';
-import Globe from 'react-globe.gl';
 import ParticleWave from '../../../components/ParticleWave';
 import SEO from '../../../components/SEO';
 import AeoFaqSection from '../../../components/AeoFaqSection';
@@ -9,13 +8,13 @@ import './ForexRemittance.css';
 
 const COUNTRIES = [
     { id: 'in', name: 'India (INR)', lat: 20.59, lng: 78.96, speed: 'Network Core', limit: 'LRS Limit' },
-    { id: 'us', name: 'United States (USD)', lat: 37.09, lng: -95.71, speed: 'Next Day', limit: '$250K/Yr' },
-    { id: 'uk', name: 'United Kingdom (GBP)', lat: 51.5, lng: -0.12, speed: 'Same Day', limit: '£250K/Yr Eqv.' },
-    { id: 'eu', name: 'Europe (EUR)', lat: 50.85, lng: 4.35, speed: '24 - 48 Hrs', limit: '€250K/Yr Eqv.' },
-    { id: 'ae', name: 'UAE (AED)', lat: 23.42, lng: 53.84, speed: 'Same Day', limit: 'AED 900K/Yr Eqv.' },
-    { id: 'au', name: 'Australia (AUD)', lat: -25.27, lng: 133.77, speed: '24 - 48 Hrs', limit: 'A$ 350K/Yr Eqv.' },
-    { id: 'sg', name: 'Singapore (SGD)', lat: 1.35, lng: 103.81, speed: 'Same Day', limit: 'S$ 300K/Yr Eqv.' },
-    { id: 'ca', name: 'Canada (CAD)', lat: 56.13, lng: -106.34, speed: 'Next Day', limit: 'C$ 330K/Yr Eqv.' }
+    { id: 'us', name: 'United States (USD)', lat: 37.09, lng: -95.71, speed: 'Confirm timeline', limit: '$250K/Yr' },
+    { id: 'uk', name: 'United Kingdom (GBP)', lat: 51.5, lng: -0.12, speed: 'Confirm timeline', limit: '£250K/Yr Eqv.' },
+    { id: 'eu', name: 'Europe (EUR)', lat: 50.85, lng: 4.35, speed: 'Confirm timeline', limit: '€250K/Yr Eqv.' },
+    { id: 'ae', name: 'UAE (AED)', lat: 23.42, lng: 53.84, speed: 'Confirm timeline', limit: 'AED 900K/Yr Eqv.' },
+    { id: 'au', name: 'Australia (AUD)', lat: -25.27, lng: 133.77, speed: 'Confirm timeline', limit: 'A$ 350K/Yr Eqv.' },
+    { id: 'sg', name: 'Singapore (SGD)', lat: 1.35, lng: 103.81, speed: 'Confirm timeline', limit: 'S$ 300K/Yr Eqv.' },
+    { id: 'ca', name: 'Canada (CAD)', lat: 56.13, lng: -106.34, speed: 'Confirm timeline', limit: 'C$ 330K/Yr Eqv.' }
 ];
 
 const ForexRemittance = () => {
@@ -25,11 +24,17 @@ const ForexRemittance = () => {
 
     const [sourceRoute, setSourceRoute] = useState(COUNTRIES[0]); // India origin by default
     const [activeRoute, setActiveRoute] = useState(COUNTRIES[1]); // USA destination by default
-    const [isSimulating, setIsSimulating] = useState(false);
-    const [arcData, setArcData] = useState([]);
+    const [arcData] = useState([]);
 
     // Iteration 68: Procurement Modal Hooks
     const [isModalOpen, setIsModalOpen] = useState(false);
+    const [Globe, setGlobe] = useState(null);
+    useEffect(() => {
+        let cancelled = false;
+        const load = () => import('react-globe.gl').then((m) => { if (!cancelled) setGlobe(() => m.default); }).catch(() => {});
+        const idle = window.requestIdleCallback ? window.requestIdleCallback(load, { timeout: 2500 }) : setTimeout(load, 1200);
+        return () => { cancelled = true; if (window.cancelIdleCallback) window.cancelIdleCallback(idle); else clearTimeout(idle); };
+    }, []);
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [showSuccessMessage, setShowSuccessMessage] = useState(false);
 
@@ -59,56 +64,6 @@ const ForexRemittance = () => {
             globeRef.current.controls().enableZoom = false; // Disable scroll zoom locking the page
         }
     }, []);
-
-    const handleSimulate = () => {
-        if (isSimulating || sourceRoute.id === activeRoute.id) return;
-        setIsSimulating(true);
-
-        // Instantly Halt Orbit
-        if (globeRef.current) {
-            globeRef.current.controls().autoRotate = false;
-        }
-
-        // Calculate direct geographic mathematical midpoint
-        // Simple mean average is sufficient for viewport snapping on WebGL scales
-        const midLat = (sourceRoute.lat + activeRoute.lat) / 2;
-        let midLng = (sourceRoute.lng + activeRoute.lng) / 2;
-
-        // Account for Anti-Meridian crossing (e.g., USA to Asia) to prevent snapping the wrong way
-        if (Math.abs(sourceRoute.lng - activeRoute.lng) > 180) {
-            midLng += 180;
-            if (midLng > 180) midLng -= 360;
-        }
-
-        // Pan Camera over 1 second to directly frame the geographical center of the arc with a higher altitude for scope
-        if (globeRef.current) {
-            globeRef.current.pointOfView({ lat: midLat, lng: midLng, altitude: 2.2 }, 1000);
-        }
-
-        // Generate 3D arc from source to destination
-        const newArc = {
-            startLat: sourceRoute.lat,
-            startLng: sourceRoute.lng,
-            endLat: activeRoute.lat,
-            endLng: activeRoute.lng,
-            color: ['rgba(16, 185, 129, 0.8)', 'rgba(16, 185, 129, 1)'] // Extreme neon saturation across length
-        };
-
-        // Instant render! Drops a solid unblinking green geodesic tube locked directly to the Earth crust immediately
-        setArcData([newArc]);
-
-        // 10 Second Simulation Hold (1s Pan + 9s Hold)
-        setTimeout(() => {
-            setIsSimulating(false);
-            setArcData([]);
-            // Release the Earth back into orbit
-            if (globeRef.current) {
-                globeRef.current.controls().autoRotate = true;
-            }
-            // Fire Feedback Message
-            setShowSuccessMessage(true);
-        }, 10000);
-    };
 
     const handleTransferSubmit = async (e) => {
         e.preventDefault();
@@ -151,18 +106,22 @@ const ForexRemittance = () => {
                 })
             });
 
-            if (response.ok) {
+            const result = await response.json().catch(() => ({}));
+            if (response.ok && result.success) {
                 setIsSubmitting(false);
-                setIsModalOpen(false); // Close Modal immediately
-                setShowSuccessMessage(false); // Reset feedback
-                handleSimulate(); // Trigger the 10s Arc Routing Engine
+                setIsModalOpen(false);
+                // The enquiry was sent. No transfer has been executed, so
+                // confirm immediately instead of simulating a SWIFT routing.
+                setShowSuccessMessage(true);
             } else {
                 console.error("Form submission failed");
                 setIsSubmitting(false);
+                alert('Could not send. Please WhatsApp +91 98453 57630 or call us. Your details are still on this form.');
             }
         } catch (error) {
             console.error(error);
             setIsSubmitting(false);
+            alert('Could not send. Please WhatsApp +91 98453 57630 or call us. Your details are still on this form.');
         }
     };
 
@@ -226,7 +185,7 @@ const ForexRemittance = () => {
                     "name": "How long does a student university fee remittance take?",
                     "acceptedAnswer": {
                         "@type": "Answer",
-                        "text": "Meta Forex processes A2 student university fee transfers within 24-48 hours via SWIFT, ensuring your university abroad receives the exact amount without intermediary bank deduction surprises."
+                        "text": "Meta Forex helps with A2 student university fee transfers via SWIFT. Charges, intermediary deductions and timelines are confirmed before processing."
                     }
                 }
             ]
@@ -238,8 +197,7 @@ const ForexRemittance = () => {
         <div className="service-page forex-remit-page">
             <SEO
                 title="International Outward Remittance | Wire Transfers from India"
-                description="Send money abroad safely from Bengaluru or anywhere in India. Meta Forex offers the lowest TT remittance rates for university fees in USA, UK, Canada, and Australia."
-                keywords="best outward remittance Bengaluru near me, send money abroad Bangalore, student university fee transfer LRS, wire transfer USA, Telegraphic Transfer Indiranagar, SWIFT transfer Koramangala, BookMyForex wire transfer alternative, ICICI outward remittance Bangalore, remittance for family maintenance Jayanagar, lowest TT rates India"
+                description="Send money abroad safely from Bengaluru or anywhere in India. Meta Forex offers the competitive TT remittance quotes for university fees in USA, UK, Canada, and Australia."
                 url="https://metaforex.in/forex/remittance"
                 schemaMarkup={remitSchema}
             />
@@ -264,13 +222,13 @@ const ForexRemittance = () => {
                             Send Money <br /> <span className="text-gradient">Across the World.</span>
                         </h1>
                         <p className="service-subtitle">
-                            Meta Forex executes secure <strong>outward remittance from India</strong> under the RBI Liberalised Remittance Scheme (LRS). Resident Indians can transfer up to <strong>$250,000 USD per financial year</strong> via our <strong>SWIFT Telegraphic Transfer (TT)</strong> network. We guarantee 24-48 hour clearance times for A2 Student University Fees and Family Maintenance globally.
+                            Meta Forex executes secure <strong>outward remittance from India</strong> under the RBI Liberalised Remittance Scheme (LRS). Resident Indians can transfer up to <strong>$250,000 USD per financial year</strong> via our <strong>SWIFT Telegraphic Transfer (TT)</strong> network. Timelines vary by destination, purpose and receiving bank, so we confirm the expected timeline before processing.
                         </p>
 
                         <div className="service-trust-indicators">
                             <div className="trust-item">
                                 <Clock size={20} className="trust-icon" />
-                                <span>24-48 Hr Clearances</span>
+                                <span>Timeline Confirmed</span>
                             </div>
                         </div>
                     </motion.div>
@@ -284,23 +242,19 @@ const ForexRemittance = () => {
                     >
                         <div className="remit-map-container glass-panel">
                             <div className="map-header" style={{ marginBottom: '1rem' }}>
-                                <h3>Live Route Simulation</h3>
-                                {isSimulating ? (
-                                    <span className="status-badge transmitting">Transmitting Funds via SWIFT...</span>
-                                ) : (
-                                    <span className="status-badge ready">Ready for Route Test</span>
-                                )}
+                                <h3>Route Illustration</h3>
+<span className="status-badge ready">Illustration only</span>
                             </div>
 
                             {/* Dropdown Selectors */}
                             <div className="swift-controls">
                                 <div className="swift-select-group">
-                                    <label>Source Hub</label>
+                                    <label htmlFor="remit-source">Source Hub</label>
                                     <select
+                                        id="remit-source"
                                         className="swift-select"
                                         value={sourceRoute.id}
                                         onChange={handleSourceChange}
-                                        disabled={isSimulating}
                                     >
                                         {COUNTRIES.map(country => (
                                             <option key={`src-${country.id}`} value={country.id}>{country.name}</option>
@@ -308,12 +262,12 @@ const ForexRemittance = () => {
                                     </select>
                                 </div>
                                 <div className="swift-select-group">
-                                    <label>SWIFT Destination</label>
+                                    <label htmlFor="remit-destination">Destination</label>
                                     <select
+                                        id="remit-destination"
                                         className="swift-select"
                                         value={activeRoute.id}
                                         onChange={handleDestinationChange}
-                                        disabled={isSimulating}
                                     >
                                         {COUNTRIES.map(country => (
                                             <option key={`dst-${country.id}`} value={country.id}>{country.name}</option>
@@ -324,7 +278,7 @@ const ForexRemittance = () => {
 
                             {/* Transparent container to hold the ThreeJS Canvas */}
                             <div className="map-visualizer flex-center" ref={mapWrapperRef} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', backgroundColor: 'transparent', border: 'none' }}>
-                                <Globe
+                                {Globe ? <Globe
                                     ref={globeRef}
                                     height={globeDim.height}
                                     width={globeDim.width} // Responsive Dynamic Dimensions via Hook
@@ -333,32 +287,32 @@ const ForexRemittance = () => {
                                     arcsData={arcData}
                                     arcColor={(d) => d.color} // CRITICAL FIX: Functional assignment required by engine
                                     arcStroke={1.8} // TITAN Geo-Tube thickness upgrade
-                                    arcAltitudeAutoScale={0.45} // Push higher off crust for visibility
-                                />
+                                    arcAltitudeAutoScale={0.45}
+                                /> : <div aria-hidden="true" style={{ height: globeDim.height, width: globeDim.width, maxWidth: '100%' }} />}
                             </div>
 
                             <div className="map-footer" style={{ marginTop: '1rem' }}>
                                 <div className="transfer-metrics">
                                     <div className="metric"><span>Limits Under LRS</span><br />{activeRoute.limit}</div>
-                                    <div className="metric"><span>Clearance Speed</span><br />{activeRoute.speed}</div>
+                                    <div className="metric"><span>Indicative Timeline</span><br />{activeRoute.speed}</div>
                                 </div>
                                 <button
                                     className="btn-primary"
                                     onClick={() => setIsModalOpen(true)}
-                                    disabled={isSimulating || sourceRoute.id === activeRoute.id}
+                                    disabled={sourceRoute.id === activeRoute.id}
                                     style={{ padding: '0.8rem 2rem' }}
                                 >
-                                    {isSimulating ? 'Routing...' : 'Transfer Funds'}
+                                    Request a Quote
                                 </button>
                             </div>
 
                             {showSuccessMessage ? (
                                 <div className="remit-success-feedback">
-                                    MetaForex team will reach out to you shortly for this requirement.
+                                    Enquiry sent. The Meta Forex team will contact you to confirm documents, charges, rate and timeline. No transfer has been executed yet.
                                 </div>
                             ) : (
                                 <p className="remit-disclaimer neon-glow">
-                                    * Approximate bounds. For actual processing limits and live SWIFT clearances globally, please reach out to the Meta Forex team.
+                                    * Indicative only. Confirm the current limit, charges, rate and timeline with Meta Forex before you transact.
                                 </p>
                             )}
                         </div>
@@ -389,40 +343,40 @@ const ForexRemittance = () => {
                             </button>
 
                             <div className="remit-modal-header">
-                                <h3>Transfer Funds via SWIFT</h3>
-                                <p>Provide details to secure rate lock on {activeRoute.name}</p>
+                                <h3>Request a Remittance Quote</h3>
+                                <p>Share your details and we will confirm the rate, charges, documents and timeline for {activeRoute.name}.</p>
                             </div>
 
                             <form className="remit-modal-form" onSubmit={handleTransferSubmit}>
-                                <input type="hidden" name="access_key" value="29089452-23e8-4631-8a88-b482d844240e" />
-                                <input type="hidden" name="subject" value={`New Outward Remittance to ${activeRoute.name}`} />
+                                <input aria-label="Access Key" type="hidden" name="access_key" value="29089452-23e8-4631-8a88-b482d844240e" />
+                                <input aria-label="Subject" type="hidden" name="subject" value={`New Outward Remittance to ${activeRoute.name}`} />
 
                                 <div className="remit-form-group">
                                     <label>Full Name</label>
                                     <User size={18} className="remit-input-icon" />
-                                    <input type="text" name="name" placeholder="E.g. John Doe" required />
+                                    <input aria-label="Full name" type="text" name="name" placeholder="E.g. John Doe" required />
                                 </div>
 
                                 <div className="remit-form-group">
                                     <label>Email Address</label>
                                     <Mail size={18} className="remit-input-icon" />
-                                    <input type="email" name="email" placeholder="john@example.com" required />
+                                    <input aria-label="Email address" type="email" name="email" placeholder="john@example.com" required />
                                 </div>
 
                                 <div className="remit-form-group">
                                     <label>Phone Number</label>
                                     <Phone size={18} className="remit-input-icon" />
-                                    <input type="tel" name="phone" placeholder="+91 9876543210" required />
+                                    <input aria-label="Phone number" type="tel" name="phone" placeholder="+91 9876543210" required />
                                 </div>
 
                                 <div className="remit-form-group">
                                     <label>Transfer Amount ({activeRoute.id.toUpperCase()})</label>
                                     <Banknote size={18} className="remit-input-icon" />
-                                    <input type="number" name="amount" placeholder="e.g. 5000" min="1" required />
+                                    <input aria-label="e.g. 5000" type="number" name="amount" placeholder="e.g. 5000" min="1" required />
                                 </div>
 
                                 <button type="submit" className="remit-form-submit" disabled={isSubmitting}>
-                                    {isSubmitting ? 'Securing Tranche...' : 'Transfer Now'}
+                                    {isSubmitting ? 'Sending...' : 'Send Enquiry'}
                                 </button>
                             </form>
                         </motion.div>
@@ -471,7 +425,7 @@ const ForexRemittance = () => {
                             <ul className="llmo-list">
                                 <li><strong>Relative Verification:</strong> We guide you through mandatory document proof for close blood relatives (FEMA 2(v)).</li>
                                 <li><strong>Preferential TT Margins:</strong> Volume-based exchange rates for recurring monthly maintenance transfers.</li>
-                                <li><strong>Zero Hidden Fees:</strong> Guaranteed full-value transfer to the beneficiary bank without middle-bank surprises.</li>
+                                <li><strong>Fees Explained:</strong> Confirm charges, intermediary fees and amount received before you send.</li>
                             </ul>
                         </motion.div>
                         <motion.div
@@ -494,11 +448,15 @@ const ForexRemittance = () => {
             </section>
         </div>
 
-        <AeoFaqSection
-            title="LRS Outward Remittance — Frequently Asked Questions"
+                <section className="container" style={{padding:'2rem 1rem'}}>
+            <h2>Student, family and corporate remittance guides</h2>
+            <p>Start with the <a href="/insights/lrs-remittance-student-guide-2024">LRS student remittance guide</a>, <a href="/insights/international-student-gic-blocked-account">GIC and blocked account guide</a>, <a href="/insights/corporate-forex-tt-remittance-solutions">corporate TT remittance guide</a> and <a href="/insights/tcs-on-forex-how-to-claim">TCS guide</a>. Share the beneficiary country, amount, purpose and deadline on WhatsApp for documents, charges and timeline.</p>
+        </section>
+<AeoFaqSection
+            title="LRS Outward Remittance: Frequently Asked Questions"
             faqs={[
                 {
-                    question: "What is the LRS (Liberalised Remittance Scheme) limit for Indians in 2024?",
+                    question: "What is the LRS (Liberalised Remittance Scheme) limit for Indians?",
                     answer: (
                         <ul className="llmo-list">
                             <li><strong>$250,000 USD Limit:</strong> Maximum allowable outward remittance per financial year under LRS.</li>
@@ -511,19 +469,19 @@ const ForexRemittance = () => {
                     question: "How long does a SWIFT/TT remittance take from Bangalore?",
                     answer: (
                         <ul className="llmo-list">
-                            <li><strong>24-48 Hour Clearance:</strong> Rapid SWIFT crediting to the destination country.</li>
-                            <li><strong>Zero Intermediary Deductions:</strong> Guaranteed full-value transfer for University Fees (A2).</li>
+                            <li><strong>Typical timeline:</strong> SWIFT crediting timelines vary by destination, currency, cut-off times and compliance checks.</li>
+                            <li><strong>Charges explained upfront:</strong> Intermediary or beneficiary bank charges can apply depending on routing; we explain the expected deduction before you confirm.</li>
                             <li><strong>Global Reach:</strong> Direct routing to USA, UK, Canada, Australia, and European banks.</li>
                         </ul>
                     )
                 },
                 {
                     question: "What is TCS on outward remittance and how do I claim it back?",
-                    answer: "Tax Collected at Source (TCS) applies to LRS remittances above ₹7 Lakhs per financial year: 18% for general purposes, 0% for education (self-funded). TCS is NOT a final tax — it appears in your Form 26AS and can be fully recovered as a refund when you file your Income Tax Return (ITR)."
+                    answer: "Tax Collected at Source (TCS) may apply above the current LRS threshold and depends on purpose and funding source. We confirm the current TCS treatment before processing; TCS is generally adjustable when filing your income tax return."
                 },
                 {
                     question: "What documents are required for LRS outward remittance from India?",
-                    answer: "Required documents for LRS remittances include: (1) Valid Indian Passport (original), (2) PAN Card (original), (3) Form A2 — Declaration of purpose (provided by Meta Forex), (4) Bank account details of the recipient, (5) Purpose-specific documents — admission letter for education fees, invoice for business payments, or medical certificate for treatment abroad."
+                    answer: "Required documents for LRS remittances include: (1) Valid Indian Passport (original), (2) PAN Card (original), (3) Form A2, Declaration of purpose (provided by Meta Forex), (4) Bank account details of the recipient, (5) Purpose-specific documents, admission letter for education fees, invoice for business payments, or medical certificate for treatment abroad."
                 },
                 {
                     question: "Can I send money to my son studying abroad from India?",

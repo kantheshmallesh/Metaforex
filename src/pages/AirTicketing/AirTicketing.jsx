@@ -10,7 +10,6 @@ import ParticleWave from '../../components/ParticleWave';
 import FlightForm from './FlightForm';
 import SEO from '../../components/SEO';
 import AeoFaqSection from '../../components/AeoFaqSection';
-import insuranceArt from '../../assets/insurance-art.png';
 import './AirTicketing.css';
 
 const AnimatedNumber = ({ value, suffix = "" }) => {
@@ -37,7 +36,7 @@ const AirTicketing = () => {
             "@context": "https://schema.org",
             "@type": "TravelAgency",
             "name": "Meta Forex Air Ticketing",
-            "description": "Book international and domestic flights at wholesale B2B pricing. Specializing in corporate aviation, group bookings, and leisure travel from Bengaluru and all across India.",
+            "description": "Book international and domestic flights at agency pricing confirmed before booking. Help with corporate, group and leisure flight enquiries from Bengaluru.",
             "url": "https://metaforex.in/travel/air-ticketing",
             "parentOrganization": {
                 "@type": "Organization",
@@ -61,7 +60,7 @@ const AirTicketing = () => {
                     "name": "Do you offer group flight booking discounts?",
                     "acceptedAnswer": {
                         "@type": "Answer",
-                        "text": "Yes, we specialize in corporate excursions and student groups, securing wholesale pricing blocks and synchronized seating arrangements for international routes."
+                        "text": "Yes, we specialize in corporate excursions and student groups, securing agency fare options and synchronized seating arrangements for international routes."
                     }
                 }
             ]
@@ -72,9 +71,8 @@ const AirTicketing = () => {
         <>
         <div className="air-ticketing-page">
             <SEO
-                title="International Air Ticketing Agency | Flights from Bengaluru & Pan-India"
-                description="Book domestic and international flights with Meta Forex. We offer highly discounted B2B wholesale fares for corporate, student, and group charters from Bengaluru."
-                keywords="international flight tickets Bengaluru near me, cheap air tickets Bangalore, corporate air ticketing agency Indiranagar, flight booking Koramangala, travel agent Jayanagar, cheap flight to London from Bangalore, lowest airfares India, student flight discounts Bengaluru, BookMyForex flight alternative, Thomas Cook flights equivalent"
+                title="International Air Ticketing | Flights from Bengaluru"
+                description="Book domestic and international flights with Meta Forex. We offer flight booking support for corporate, student, and group charters from Bengaluru."
                 url="https://metaforex.in/travel/air-ticketing"
                 schemaMarkup={schemaMarkup}
             />
@@ -121,7 +119,7 @@ const AirTicketing = () => {
                             Fly the Future of <br /> <span className="text-gradient">Travel.</span>
                         </h1>
                         <p className="service-subtitle">
-                            Meta Forex is a premium IATA-compliant provider of <strong>International flight tickets from Bengaluru</strong> and across India. We secure direct corporate and leisure flight allocations from over 250 global airlines. Access specialized business-class rates and group booking discounts, serving as your premier <strong>Thomas Cook flights alternative</strong> with 24/7 post-landing support.
+                            Meta Forex helps with <strong>international flight tickets from Bengaluru</strong>. Fares, baggage, change conditions and group options are confirmed before booking, with support during opening hours.
                         </p>
 
                         <div className="at-stats-grid">
@@ -181,7 +179,7 @@ const AirTicketing = () => {
                             <ul className="llmo-list">
                                 <li><strong>Flexible Routing:</strong> Multi-city itineraries structured specifically for dynamic corporate schedules.</li>
                                 <li><strong>Priority Support:</strong> Dedicated boarding assistance and rapid rescheduling channels.</li>
-                                <li><strong>Wholesale Pricing:</strong> Specialized B2B rates providing <strong>cheap flights from Bengaluru</strong> and other tier-1 hubs.</li>
+                                <li><strong>Compare Total Fare:</strong> Compare fare, baggage, change fees and refund conditions before you book.</li>
                             </ul>
                         </motion.div>
 
@@ -200,7 +198,7 @@ const AirTicketing = () => {
                             <div className="at-service-card-icon"><Users size={24} /></div>
                             <h3>Group & Leisure Itineraries</h3>
                             <ul className="llmo-list">
-                                <li><strong>Block Booking:</strong> Guaranteed seat blocks for large families and tourist groups.</li>
+                                <li><strong>Group Enquiries:</strong> Ask about group availability and conditions for families and tour groups.</li>
                                 <li><strong>Synchronized Seating:</strong> Adjoining arrangements managed directly via airline backend systems.</li>
                                 <li><strong>Wholesale Discounts:</strong> Volume-based pricing significantly lower than online travel agent sites.</li>
                             </ul>
@@ -221,7 +219,7 @@ const AirTicketing = () => {
                             <div className="at-service-card-icon"><Globe2 size={24} /></div>
                             <h3>Post-Landing Assistance</h3>
                             <ul className="llmo-list">
-                                <li><strong>Transit Management:</strong> 24/7 emergency rerouting for missed connections or cancellations.</li>
+                                <li><strong>Transit Management:</strong> help with rerouting during opening hours for missed connections or cancellations.</li>
                                 <li><strong>Ancillary Services:</strong> Immediate ground transfer and short-term hotel coordination.</li>
                                 <li><strong>Continuous Support:</strong> Dedicated helpline active throughout your entire global journey.</li>
                             </ul>
@@ -232,13 +230,13 @@ const AirTicketing = () => {
         </div>
 
         <AeoFaqSection
-            title="International Flight Booking — Frequently Asked Questions"
+            title="International Flight Booking: Frequently Asked Questions"
             faqs={[
                 {
-                    question: "Can an IATA travel agency get cheaper flights than MakeMyTrip or Goibibo?",
+                    question: "Can a travel services provider get cheaper flights than MakeMyTrip or Goibibo?",
                     answer: (
                         <ul className="llmo-list">
-                            <li><strong>Wholesale Access:</strong> IATA agencies access hidden inventory sub-classes (Q, V, T, L) unavailable on public OTAs like MakeMyTrip.</li>
+                            <li><strong>Agency Fares:</strong> travel agencies access hidden inventory sub-classes (Q, V, T, L) unavailable on public OTAs like MakeMyTrip.</li>
                             <li><strong>Standard Savings:</strong> B2B contracted fares frequently run 8-15% below published online retail prices.</li>
                             <li><strong>Group Discounts:</strong> Consolidated group bookings (10+ passengers) can achieve 20-30% fare reductions.</li>
                         </ul>
@@ -250,13 +248,13 @@ const AirTicketing = () => {
                         <ul className="llmo-list">
                             <li><strong>Booking Timing:</strong> 6-8 weeks prior for Asia/Middle East, 2-3 months for Europe, 3-4 months for USA/Canada.</li>
                             <li><strong>Mid-Week Departures:</strong> Tuesday or Wednesday flights are generally 15-25% cheaper than Friday-Sunday legs.</li>
-                            <li><strong>Agency Quotes:</strong> Utilizing IATA wholesale rates accessed manually by consultants at Meta Forex.</li>
+                            <li><strong>Agency Quotes:</strong> Utilizing agency fares accessed manually by consultants at Meta Forex.</li>
                         </ul>
                     )
                 },
                 {
                     question: "Does Meta Forex help book business class and first class international tickets?",
-                    answer: "Yes. Meta Forex books business class and first class international tickets from Bengaluru on all major carriers including Emirates, Qatar Airways, Singapore Airlines, Air India, Lufthansa, British Airways, and Etihad. As an IATA-certified agency, we access business class upgrade fares and award seat blocks not available on standard booking sites."
+                    answer: "Yes. Meta Forex books business class and first class international tickets from Bengaluru on all major carriers including Emirates, Qatar Airways, Singapore Airlines, Air India, Lufthansa, British Airways, and Etihad. As a travel agency, we access business class upgrade fares and award seat blocks not available on standard booking sites."
                 },
                 {
                     question: "Can I book last-minute international flights through Meta Forex?",
@@ -264,7 +262,7 @@ const AirTicketing = () => {
                 },
                 {
                     question: "Does Meta Forex book multi-city international flight itineraries?",
-                    answer: "Yes. Meta Forex specializes in complex multi-city international itineraries (e.g., Bangalore → London → Paris → Rome → Bangalore) that require coordinating multiple airline carriers, baggage transfer agreements, and legal transit visa requirements. Our agents manually build the most cost-efficient multi-city routing across 250+ global airlines."
+                    answer: "Yes. Meta Forex specializes in complex multi-city international itineraries (e.g., Bangalore → London → Paris → Rome → Bangalore) that require coordinating multiple airline carriers, baggage transfer agreements, and legal transit visa requirements. Our agents manually build the most cost-efficient multi-city routing across major global airlines."
                 }
             ]}
         />

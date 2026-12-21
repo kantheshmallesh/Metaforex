@@ -7,10 +7,11 @@ const Privacy = () => {
         <LegalDocLayout
             title="Data Privacy Policy"
             icon={Shield}
+            path="/privacy"
             lastUpdated="January 14, 2026"
         >
             <h2>1. Our Commitment to Privacy</h2>
-            <p>At Meta Forex Private Limited, protecting the financial and personal data of our users is our paramount concern. As a fully regulated FFMC platform, we operate under rigorous security protocols mandated by the Reserve Bank of India, the Information Technology (Reasonable Security Practices and Procedures and Sensitive Personal Data or Information) Rules, 2011, and the Digital Personal Data Protection Act, 2023.</p>
+            <p>At Meta Forex, protecting the financial and personal data of our users is our paramount concern. As a financial-services platform, we operate under rigorous security protocols mandated by the Reserve Bank of India, the Information Technology (Reasonable Security Practices and Procedures and Sensitive Personal Data or Information) Rules, 2011, and the Digital Personal Data Protection Act, 2023.</p>
 
             <h2>2. Information Collection</h2>
             <p>We actively collect the following critical data points required for regulatory compliance under the Prevention of Money Laundering Act (PMLA):</p>
@@ -23,7 +24,7 @@ const Privacy = () => {
             <h2>3. Information Utilization</h2>
             <p>Your sensitive data is strictly compartmentalized. We do not engage in the reselling or unauthorized redistribution of Personal Information to third-party marketing or profiling agencies. Information is utilized strictly to:</p>
             <h3>3.1 Execute Financial Settlements</h3>
-            <p>Routing complex global SWIFT transactions and instantaneous Forex Exchange operations requires immediate background verification mapping.</p>
+            <p>Processing remittance and currency exchange enquiries requires identity, purpose and supporting document checks.</p>
             <h3>3.2 Fraud Detection & Mitigation</h3>
             <p>To detect synthetic identity fraud, transaction laundering, and velocity anomalies across our ecosystem.</p>
             <h3>3.3 Mandatory State Reporting</h3>

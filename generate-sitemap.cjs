@@ -66,7 +66,7 @@ const allRoutes = [...staticRoutes, ...blogRoutes];
 
 function generateSitemap(routes) {
     const urlEntries = routes.map(route => `  <url>
-    <loc>${BASE_URL}${route.path}</loc>
+    <loc>${BASE_URL}${route.path === '/' ? '' : route.path}</loc>
     <lastmod>${route.lastmod}</lastmod>
     <changefreq>${route.changefreq}</changefreq>
     <priority>${route.priority}</priority>

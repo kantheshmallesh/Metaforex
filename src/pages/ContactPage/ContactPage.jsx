@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Mail, MapPin, Phone, Clock, ArrowUpRight, Globe } from 'lucide-react';
-import Navigation from '../../components/Navigation';
 import Footer from '../../components/Footer';
 import Contact from '../../components/Contact';
 import WhatsAppButton from '../../components/WhatsAppButton';
@@ -16,19 +15,13 @@ const ContactPage = () => {
     useEffect(() => {
         window.scrollTo(0, 0);
 
-        // Check if IST time is between 9:00 AM and 10:00 PM
+        // Confirmed hours: Mon-Sat 09:30-19:30, Sun 10:30-14:00 IST.
         const checkISTTime = () => {
-            const now = new Date();
-            const istOptions = { timeZone: 'Asia/Kolkata', hour: '2-digit', hour12: false };
-            const istTime = new Intl.DateTimeFormat('en-US', istOptions).format(now);
-            const hour = parseInt(istTime, 10);
-
-            // 9 AM to 9:59 PM is considered Online
-            if (hour >= 9 && hour < 22) {
-                setIsOnline(true);
-            } else {
-                setIsOnline(false);
-            }
+            const parts = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Kolkata', weekday: 'short', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(new Date());
+            const get = (type) => parts.find((x) => x.type === type)?.value;
+            const minutes = parseInt(get('hour'), 10) * 60 + parseInt(get('minute'), 10);
+            const sunday = get('weekday') === 'Sun';
+            setIsOnline(sunday ? (minutes >= 630 && minutes < 840) : (minutes >= 570 && minutes < 1170));
         };
 
         checkISTTime();
@@ -55,8 +48,8 @@ const ContactPage = () => {
     const contactSchema = {
         "@context": "https://schema.org",
         "@type": "ContactPage",
-        "name": "Contact Meta Forex Headquarters",
-        "description": "Reach out to Meta Forex Headquarters based in NR Colony, Bengaluru for enterprise-grade forex reserves, premium air ticketing, or multi-currency remittances serving all over India.",
+        "name": "Contact Meta Forex",
+        "description": "Contact Meta Forex in N.R. Colony, Bengaluru for currency exchange, forex cards, outward remittance and travel services.",
         "mainEntity": {
             "@type": "LocalBusiness",
             "name": "Meta Forex",
@@ -73,7 +66,7 @@ const ContactPage = () => {
                 { "@type": "State", "name": "Karnataka" },
                 { "@type": "Country", "name": "India" }
             ],
-            "telephone": "08035912707",
+            "telephone": "+919845357630",
             "email": "Exchange@metaforex.in",
             "openingHours": "Mo-Sa 09:30-19:30, Su 10:30-14:00"
         }
@@ -82,13 +75,11 @@ const ContactPage = () => {
     return (
         <div className="contact-page-wrapper">
             <SEO 
-                title="Contact Meta Forex | HQ in Bengaluru, Serving Rest of India"
-                description="Contact Meta Forex Headquarters based in NR Colony, Bengaluru. Providing foreign exchange, travel ticketing, and outward remittance natively across Karnataka and explicitly all over India."
-                keywords="foreign exchange home delivery Bengaluru, forex branch near me, currency exchange open today, contact Meta Forex, forex exchange NR colony, Basavanagudi foreign exchange, travel agency Karnataka, buy forex currency India, RBI authorized FFMC near me, pan India forex delivery"
+                title="Contact Meta Forex | Basavanagudi, Bengaluru"
+                description="Contact Meta Forex in N.R. Colony, Basavanagudi, Bengaluru for currency exchange, forex cards, outward remittance and travel services. Open Mon-Sat 9:30am-7:30pm, Sun 10:30am-2:00pm."
                 url="https://metaforex.in/contact"
                 schemaMarkup={contactSchema}
             />
-            <Navigation />
 
             {/* Immersive Dark Hero */}
             <section className="cp-hero">
@@ -104,14 +95,14 @@ const ContactPage = () => {
                         animate="show"
                     >
                         <motion.div className="cp-badge" variants={fadeUp}>
-                            <span className="live-dot" /> global operations active
+                            <span className="live-dot" /> Basavanagudi, Bengaluru
                         </motion.div>
                         <motion.h1 className="cp-title" variants={fadeUp}>
                             Let's Build <br />
                             <span className="text-gradient">Something Global.</span>
                         </motion.h1>
                         <motion.p className="cp-subtitle" variants={fadeUp}>
-                            Reach out to our headquarters for live LRS exchange rates, zero-markup Forex card issuance, expedited passport slots, and global visa consultations.
+                            Reach out for currency exchange, forex cards, outward remittance, passport assistance and visa consultations. Confirm rates, fees and documents before you transact.
                         </motion.p>
                     </motion.div>
                 </div>
@@ -132,7 +123,7 @@ const ContactPage = () => {
                             <div className="card-glow" />
                             <div className="branch-header">
                                 <MapPin size={24} className="accent-icon" />
-                                <h3>Meta Forex Headquarters</h3>
+                                <h3>Meta Forex</h3>
                                 <span className="hq-badge">Primary Node</span>
                             </div>
                             <div className="branch-details">
@@ -142,7 +133,7 @@ const ContactPage = () => {
                                 <p className="contact-row"><Clock size={16} /> Mon - Sat: 9:30am to 7:30pm (IST)<br />Sun: 10:30am to 2:00pm (IST)</p>
                             </div>
                             <a 
-                                href="https://maps.app.goo.gl/5ooN2Un4yS1DiUnZA" 
+                                href="https://www.google.com/maps/search/?api=1&query=Meta+Forex+15%2F1+2nd+Main+Road+N.R.+Colony+Basavanagudi+Bengaluru+560004" 
                                 target="_blank" 
                                 rel="noopener noreferrer"
                                 style={{ 
@@ -157,7 +148,6 @@ const ContactPage = () => {
                                     flexDirection: 'column',
                                     alignItems: 'center',
                                     justifyContent: 'center',
-                                    backgroundImage: "url('/map-location.png')",
                                     backgroundSize: 'cover',
                                     backgroundPosition: 'center',
                                     textDecoration: 'none',
@@ -228,13 +218,13 @@ const ContactPage = () => {
                                     <h4 style={{ color: 'var(--accent-primary)', letterSpacing: '0.05em' }}>Premier Travel Hub</h4>
                                 </div>
                                 <p style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', lineHeight: '1.5', marginTop: '0.5rem' }}>
-                                    Authorized RBI FFMC experts in tatkaal passport renewal, diplomatic visa clusters, and zero-leakage LRS remittances.
+                                    Help with passport assistance, visa documentation and outward remittance, with documents and charges explained before you proceed.
                                 </p>
                             </motion.div>
 
                             <motion.div className="cp-branch-card minor-card glass-panel cp-support-card" variants={fadeUp}>
-                                <h4>24/7 Digital Support</h4>
-                                <p>Chat with our AI bot or message us directly on WhatsApp for instant rates and assistance.</p>
+                                <h4>WhatsApp Support</h4>
+                                <p>Message us on WhatsApp during opening hours for a dealing quote and document checklist.</p>
                             </motion.div>
                         </div>
                     </motion.div>
@@ -252,7 +242,7 @@ const ContactPage = () => {
                     >
                         <div className="cp-form-header">
                             <h2>Direct <span className="text-gradient">Transmission.</span></h2>
-                            <p>Send a secure payload to our routing system. Our agents typically respond within 15 minutes during active market hours.</p>
+                            <p>Send an enquiry and we will reply during opening hours. For a dealing quote, WhatsApp is usually faster.</p>
                         </div>
                         {/* 
                             We reuse the robust Contact component.

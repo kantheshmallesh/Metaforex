@@ -7,17 +7,18 @@ const Terms = () => {
         <LegalDocLayout
             title="Terms of Service"
             icon={FileText}
+            path="/terms"
             lastUpdated="March 6, 2026"
         >
             <h2>1. Introduction</h2>
-            <p>Welcome to Meta Forex Private Limited. These Terms of Service ("Terms") govern your access to and use of our website, mobile application, and all associated financial and travel services (collectively, the "Services"). By accessing our platform or utilizing our branches, you agree to be bound by these Terms.</p>
+            <p>Welcome to Meta Forex. These Terms of Service ("Terms") govern your access to and use of our website, mobile application, and all associated financial and travel services (collectively, the "Services"). By accessing our platform or utilizing our branches, you agree to be bound by these Terms.</p>
 
             <h2>2. Foreign Exchange Regulations</h2>
-            <p>As an Authorized Full Fledged Money Changer (FFMC) regulated by the Reserve Bank of India (RBI), Meta Forex strictly adheres to the Foreign Exchange Management Act (FEMA), 1999.</p>
+            <p>Meta Forex follows applicable Reserve Bank of India and FEMA requirements and adheres to the Foreign Exchange Management Act (FEMA), 1999.</p>
             <ul>
                 <li><strong>Identification:</strong> We reserve the right to demand original KYC documents (Passport, PAN, Visa) before processing any transaction. Failure to provide satisfactory documentation will result in immediate termination of the exchange request.</li>
                 <li><strong>Limits:</strong> All transactions are subject to the Liberalized Remittance Scheme (LRS) limits. By using our services, you declare that your aggregate remittances in a financial year have not exceeded the RBI stipulated ceiling (currently USD 250,000).</li>
-                <li><strong>Rate Fluctuations:</strong> Global exchange rates are highly volatile. Live rates displayed on the app/website are indicative. The final rate applicable is the one locked in at our physical counter or upon successful digital RTGS clearance.</li>
+                <li><strong>Rate Fluctuations:</strong> Global exchange rates are highly volatile. Reference rates displayed on the website are indicative. The final rate applicable is the one requested at our physical counter or upon successful digital RTGS clearance.</li>
             </ul>
 
             <h2>3. Travel & Ticketing Services</h2>

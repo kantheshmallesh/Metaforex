@@ -6,14 +6,14 @@ import './ServiceMarquee.css';
 const ServiceMarquee = () => {
     // Array of services to display in the marquee
     const marqueeItems = [
-        { text: 'Live Currency Exchange — 50+ Currencies', icon: RefreshCcw, path: '/forex/exchange' },
-        { text: 'Multi-Currency Forex Cards — 0% Markup', icon: CreditCard, path: '/forex/cards' },
-        { text: 'LRS Outward Remittance — $250K/Year', icon: Key, path: '/forex/remittance' },
-        { text: 'Air Ticketing — 250+ Global Airlines', icon: Plane, path: '/travel/air-ticketing' },
-        { text: 'International Tour Packages — IATA Approved', icon: Plane, path: 'https://payanatrails.com/' },
-        { text: 'Travel Insurance — $500K Medical Cover', icon: ShieldCheck, path: '/travel/insurance' },
-        { text: 'Visa Assistance — 25+ Countries', icon: Globe, path: '/travel/visa' },
-        { text: 'Tatkaal Passport — 1 to 3 Days Express', icon: FileText, path: '/travel/passport' },
+        { text: 'Currency Exchange, Major Currencies', icon: RefreshCcw, path: '/forex/exchange' },
+        { text: 'Multi-Currency Forex Cards, Fees Explained', icon: CreditCard, path: '/forex/cards' },
+        { text: 'LRS Outward Remittance, $250K/Year', icon: Key, path: '/forex/remittance' },
+        { text: 'Air Ticketing, Major Global Airlines', icon: Plane, path: '/travel/air-ticketing' },
+        { text: 'International Tour Packages, Options on Request', icon: Plane, path: 'https://payanatrails.com/' },
+        { text: 'Travel Insurance, Medical Cover Options', icon: ShieldCheck, path: '/travel/insurance' },
+        { text: 'Visa Assistance, Multiple Countries', icon: Globe, path: '/travel/visa' },
+        { text: 'Tatkaal Passport Assistance', icon: FileText, path: '/travel/passport' },
         { text: 'MEA Apostille & Embassy Attestation', icon: FileText, path: '/travel/attestation' },
     ];
 
@@ -24,7 +24,7 @@ const ServiceMarquee = () => {
         <div className="service-marquee-wrapper">
             <div className="marquee-label">
                 <span className="marquee-pulse"></span>
-                RBI Authorized FFMC &mdash; Bengaluru's Trusted Forex &amp; Travel Hub
+                Currency exchange and travel services , Bengaluru's Trusted Forex &amp; Travel Hub
             </div>
             <div className="service-marquee-container">
                 <div className="service-marquee-track">

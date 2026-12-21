@@ -22,7 +22,6 @@ const PlaceholderPage = ({ pageTitle }) => {
             <SEO
                 title={`${pageTitle} | Meta Forex Next-Gen`}
                 description={`Get ready for the launch of ${pageTitle} by Meta Forex. Premium forex and travel services in Bangalore coming soon.`}
-                keywords="Meta Forex upcoming services, new forex services Bangalore"
             />
             <Navigation />
             <div className="placeholder-hero">

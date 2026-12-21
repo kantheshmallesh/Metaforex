@@ -12,7 +12,6 @@ export default defineConfig({
         // so browsers can cache them independently
         manualChunks: {
           // React core — changes rarely
-          'react-vendor': ['react', 'react-dom'],
           // Router — changes rarely
           'router': ['react-router-dom'],
           // Animation library — changes rarely

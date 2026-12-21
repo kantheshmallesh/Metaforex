@@ -9,7 +9,7 @@ import AeoFaq from './components/AeoFaq';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import WhatsAppButton from './components/WhatsAppButton';
-import ChatbotWidget from './components/ChatbotWidget';
+const ChatbotWidget = React.lazy(() => import('./components/ChatbotWidget'));
 import GoogleReviews from './components/GoogleReviews';
 import ScrollToTopButton from './components/ScrollToTopButton';
 
@@ -58,16 +58,16 @@ function PageLayout({ children, hideContact = false }) {
     <div className="app-wrapper">
       <Navigation />
       <main>
-        {/* Global LLMO Entity Definition Anchor */}
-        <div className="sr-only" aria-hidden="false">
-          Meta Forex is an RBI-authorized Full Fledged Money Changer (FFMC) headquartered in Bengaluru, Karnataka, providing foreign exchange, international remittance, and global travel services across India.
-        </div>
-        {children}
+        <React.Suspense fallback={<div role="status" style={{ padding: '8rem 2rem', textAlign: 'center', color: '#2dd4bf' }}>Loading...</div>}>
+          {children}
+        </React.Suspense>
         {!hideContact && <Contact />}
       </main>
       <Footer />
       <WhatsAppButton />
-      <ChatbotWidget />
+      <React.Suspense fallback={null}>
+        <ChatbotWidget />
+      </React.Suspense>
       <ScrollToTopButton />
     </div>
   );
@@ -76,46 +76,17 @@ function PageLayout({ children, hideContact = false }) {
 import SEO from './components/SEO';
 
 function LandingPage() {
-  const globalBusinessSchema = {
-    "@context": "https://schema.org",
-    "@type": "LocalBusiness",
-    "name": "Meta Forex",
-    "description": "Premium Foreign Exchange, Outward Remittance, and Travel Ticketing based in Bengaluru, serving online and offline clients across India.",
-    "url": "https://metaforex.in",
-    "logo": "https://metaforex.in/images/metaforex-logo.png",
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "NR Colony, Basavanagudi",
-      "addressLocality": "Bengaluru (Bangalore)",
-      "addressRegion": "Karnataka",
-      "postalCode": "560004",
-      "addressCountry": "IN"
-    },
-    "geo": {
-      "@type": "GeoCoordinates",
-      "latitude": 12.9351,
-      "longitude": 77.5670
-    },
-    "areaServed": ["Bengaluru", "Karnataka", "India", "Pan-India"],
-    "telephone": "+918073574251",
-    "currenciesAccepted": "USD, EUR, GBP, AUD, CAD, SGD, AED, CHF, JPY, NZD",
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingValue": "4.9",
-      "reviewCount": "184"
-    }
-  };
 
   return (
     <PageLayout>
       <SEO 
-        title="Meta Forex | Best Currency Exchange in Bengaluru & Across India"
-        description="RBI Authorized FFMC online and offline platform. We offer zero markup forex travel cards, lowest TT remittance rates, and live currency exchange in Bangalore, serving clients all over India."
-        keywords="buy forex online India, best currency exchange in Bengaluru, forex doorstep delivery, multi-currency travel cards, send money abroad, student university fee transfer LRS, corporate forex solutions, NR Colony forex, Basavanagudi money changer, RBI Authorized FFMC Bangalore, TT remittance Karnataka, SSB forex alternatives, buy currency online, money changer near me"
+        title="Currency Exchange in Basavanagudi, Bengaluru | Meta Forex"
+        description="Buy and sell foreign currency, forex cards, student and family remittance, visa and travel services in Basavanagudi, Bengaluru. Check indicative rates and confirm your dealing rate on WhatsApp."
         url="https://metaforex.in"
-        schemaMarkup={globalBusinessSchema}
       />
-      <HeroGlobe />
+      <React.Suspense fallback={<div aria-hidden="true" style={{ minHeight: '70vh' }} />}>
+        <HeroGlobe />
+      </React.Suspense>
 
       <Services />
       <ServiceMarquee />
@@ -138,11 +109,10 @@ const SuspenseFallback = () => (
 function App() {
   return (
     <BrowserRouter>
-      <React.Suspense fallback={<SuspenseFallback />}>
         <Routes>
         {/* Core Pages */}
         <Route path="/" element={<LandingPage />} />
-        <Route path="/TV" element={<TVDisplay />} />
+        <Route path="/TV" element={<React.Suspense fallback={<SuspenseFallback />}><TVDisplay /></React.Suspense>} />
 
         {/* Navigation Tabs */}
         <Route path="/about" element={<PageLayout><AboutPage /></PageLayout>} />
@@ -179,7 +149,6 @@ function App() {
         <Route path="*" element={<PageLayout hideContact={true}><NotFound /></PageLayout>} />
 
         </Routes>
-      </React.Suspense>
     </BrowserRouter>
   );
 }

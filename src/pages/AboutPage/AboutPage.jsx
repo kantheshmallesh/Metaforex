@@ -14,7 +14,7 @@ const AboutPage = () => {
     const aboutSchema = {
         "@context": "https://schema.org",
         "@type": "AboutPage",
-        "name": "About Meta Forex - Bengaluru's Premier RBI Authorized FFMC",
+        "name": "About Meta Forex - Bengaluru's Premier Currency exchange and travel services",
         "url": "https://metaforex.in/about",
         "description": "Learn about Meta Forex's legacy of trust. Headquartered in NR Colony, Basavanagudi, we provide secure foreign exchange and global travel solutions across Karnataka and India.",
         "publisher": {
@@ -27,12 +27,12 @@ const AboutPage = () => {
         {
             icon: <ShieldCheck size={32} />,
             title: "Absolute Security",
-            desc: "As an RBI-Authorized Full Fledged Money Changer (FFMC), every transaction is governed by FEMA 1999 and RBI's Foreign Exchange Management regulations. KYC (PAN + Passport) is mandatory for all outward remittances."
+            desc: "As a currency exchange and travel services provider, transactions are subject to applicable FEMA and RBI requirements. KYC (PAN + Passport) is mandatory for all outward remittances."
         },
         {
             icon: <Globe size={32} />,
             title: "Global Reach",
-            desc: "OTC conversion available for 50+ fiat currencies including USD, EUR, GBP, AED, SGD, JPY, CAD, and AUD at live interbank-linked exchange rates with zero hidden commission fees."
+            desc: "OTC conversion available for major fiat currencies including USD, EUR, GBP, AED, SGD, JPY, CAD, and AUD at indicative reference rates and confirmed counter quotes with fees explained before you transact fees."
         },
         {
             icon: <Users size={32} />,
@@ -42,7 +42,7 @@ const AboutPage = () => {
         {
             icon: <Building size={32} />,
             title: "Heritage",
-            desc: "Headquartered at #15/1, NR Colony, Basavanagudi, Bengaluru — an institutionally trusted currency house serving Karnataka and Pan-India clients for over two decades with zero compliance violations."
+            desc: "Headquartered at #15/1, NR Colony, Basavanagudi, Bengaluru, serving customers in Bengaluru with document checks explained before a transaction."
         }
     ];
 
@@ -55,9 +55,8 @@ const AboutPage = () => {
             transition={{ duration: 0.6 }}
         >
             <SEO
-                title="About Meta Forex | Top FFMC in Bengaluru & India"
-                description="Discover Meta Forex, Bengaluru's most trusted RBI Authorized Full Fledged Money Changer. Headquartered in NR Colony, we offer secure foreign exchange delivery all over India."
-                keywords="top forex companies in India, best forex agency Bengaluru, trusted foreign exchange dealer, corporate travel foreign exchange, overseas education forex consultant, RBI authorized FFMC Bangalore, trusted currency exchange NR Colony, Basavanagudi money changer, secure forex transactions India"
+                title="About Meta Forex | Currency Exchange in Bengaluru & India"
+                description="Discover Meta Forex, Bengaluru's local currency exchange and travel services provider. Based in NR Colony, Basavanagudi, with currency availability confirmed before you visit."
                 url="https://metaforex.in/about"
                 schemaMarkup={aboutSchema}
             />
@@ -77,7 +76,7 @@ const AboutPage = () => {
                         <span className="hero-subtitle">Our Purpose</span>
                         <h1 className="hero-title">Redefining the <br /><span className="text-gradient">Financial Frontier.</span></h1>
                         <p className="hero-desc">
-                            Meta Forex is an RBI-Authorized Full Fledged Money Changer (FFMC) headquartered in Bengaluru, Karnataka. We specialize in live foreign exchange (Forex), corporate outward remittances (Telegraphic Transfers), global air ticketing, multi-currency prepaid travel cards, and comprehensive international visa assistance.
+                            Meta Forex is a currency exchange and travel services provider headquartered in Bengaluru, Karnataka. We specialize in live foreign exchange (Forex), corporate outward remittances (Telegraphic Transfers), global air ticketing, multi-currency prepaid travel cards, and comprehensive international visa assistance.
                         </p>
                     </motion.div>
                 </div>
@@ -121,10 +120,10 @@ const AboutPage = () => {
                         <div className="legacy-text-inner">
                             <h2>A Legacy of <span className="text-gradient">Trust.</span></h2>
                             <p>
-                                Meta Forex (Authorized by the Reserve Bank of India) has rapidly grown into a cornerstone institution for currency logistics in Bengaluru. Operating from our central headquarters in NR Colony, Basavanagudi, we provide our clients with institutional-grade foreign exchange rates and priority processing.
+                                Meta Forex operates from NR Colony, Basavanagudi, Bengaluru. Ask us for current licence details, dealing rate, fees and documents before transacting.
                             </p>
                             <p>
-                                Today, we process high-volume fiat combinations, facilitating seamless B2B transactions, securing corporate travel itineraries, and executing immediate LRS Telegraphic Transfers (TT) for international student university fees. As a trusted FFMC, our strict adherence to FEMA directives ensures every global transfer clears with unprecedented security.
+                                Today, we help with currency exchange, corporate travel enquiries and LRS outward remittance for international student university fees. Documents and purpose checks are completed before a transfer is processed.
                             </p>
                             <div className="auth-stamp">
                                 <ShieldCheck size={24} className="accent-icon" />
@@ -158,16 +157,12 @@ const AboutPage = () => {
                             transition={{ duration: 0.6, delay: 0.1 }}
                         >
                             <div className="leader-avatar">
-                                <img 
-                                    src="/kanthesh-profile.png" 
-                                    alt="Kanthesh M.D - Managing Director" 
-                                    style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: '50%', padding: '10px' }}
-                                />
+                                <div aria-hidden="true" style={{width:'100%',height:'100%',display:'grid',placeItems:'center',fontSize:'2rem',fontWeight:800}}>KM</div>
                             </div>
                             <h3 className="leader-name">Kanthesh M.D</h3>
                             <div className="leader-title">Founder & Managing Director</div>
                             <p className="leader-bio">
-                                With a profound understanding of global currency markets and FEMA compliance, Kanthesh spearheads the strategic vision of Meta Forex. He ensures that our institutional and retail operations maintain the highest standards of financial integrity.
+                                Kanthesh leads the strategic vision of Meta Forex. He ensures that our institutional and retail operations maintain the highest standards of financial integrity.
                             </p>
                         </motion.div>
 
@@ -179,16 +174,12 @@ const AboutPage = () => {
                             transition={{ duration: 0.6, delay: 0.3 }}
                         >
                             <div className="leader-avatar">
-                                <img 
-                                    src="/bhavana-profile.png" 
-                                    alt="Bhavana M.D - Managing Director" 
-                                    style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: '50%', padding: '10px' }}
-                                />
+                                <div aria-hidden="true" style={{width:'100%',height:'100%',display:'grid',placeItems:'center',fontSize:'2rem',fontWeight:800}}>BM</div>
                             </div>
                             <h3 className="leader-name">Bhavana M.D</h3>
                             <div className="leader-title">Founder & Managing Director</div>
                             <p className="leader-bio">
-                                Bhavana drives operational excellence and client relationships at Meta Forex. Her expertise in cross-border tourism and financial structuring guarantees a seamless and secure experience for every traveler and corporate partner.
+                                Bhavana drives operational excellence and client relationships at Meta Forex. Her expertise in cross-border tourism and financial structuring aims for a smooth experience for every traveler and corporate partner.
                             </p>
                         </motion.div>
                     </div>

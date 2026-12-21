@@ -74,13 +74,13 @@ export const CHATBOT_BRAIN = [
     {
         intent: "buy foreign exchange cash currency limit notes",
         question: "How much foreign currency cash can I carry from India?",
-        answer: "Under RBI rules, Indian travelers can technically purchase up to $3,000 USD equivalent in physical foreign currency notes per trip. The remainder of your foreign exchange limit must be loaded onto a Forex Prepaid Card or sent via Telegraphic Transfer.",
+        answer: "Under RBI rules, India travelers can technically purchase up to $3,000 USD equivalent in physical foreign currency notes per trip. The remainder of your foreign exchange limit must be loaded onto a Forex Prepaid Card or sent via Telegraphic Transfer.",
         source: "Meta Forex Currency Exchange"
     },
     {
         intent: "working hours time open close contact",
         question: "What are your office timings?",
-        answer: "Our Corporate Desk at NR Colony, Bengaluru is open Monday to Saturday from 09:30 AM to 06:30 PM. We execute digital remittances Pan-India processing during RBI banking hours.",
+        answer: "Meta Forex at NR Colony, Bengaluru is open Monday to Saturday 09:30 AM to 07:30 PM and Sunday 10:30 AM to 02:00 PM. Remittance timelines are confirmed before processing.",
         source: "Meta Forex Operations"
     }
 ];

@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { ChevronDown } from 'lucide-react';
 
-/* AEO FAQ Accordion — Visible to both users & AI crawlers
+/* AEO FAQ Accordion, Visible to both users & AI crawlers
    Each <details> is also readable by Google Featured Snippet extraction */
 
 const AeoFaqSection = ({ title = "Frequently Asked Questions", faqs }) => {

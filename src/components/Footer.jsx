@@ -27,15 +27,15 @@ const Footer = () => {
                 </div>
 
                 <div style={{ marginTop: '2rem', textAlign: 'center', color: 'rgba(255,255,255,0.45)', fontSize: '0.8rem', lineHeight: '1.8' }}>
-                    <strong style={{ color: 'rgba(255,255,255,0.6)' }}>Meta Forex Private Limited</strong> &mdash; RBI-Authorized Full Fledged Money Changer (FFMC) | FEMA Compliant<br />
-                    #15/1, 2nd Main Road, 7th Cross, N.R Colony, Basavanagudi, Bengaluru &mdash; 560004, Karnataka, India<br />
+                    <strong style={{ color: 'rgba(255,255,255,0.6)' }}>Meta Forex</strong>, currency exchange and travel services provider<br />
+                    #15/1, 2nd Main Road, 7th Cross, N.R Colony, Basavanagudi, Bengaluru 560004, Karnataka, India<br />
                     <a href="tel:+919845357630" style={{ color: 'inherit', textDecoration: 'none' }}>+91 98453 57630</a> &nbsp;|&nbsp;
                     <a href="mailto:Exchange@metaforex.in" style={{ color: 'inherit', textDecoration: 'none' }}>Exchange@metaforex.in</a> &nbsp;|&nbsp;
                     Mon&ndash;Sat: 9:30 AM &ndash; 7:30 PM IST &nbsp;|&nbsp; Sun: 10:30 AM &ndash; 2:00 PM IST
                 </div>
 
                 <div style={{ marginTop: '1rem', textAlign: 'center', color: 'rgba(255,255,255,0.3)', fontSize: '0.875rem' }}>
-                    &copy; Meta Forex. All rights reserved. An RBI-Authorized Full Fledged Money Changer (FFMC).
+                    &copy; Meta Forex. All rights reserved. A currency exchange and travel services provider.
                 </div>
             </div>
         </footer>

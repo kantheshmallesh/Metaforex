@@ -2,7 +2,7 @@ import React from 'react';
 
 const ArticleJapanVisa = () => (
     <article>
-        <h1>Japan Visa from India: Requirements, Processing Time &amp; Complete Application Guide</h1>
+        <h2>Japan Visa from India: Requirements, Processing Time &amp; Complete Application Guide</h2>
 
         <p><strong>Japan</strong> does not offer a Visa on Arrival for Indian citizens. Indian passport holders require a <strong>Japan Tourist Visa (Temporary Visitor)</strong> to visit Japan for tourism, business meetings, or transit. Japan's embassy in India processes visa applications through <strong>VFS Global</strong> at designated application centers in New Delhi, Mumbai, Calcutta, Osaka, Chennai, and Bengaluru.</p>
 
@@ -19,7 +19,7 @@ const ArticleJapanVisa = () => (
             <li><strong>Valid Indian Passport:</strong> Minimum 6 months validity beyond your return date, at least 2 blank pages</li>
             <li><strong>Completed Application Form:</strong> Downloaded from the Consulate General of Japan website, hand-signed</li>
             <li><strong>Passport-size photo:</strong> 45mm x 35mm, white background, taken within 6 months</li>
-            <li><strong>Flight Itinerary:</strong> Confirmed return tickets (not necessarily purchased — booking hold is acceptable)</li>
+            <li><strong>Flight Itinerary:</strong> Confirmed return tickets (not necessarily purchased, booking hold is acceptable)</li>
             <li><strong>Hotel Bookings:</strong> Complete accommodation proof for all nights in Japan</li>
             <li><strong>Bank Statements:</strong> Last 3–6 months, showing minimum balance of ₹50,000–₹1,00,000 recommended</li>
             <li><strong>Employment Proof:</strong> Letter from employer on company letterhead with salary, leave sanction; or ITR for self-employed</li>
@@ -44,7 +44,7 @@ const ArticleJapanVisa = () => (
         <p><strong>Note:</strong> Japan visa fee is non-refundable. VFS service charges apply additionally.</p>
 
         <h2>Japan Visa Application from Bangalore via Meta Forex</h2>
-        <p>Meta Forex's visa consultancy team processes Japan visa applications from Bengaluru, handling the complete documentation audit, VFS appointment scheduling, and submission. Contact our visa desk at <strong>+91 98453 57630</strong> or <strong>Exchange@metaforex.in</strong>. We also supply <strong>Japanese Yen (JPY)</strong> at live rates — much cheaper than airport exchange desks in India or Japan.</p>
+        <p>Meta Forex's visa consultancy team processes Japan visa applications from Bengaluru, handling the complete documentation audit, VFS appointment scheduling, and submission. Contact our visa desk at <strong>+91 98453 57630</strong> or <strong>Exchange@metaforex.in</strong>. Ask us about <strong>Japanese Yen (JPY)</strong> availability and compare the total cost before you travel.</p>
 
         <h2>Frequently Asked Questions</h2>
         <details>
@@ -61,7 +61,7 @@ const ArticleJapanVisa = () => (
         </details>
         <details>
             <summary>Where can I exchange Indian Rupees to Japanese Yen in Bangalore?</summary>
-            <p>Meta Forex at NR Colony, Basavanagudi provides Japanese Yen (JPY) at live interbank-linked rates — significantly cheaper than airport counters in India or Japan. Doorstep delivery available across Bengaluru. Call +91 98453 57630.</p>
+            <p>Meta Forex at NR Colony, Basavanagudi provides Japanese Yen (JPY) at indicative reference rates and counter quotes, significantly cheaper than airport counters in India or Japan. Delivery options available across Bengaluru. Call +91 98453 57630.</p>
         </details>
     </article>
 );

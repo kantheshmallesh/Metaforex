@@ -27,7 +27,7 @@ const ArticleTravelInsurance = () => {
 
             <div className="article-cta-box">
                 <h3>Travel With A Corporate Shield</h3>
-                <p>Stop relying on automated, useless aggregators. Let our risk management team underwrite a zero-deductible safety net for your family.</p>
+                <p>Stop relying on automated, useless aggregators. Let our risk management team help you compare policy-specific deductible options for your family.</p>
                 <Link to="/travel/insurance" className="article-cta-btn">
                     Build Your Custom Coverage <ArrowRight size={18} />
                 </Link>

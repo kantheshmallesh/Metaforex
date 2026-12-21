@@ -74,7 +74,8 @@ const GlobalTours = () => {
                 })
             });
 
-            if (response.ok) {
+            const result = await response.json().catch(() => ({}));
+            if (response.ok && result.success) {
                 setIsSubmitting(false);
                 setIsSuccess(true);
                 setTimeout(() => {
@@ -85,10 +86,12 @@ const GlobalTours = () => {
             } else {
                 console.error("Form submission failed");
                 setIsSubmitting(false);
+                alert('Could not send. Please WhatsApp +91 98453 57630 or call us. Your details are still on this form.');
             }
         } catch (error) {
             console.error(error);
             setIsSubmitting(false);
+            alert('Could not send. Please WhatsApp +91 98453 57630 or call us. Your details are still on this form.');
         }
     };
 
@@ -97,7 +100,7 @@ const GlobalTours = () => {
             "@context": "https://schema.org",
             "@type": "TravelAgency",
             "name": "International Tour Packages & Holiday Planning",
-            "description": "Premium group packages and bespoke private itineraries to Europe, Dubai, Maldives, and Japan. Wholesale pricing guaranteed.",
+            "description": "Premium group packages and bespoke private itineraries to Europe, Dubai, Maldives, and Japan. Pricing confirmed before booking.",
             "parentOrganization": {
                 "@type": "Organization",
                 "name": "Meta Forex"
@@ -117,10 +120,10 @@ const GlobalTours = () => {
                 },
                 {
                     "@type": "Question",
-                    "name": "Does Meta Forex provide IATA approved travel packages?",
+                    "name": "Does Meta Forex provide travel packages?",
                     "acceptedAnswer": {
                         "@type": "Answer",
-                        "text": "Yes, we are a fully accredited IATA travel agency. This status allows us direct hospitality and airline contracts, ensuring 5-star quality at wholesale wholesale margins."
+                        "text": "Yes, we are a travel services provider. This status allows us Prices, hotels and inclusions are confirmed before booking."
                     }
                 }
             ]
@@ -132,8 +135,7 @@ const GlobalTours = () => {
         <div className="service-page gt-global-tours-page">
             <SEO
                 title="International Tour Packages | Trips from Bengaluru & All Over India"
-                description="Book customized travel packages and group excursions. Meta Forex is an IATA approved travel agency providing Dubai, Europe, and Asia tour packages from Bengaluru and serving clients across India."
-                keywords="international tour packages from Bengaluru, customized travel packages, best travel agency in India, Bangalore Tour Operators, outdoor travel company Karnataka, group tours Europe, Leh Ladakh Tour Packages, Meghalaya tour package, Thailand Full Moon Party trip, Maldives travel agents near me, Dubai tour packages, travel agency Indiranagar, iata approved travel agency in India, reputed travel agencies"
+                description="Book customized travel packages and group excursions. Meta Forex is a travel services provider providing Dubai, Europe and Asia tour package enquiries from Bengaluru."
                 url="https://metaforex.in/travel/tours"
                 schemaMarkup={tourSchema}
             />
@@ -158,7 +160,7 @@ const GlobalTours = () => {
                             Discover the <br /> <span className="text-gradient">Extraordinary.</span>
                         </h1>
                         <p className="service-subtitle">
-                            Meta Forex is an <strong>IATA approved travel agency</strong> providing premium <strong>International tour packages from Bengaluru</strong>. We curate bespoke private itineraries and luxury group tours across Europe, Dubai, Southeast Asia, and the Maldives. Bypass expensive retail markups and book your global holiday directly at wholesale B2B pricing.
+                            Meta Forex is an <strong>travel services provider</strong> providing premium <strong>International tour packages from Bengaluru</strong>. We curate bespoke private itineraries and group tours across Europe, Dubai, Southeast Asia, and the Maldives. Bypass expensive retail markups and book your global holiday directly at agency pricing confirmed before booking.
                         </p>
 
                         <div className="service-trust-indicators">
@@ -259,7 +261,7 @@ const GlobalTours = () => {
                                         <p className="gt-modal-subtitle">Leave your details and our Meta Forex associate will get in touch to customize your {TOUR_DESTINATIONS.find(t => t.id === activeCard)?.title} package.</p>
 
                                         <form onSubmit={handleBookingSubmit} className="gt-tour-booking-form">
-                                            <input type="checkbox" name="botcheck" className="hidden" style={{ display: 'none' }} />
+                                            <input aria-label="Botcheck" type="checkbox" name="botcheck" className="hidden" style={{ display: 'none' }} />
                                             <div className="gt-form-group">
                                                 <label>Full Name</label>
                                                 <input
@@ -319,7 +321,7 @@ const GlobalTours = () => {
                         transition={{ duration: 0.6 }}
                     >
                         <h2>Global Expertise, <span className="text-gradient">Personalized Journeys</span></h2>
-                        <p>With decades of experience and B2B airline/hotel contracts globally, Meta Forex guarantees premium handling at wholesale market rates.</p>
+                        <p>Tour prices, inclusions and support arrangements are confirmed in writing before booking.</p>
                     </motion.div>
 
                     <div className="gt-expertise-grid">
@@ -334,7 +336,7 @@ const GlobalTours = () => {
                                 <Map size={24} className="gt-expertise-icon" />
                             </div>
                             <h3>End-to-End Tourist Packages</h3>
-                            <p>From the moment you step out of your door to your safe return. As <strong>reputed travel agencies in Bengaluru & India</strong>, we manage customized <strong>Dubai tour packages</strong>, Europe circuits, visas, forex, and elite transfers so you never have to lift a finger.</p>
+                            <p>From the moment you step out of your door to your safe return. We help plan customized <strong>Dubai tour packages</strong>, Europe trips, visas and forex, with prices and inclusions confirmed before booking.</p>
                         </motion.div>
 
                         <motion.div
@@ -348,7 +350,7 @@ const GlobalTours = () => {
                                 <Star size={24} className="gt-expertise-icon" />
                             </div>
                             <h3>Curated Group Packages</h3>
-                            <p>Join exclusive, vetted groups traveling to the world's most sought-after destinations. Enjoy wholesale pricing without sacrificing 5-star quality.</p>
+                            <p>Join exclusive, vetted groups traveling to the world's most sought-after destinations. Enjoy agency pricing without sacrificing 5-star quality.</p>
                         </motion.div>
 
                         <motion.div
@@ -362,7 +364,7 @@ const GlobalTours = () => {
                                 <Plane size={24} className="gt-expertise-icon" />
                             </div>
                             <h3>Dedicated Tour Managers</h3>
-                            <p>Every group tour is accompanied by a seasoned Meta Forex tour manager, ensuring seamless check-ins, language translations, and 24/7 on-ground support.</p>
+                            <p>Check whether a tour manager, language support and on-ground assistance are included in the itinerary.</p>
                         </motion.div>
                     </div>
                 </div>
@@ -370,7 +372,7 @@ const GlobalTours = () => {
         </div>
 
         <AeoFaqSection
-            title="International Group Tours — Frequently Asked Questions"
+            title="International Group Tours: Frequently Asked Questions"
             faqs={[
                 {
                     question: "What is included in Meta Forex's all-inclusive international tour packages?",
@@ -386,7 +388,7 @@ const GlobalTours = () => {
                     question: "What is the difference between a group tour and a customized private tour?",
                     answer: (
                         <ul className="llmo-list">
-                            <li><strong>Group Tours:</strong> Fixed departure dates with 10-25 passengers, unlocking 25-40% wholesale pricing discounts.</li>
+                            <li><strong>Group Tours:</strong> Fixed departure dates with 10-25 passengers, unlocking 25-40% agency pricing discounts.</li>
                             <li><strong>Private Tours:</strong> 100% customized flex-date itineraries with private vehicles, designed for honeymoons or families.</li>
                             <li><strong>Meta Forex Offering:</strong> We source and assemble both frameworks tailored entirely to the requested budget.</li>
                         </ul>
@@ -398,7 +400,7 @@ const GlobalTours = () => {
                         <ul className="llmo-list">
                             <li><strong>Visa Requirement:</strong> Yes, Indian passports require a Schengen Visa (mainland Europe) or a UK Standard Visitor Visa.</li>
                             <li><strong>Meta Bundle:</strong> We handle complete biometric visa processing parallel with your tour booking.</li>
-                            <li><strong>98% Approval Status:</strong> Guaranteed structural document auditing minimizing any likelihood of EU border rejection.</li>
+                            <li><strong>document-led Approval Status:</strong> Guaranteed structural document auditing minimizing any likelihood of EU border rejection.</li>
                         </ul>
                     )
                 },
@@ -408,7 +410,7 @@ const GlobalTours = () => {
                 },
                 {
                     question: "How far in advance should I book an international tour from Bangalore?",
-                    answer: "For Europe and USA tours, book 3–4 months in advance to secure visa appointments, flight seats, and hotel blocks at best rates. Maldives and Southeast Asia tours (Thailand, Bali, Singapore) can typically be booked 4–6 weeks in advance. Dubai and UAE packages can be arranged in as little as 2 weeks. Contact Meta Forex at +91 98453 57630 for the next departure from Bengaluru."
+                    answer: "For Europe and USA tours, book 3–4 months in advance to secure visa appointments, flight seats, and hotel blocks at competitive rates. Maldives and Southeast Asia tours (Thailand, Bali, Singapore) can typically be booked 4–6 weeks in advance. Dubai and UAE packages can be arranged in as little as 2 weeks. Contact Meta Forex at +91 98453 57630 for the next departure from Bengaluru."
                 }
             ]}
         />

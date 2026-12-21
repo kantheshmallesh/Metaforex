@@ -59,7 +59,7 @@ const AboutUs = () => {
                             >
                                 <ShieldCheck size={48} className="logo-icon" />
                                 <div>
-                                    <div className="auth-badge-title">RBI Authorized</div>
+                                    <div className="auth-badge-title">Documented service</div>
                                     <div style={{ color: 'var(--text-secondary)' }}>Full Fledged Money Changer</div>
                                 </div>
                             </motion.div>
@@ -74,10 +74,10 @@ const AboutUs = () => {
                         transition={{ duration: 0.7 }}
                     >
                         <p className="about-desc">
-                            <strong>Meta Forex</strong> is an <Link to="/forex/exchange" style={{ color: 'var(--accent)', textDecoration: 'none' }}>RBI-Authorized Full Fledged Money Changer (FFMC)</Link> headquartered in NR Colony, Basavanagudi, Bengaluru. We provide OTC currency exchange for 50+ global currencies, SWIFT-based <Link to="/forex/remittance" style={{ color: 'var(--accent)', textDecoration: 'none' }}>LRS outward remittance</Link> (up to $250,000 USD/year), and zero-markup multi-currency Forex Cards — all at live interbank-linked rates with zero hidden commission.
+                            <strong>Meta Forex</strong> is an <Link to="/forex/exchange" style={{ color: 'var(--accent)', textDecoration: 'none' }}>currency exchange and travel services provider</Link> headquartered in NR Colony, Basavanagudi, Bengaluru. We provide OTC currency exchange for major global currencies, SWIFT-based <Link to="/forex/remittance" style={{ color: 'var(--accent)', textDecoration: 'none' }}>LRS outward remittance</Link> (up to $250,000 USD/year), and transparent-pricing multi-currency Forex Cards, all at indicative reference rates and counter quotes with fees explained before you transact.
                         </p>
                         <p className="about-desc">
-                            As an <strong>IATA-approved travel agency</strong>, Meta Forex also manages international flight ticketing (250+ airlines), luxury group tours to Europe, Dubai, and Maldives, zero-deductible travel insurance (up to $500K), visa assistance for 25+ countries, Tatkaal passport expeditions, and MEA Apostille attestation — making us the single-window financial and travel solution provider across <strong>Bengaluru & Pan-India</strong>.
+                            As an <strong>travel services provider</strong>, Meta Forex also manages international flight ticketing (major airlines), group tours to Europe, Dubai, and Maldives, travel insurance options, visa assistance for multiple countries, Tatkaal passport assistance, and MEA Apostille attestation, from <strong>Basavanagudi, Bengaluru</strong>.
                         </p>
 
                         <div className="stats-grid">
@@ -86,8 +86,8 @@ const AboutUs = () => {
                                 <span className="stat-label">Different Currencies Exchanged</span>
                             </div>
                             <div className="stat-item">
-                                <span className="stat-value"><AnimatedCounter to={100} suffix="K+" duration={2.5} /></span>
-                                <span className="stat-label">Happy Clients</span>
+                                <span className="stat-value">7</span>
+                                <span className="stat-label">Days Open Weekly</span>
                             </div>
                         </div>
                     </motion.div>

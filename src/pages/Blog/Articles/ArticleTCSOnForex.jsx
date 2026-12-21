@@ -2,9 +2,9 @@ import React from 'react';
 
 const ArticleTCSOnForex = () => (
     <article>
-        <h1>TCS on Forex: Complete Guide to Tax Collected at Source on Foreign Exchange Transactions</h1>
+        <h2>TCS on Forex: Complete Guide to Tax Collected at Source on Foreign Exchange Transactions</h2>
 
-        <p>The Indian government mandates <strong>Tax Collected at Source (TCS)</strong> on foreign exchange transactions above ₹7 Lakhs per financial year under the Liberalised Remittance Scheme (LRS). Understanding TCS is critical for travelers, students sending university fees, and NRIs repatriating funds — because TCS is NOT a final tax. It is an <strong>advance tax credit</strong> that can be claimed back in your ITR.</p>
+        <p>The Indian government mandates <strong>Tax Collected at Source (TCS)</strong> on foreign exchange transactions above ₹7 Lakhs per financial year under the Liberalised Remittance Scheme (LRS). Understanding TCS is critical for travelers, students sending university fees, and NRIs repatriating funds, because TCS is NOT a final tax. It is an <strong>advance tax credit</strong> that can be claimed back in your ITR.</p>
 
         <h2>TCS Rate Table for Foreign Exchange (FY 2024-25)</h2>
         <ul>
@@ -17,7 +17,7 @@ const ArticleTCSOnForex = () => (
         </ul>
 
         <h2>Who Collects TCS?</h2>
-        <p>TCS is collected by the <strong>Authorized Dealer</strong> — either your bank or your RBI-Authorized FFMC (like Meta Forex) — at the time of the transaction. They deposit it to the government on your behalf and issue a <strong>Form 27D certificate</strong> as proof.</p>
+        <p>TCS is collected by the <strong>Authorized Dealer</strong>, either your bank or your Currency exchange and travel services (like Meta Forex), at the time of the transaction. They deposit it to the government on your behalf and issue a <strong>Form 27D certificate</strong> as proof.</p>
 
         <h2>How to Claim TCS Back (Step-by-Step)</h2>
         <ol>
@@ -39,12 +39,12 @@ const ArticleTCSOnForex = () => (
         </ul>
 
         <h2>Meta Forex TCS Compliance</h2>
-        <p>As an RBI-Authorized FFMC fully compliant with FEMA and CBDT directives, Meta Forex automatically deducts and deposits TCS at the correct applicable rate for every LRS transaction. We issue Form 27D within 24 hours of transaction completion. Our team can also advise you on the most tax-efficient remittance structure for your specific case. Contact us at <strong>Exchange@metaforex.in</strong>.</p>
+        <p>As an Currency exchange and travel services fully compliant with FEMA and CBDT directives, Meta Forex automatically deducts and deposits TCS at the correct applicable rate for every LRS transaction. We issue Form 27D within 24 hours of transaction completion. Our team can also advise you on the most tax-efficient remittance structure for your specific case. Contact us at <strong>Exchange@metaforex.in</strong>.</p>
 
         <h2>Frequently Asked Questions</h2>
         <details>
             <summary>What is TCS on foreign remittance and who pays it?</summary>
-            <p>TCS (Tax Collected at Source) is collected by the authorized forex dealer (FFMC or bank) from you at the time of a foreign currency transaction above ₹7 Lakhs per year. It is an advance tax credit — not a final tax — and can be fully reclaimed when filing your Income Tax Return (ITR).</p>
+            <p>TCS (Tax Collected at Source) is collected by the authorized forex dealer (FFMC or bank) from you at the time of a foreign currency transaction above ₹7 Lakhs per year. It is an advance tax credit, not a final tax, and can be fully reclaimed when filing your Income Tax Return (ITR).</p>
         </details>
         <details>
             <summary>Is TCS refundable on foreign exchange?</summary>

@@ -18,7 +18,7 @@ const PASSPORT_STEPS = [
         id: 'booking',
         title: 'Application & Slot Booking',
         icon: <Book size={24} />,
-        desc: 'We navigate the complex Tatkaal and Normal routing systems on the official Seva portal to secure the earliest possible biometrics appointment at your nearest PSK.',
+        desc: 'We help you prepare for Tatkaal and normal applications and check appointment options on the official Passport Seva portal.',
         action: 'Proceed to Step 3'
     },
     {
@@ -69,7 +69,8 @@ const PassportAssistance = () => {
                 })
             });
 
-            if (response.ok) {
+            const result = await response.json().catch(() => ({}));
+            if (response.ok && result.success) {
                 setIsSubmitting(false);
                 setIsSuccess(true);
                 setTimeout(() => {
@@ -80,10 +81,12 @@ const PassportAssistance = () => {
             } else {
                 console.error("Form submission failed");
                 setIsSubmitting(false);
+                alert('Could not send. Please WhatsApp +91 98453 57630 or call us. Your details are still on this form.');
             }
         } catch (error) {
             console.error(error);
             setIsSubmitting(false);
+            alert('Could not send. Please WhatsApp +91 98453 57630 or call us. Your details are still on this form.');
         }
     };
 
@@ -108,7 +111,7 @@ const PassportAssistance = () => {
                     "name": "How long does a Tatkaal Passport processing take in Karnataka?",
                     "acceptedAnswer": {
                         "@type": "Answer",
-                        "text": "With Meta Forex's premium scheduling, a Tatkaal application via the Lalbagh or Marathahalli PSK can be processed with dispatch occurring within 1-3 working days post-biometrics."
+                        "text": "Tatkaal dispatch timelines depend on the passport authority, document checks and police verification status."
                     }
                 },
                 {
@@ -128,8 +131,7 @@ const PassportAssistance = () => {
         <div className="service-page pa-passport-assistance-page">
             <SEO
                 title="Passport Agents | Tatkaal & Renewal Consultancy in Bengaluru & India"
-                description="Avoid passport processing delays. Meta Forex offers expert consultation for fresh packets, tatkaal expeditions, and lost passport reissues in Bengaluru and across India."
-                keywords="best passport agents Bengaluru near me, tatkaal passport consultation Bangalore, passport renewal Indiranagar, lost passport reissue Koramangala, fast track passport sewa Jayanagar, passport agent near me Bengaluru, PCC police clearance certificate online Bangalore, passport consultant Rajajinagar, passport services Whitefield"
+                description="Avoid passport processing delays. Meta Forex offers passport assistance for fresh applications, Tatkaal applications and lost passport reissue guidance in Bengaluru."
                 url="https://metaforex.in/travel/passport"
                 schemaMarkup={passportSchema}
             />
@@ -154,7 +156,7 @@ const PassportAssistance = () => {
                             Your Journey <br /> <span className="text-gradient">Starts Here.</span>
                         </h1>
                         <p className="service-subtitle">
-                            Meta Forex operates as official <strong>Passport agents in Bengaluru</strong>. We manage the entire <strong>Passport Seva</strong> documentation pipeline to prevent bureaucratic rejections. Our consultancy covers Fresh Passport Issuance, Express <strong>Tatkaal Expeditions</strong> (1-3 days), complex <strong>Lost Passport Reissues</strong> with FIR filing, and exhaustive <strong>Police Clearance Certificates (PCC)</strong>.
+                            Meta Forex provides <strong>passport assistance in Bengaluru</strong>, including document checks for fresh issuance, Tatkaal applications, lost passport reissue guidance and <strong>Police Clearance Certificates (PCC)</strong>. Appointments, approval and dispatch are decided by the passport authority.
                         </p>
 
                         <div className="pa-service-trust-indicators">
@@ -264,7 +266,7 @@ const PassportAssistance = () => {
                                 <div className="pa-quick-docs-box">
                                     <FileText size={18} className="text-accent" />
                                     <div>
-                                        <strong>Pro-Tip:</strong> Name/Address mismatches across Aadhaar and PAN cause 80% of rejections. We fix this first.
+                                        <strong>Pro-Tip:</strong> Name and address mismatches across Aadhaar and PAN can delay applications. We check this first.
                                     </div>
                                 </div>
                             </div>
@@ -372,7 +374,7 @@ const PassportAssistance = () => {
                         transition={{ duration: 0.6 }}
                     >
                         <h2>Why Choose <span className="text-gradient">Meta Forex</span></h2>
-                        <p>We leverage deep relationships with regional passport offices to expedite applications that usually take months.</p>
+                        <p>We help you prepare a complete document set and understand the official process and timelines.</p>
                     </motion.div>
 
                     <div className="pa-expertise-grid">
@@ -401,7 +403,7 @@ const PassportAssistance = () => {
                                 <Book size={24} className="pa-expertise-icon" />
                             </div>
                             <h3>Dedicated Slot Booking Team</h3>
-                            <p>Our backend team monitors PSK portals 24/7 to legally secure canceled or expedited Tatkaal biometrics appointments, saving you weeks of waiting.</p>
+                            <p>Our backend team checks PSK appointment availability and helps you prepare for Tatkaal or normal appointments.</p>
                         </motion.div>
 
                         <motion.div
@@ -415,7 +417,7 @@ const PassportAssistance = () => {
                                 <CheckCircle2 size={24} className="pa-expertise-icon" />
                             </div>
                             <h3>Police Clearance Certificate (PCC)</h3>
-                            <p>We conduct mock police verification interviews and organize your physical dossier exactly how Seva officials prefer it, ensuring a seamless clearance for your <strong>PCC police clearance certificate online</strong>.</p>
+                            <p>We help you organise documents for your <strong>PCC application</strong>. Verification and issuance are decided by the authorities.</p>
                         </motion.div>
                     </div>
                 </div>
@@ -423,20 +425,20 @@ const PassportAssistance = () => {
         </div>
 
         <AeoFaqSection
-            title="Passport Assistance — Frequently Asked Questions"
+            title="Passport Assistance: Frequently Asked Questions"
             faqs={[
                 {
                     question: "How fast is Tatkaal passport dispatched after PSK biometrics appointment?",
                     answer: (
                         <ul className="llmo-list">
-                            <li><strong>1-3 Working Days:</strong> Typical print and dispatch timeline after a flawless PSK biometrics appointment in Tatkaal quota.</li>
+                            <li><strong>Dispatch Timeline:</strong> Decided by the passport authority after biometrics, document checks and verification.</li>
                             <li><strong>Post-Issuance Police Verification:</strong> In Tatkaal cases, the physical passport is delivered before the local police verification takes place.</li>
                             <li><strong>Downgrade Prevention:</strong> Meta Forex audits all Aadhaar/PAN data to prevent PSK officers from downgrading Tatkaal applications to Normal due to minor mismatches.</li>
                         </ul>
                     )
                 },
                 {
-                    question: "I lost my passport — what is the process to get a new one in India?",
+                    question: "I lost my passport, what is the process to get a new one in India?",
                     answer: (
                         <ul className="llmo-list">
                             <li><strong>1. File Police FIR (LDR):</strong> Immediately lodge a Lost Document Report at the nearest jurisdiction police station.</li>
@@ -447,7 +449,7 @@ const PassportAssistance = () => {
                 },
                 {
                     question: "Can I travel if my Indian passport expires in 5 or 6 months?",
-                    answer: "Most countries enforce a 6-Month Validity Rule — your passport must be valid for at least 6 months beyond your intended return date. Airlines will deny boarding if your passport expires sooner. If you have less than 6 months validity remaining, you must apply for a passport reissue before traveling. Meta Forex handles urgent Tatkaal reissue applications in Bangalore."
+                    answer: "Most countries enforce a 6-Month Validity Rule, your passport must be valid for at least 6 months beyond your intended return date. Airlines will deny boarding if your passport expires sooner. If you have less than 6 months validity remaining, you must apply for a passport reissue before traveling. Meta Forex handles urgent Tatkaal reissue applications in Bangalore."
                 },
                 {
                     question: "What is a Police Clearance Certificate (PCC) and who needs it?",
@@ -455,7 +457,7 @@ const PassportAssistance = () => {
                 },
                 {
                     question: "What is Annexure F and when is it needed for a passport?",
-                    answer: "Annexure F is a Prior Intimation letter required for applying for a Tatkaal passport when you do NOT have the standard required documents available (like an Aadhaar or old passport). It must be submitted on non-judicial stamp paper of ₹10 value. Meta Forex's documentation team prepares legally valid Annexure F documents for Tatkaal applications where supporting document gaps exist."
+                    answer: "Annexure F is a Prior Intimation letter required for applying for a Tatkaal passport when you do NOT have the standard required documents available (like an Aadhaar or old passport). It must be submitted on non-judicial stamp paper of ₹10 value. Meta Forex can help you understand Annexure F requirements for Tatkaal applications. Confirm current requirements on the official portal."
                 }
             ]}
         />

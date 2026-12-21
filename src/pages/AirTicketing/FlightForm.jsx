@@ -1,15 +1,16 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { PlaneTakeoff, PlaneLanding, Users, ArrowRight, CheckCircle2, Loader2, Plane, MapPin } from 'lucide-react';
-import { AIRPORTS } from './airports';
 
 const FlightForm = () => {
     const [step, setStep] = useState(1);
     const [flightType, setFlightType] = useState('international');
-    const [userCountry, setUserCountry] = useState('IN'); // Dynamic fallback ISO code
+    const [userCountry] = useState('IN'); // Dynamic fallback ISO code
     const [passengers, setPassengers] = useState(1);
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [isSuccess, setIsSuccess] = useState(false);
+    const [AIRPORTS, setAirports] = useState([]);
+    useEffect(() => { let live = true; import('./airports').then((m) => { if (live) setAirports(m.AIRPORTS || []); }).catch(() => {}); return () => { live = false; }; }, []);
 
     // Form Data State
     const [formData, setFormData] = useState({
@@ -33,17 +34,7 @@ const FlightForm = () => {
     const destRef = useRef(null);
 
     useEffect(() => {
-        // Dynamically detect user's physical country for Domestic sorting
-        fetch('https://ipapi.co/json/')
-            .then(res => res.json())
-            .then(data => {
-                // We use data.country (ISO code) since airports.json uses 2-letter codes.
-                if (data && data.country) {
-                    setUserCountry(data.country);
-                }
-            })
-            .catch(err => console.error("Could not fetch geolocation.", err));
-
+        // No IP geolocation lookup: default to India and let the user pick airports.
         const handleClickOutside = (event) => {
             if (originRef.current && !originRef.current.contains(event.target)) setShowOriginList(false);
             if (destRef.current && !destRef.current.contains(event.target)) setShowDestList(false);
@@ -77,7 +68,7 @@ const FlightForm = () => {
         }
 
         // 2. Strict Phone Validation (Numbers, optional +, spaces, dashes, 10-15 chars)
-        const phoneRegex = /^[\+]?[(]?[0-9]{3}[)]?[-\s\.]?[0-9]{3}[-\s\.]?[0-9]{4,6}$/;
+        const phoneRegex = /^[+]?[(]?[0-9]{3}[)]?[-\s.]?[0-9]{3}[-\s.]?[0-9]{4,6}$/;
         if (!phoneRegex.test(formData.phone)) {
             alert("Please enter a valid mobile number (10-15 digits).");
             return;
@@ -102,18 +93,19 @@ const FlightForm = () => {
                 })
             });
 
-            if (response.ok) {
+            const result = await response.json().catch(() => ({}));
+            if (response.ok && result.success) {
                 setIsSubmitting(false);
                 setIsSuccess(true);
             } else {
                 console.error("Form submission failed");
                 setIsSubmitting(false);
-                alert("Submission Failed. Please try again or contact support at 8884488806.");
+                alert('Could not send. Please WhatsApp +91 98453 57630 or call us. Your details are still on this form.');
             }
         } catch (error) {
             console.error("Submission error", error);
             setIsSubmitting(false);
-            alert("Submission Failed. Please try again or contact support at 8884488806.");
+            alert('Could not send. Please WhatsApp +91 98453 57630 or call us. Your details are still on this form.');
         }
     };
 
@@ -196,7 +188,7 @@ const FlightForm = () => {
                             <div className="at-form-group-row">
                                 <div className="form-group at-autocomplete-group" ref={originRef}>
                                     <label><PlaneTakeoff size={14} /> Flying From</label>
-                                    <input
+                                    <input aria-label="City or Airport (e.g. BLR)"
                                         type="text"
                                         placeholder="City or Airport (e.g. BLR)"
                                         value={searchOrigin}
@@ -236,7 +228,7 @@ const FlightForm = () => {
 
                                 <div className="form-group at-autocomplete-group" ref={destRef}>
                                     <label><PlaneLanding size={14} /> Flying To</label>
-                                    <input
+                                    <input aria-label="City or Airport (e.g. JFK)"
                                         type="text"
                                         placeholder="City or Airport (e.g. JFK)"
                                         value={searchDest}
@@ -278,11 +270,11 @@ const FlightForm = () => {
                             <div className="at-form-group-row dates-row">
                                 <div className="form-group">
                                     <label>Departure Date</label>
-                                    <input type="date" name="departureDate" required value={formData.departureDate} onChange={handleChange} />
+                                    <input aria-label="Departuredate" type="date" name="departureDate" required value={formData.departureDate} onChange={handleChange} />
                                 </div>
                                 <div className="form-group">
                                     <label>Return Date <span style={{ opacity: 0.5, fontSize: '0.8rem' }}>(Optional)</span></label>
-                                    <input type="date" name="returnDate" value={formData.returnDate} min={formData.departureDate} onChange={handleChange} />
+                                    <input aria-label="Returndate" type="date" name="returnDate" value={formData.returnDate} min={formData.departureDate} onChange={handleChange} />
                                 </div>
                             </div>
 
@@ -311,20 +303,20 @@ const FlightForm = () => {
                             transition={{ duration: 0.4 }}
                             onSubmit={handleSubmit}
                         >
-                            <input type="checkbox" name="botcheck" className="hidden" style={{ display: 'none' }} />
+                            <input aria-label="Botcheck" type="checkbox" name="botcheck" className="hidden" style={{ display: 'none' }} />
                             <div className="form-group">
                                 <label>Full Name</label>
-                                <input type="text" name="fullName" placeholder="Primary Passenger Name" required value={formData.fullName} onChange={handleChange} />
+                                <input aria-label="Primary Passenger Name" type="text" name="fullName" placeholder="Primary Passenger Name" required value={formData.fullName} onChange={handleChange} />
                             </div>
 
                             <div className="form-group">
                                 <label>Email Address</label>
-                                <input type="email" name="email" placeholder="Itinerary Delivery Address" required value={formData.email} onChange={handleChange} />
+                                <input aria-label="Itinerary Delivery Address" type="email" name="email" placeholder="Itinerary Delivery Address" required value={formData.email} onChange={handleChange} />
                             </div>
 
                             <div className="form-group">
                                 <label>Mobile Number</label>
-                                <input type="tel" name="phone" placeholder="Contact number for booking agent" required value={formData.phone} onChange={handleChange} />
+                                <input aria-label="Contact number for booking agent" type="tel" name="phone" placeholder="Contact number for booking agent" required value={formData.phone} onChange={handleChange} />
                             </div>
 
                             <div className="at-step2-actions">

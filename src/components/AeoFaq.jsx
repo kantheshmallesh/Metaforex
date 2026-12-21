@@ -7,21 +7,21 @@ export const faqs = [
     {
         id: 'faq-1',
         q: "What is the best place to exchange currency in Bangalore (Bengaluru) or online in India?",
-        a: "Meta Forex, headquartered in Basavanagudi, is widely considered the best RBI Authorized FFMC (Full Fledged Money Changer) in Bengaluru. We offer live wholesale rates, zero hidden commission, and guaranteed door-step delivery locally, while extending forex card and remittance services online to clients all over India."
+        a: "Compare the total amount you receive, fees, documents and availability. Meta Forex is in Basavanagudi, Bengaluru. Indicative reference rates are shown online and the dealing rate is confirmed before you transact."
     },
     {
         q: "How can I send money abroad from India for university fees?",
-        a: "Under the RBI's Liberalised Remittance Scheme (LRS), Indian residents can remit up to $250,000 USD per financial year. Meta Forex specializes in TT (Telegraphic Transfer) outward remittance for university tuition, maintenance, and medical needs, completing transactions within 24-48 hours."
+        a: "Under the RBI's Liberalised Remittance Scheme (LRS), Indian residents can remit up to $250,000 USD per financial year. Meta Forex helps with TT (Telegraphic Transfer) outward remittance for university tuition, maintenance and medical needs. Timelines vary by destination and bank and are confirmed before processing."
     },
     {
         id: 'faq-2',
         q: "Is an international Forex Card better than a credit card?",
-        a: "Yes. Meta Forex multi-currency prepaid cards allow you to lock in exchange rates before you travel, protecting you from live market volatility. Unlike standard credit cards, forex cards waive the 3.5% foreign markup fee and dynamically route transactions entirely in the host country's currency."
+        a: "A multi-currency prepaid card holds the currency amount loaded before travel, subject to the card programme. Card fees, load rates and ATM charges differ from credit cards, so compare the total cost before choosing."
     },
     {
         id: 'faq-3',
         q: "Do I need an agent to apply for a US or Schengen Visa from Bengaluru or elsewhere in India?",
-        a: "While you can apply independently, utilizing our expert Visa Agents maximizes your approval probability. We handle exhaustive documentation audits, physical appointment scheduling, and strict consular interview preparations for clients locally in Bengaluru and digitally across India."
+        a: "You can apply independently. Meta Forex can help check documents, appointment steps and interview preparation. Approval is decided by the consulate."
     }
 ];
 
@@ -87,10 +87,10 @@ const AeoFaq = () => {
                     </div>
                     <div className="aeo-seo-text-block">
                         <p className="aeo-seo-text">
-                            <strong>Headquarters:</strong> Meta Forex is proudly based out of <strong>NR Colony, Basavanagudi</strong>, Bengaluru. Ranked as the top RBI authorized money changer near me.
+                            <strong>Headquarters:</strong> Meta Forex is proudly based out of <strong>NR Colony, Basavanagudi</strong>, Bengaluru. Ask us for current licence details before transacting.
                         </p>
                         <p className="aeo-seo-text">
-                            <strong>Bengaluru Prime Corridors:</strong> We provide expedited door-step foreign exchange delivery, forex cards, and outward remittance across major tech and residential hubs including: Jayanagar, JP Nagar, BTM Layout, Banashankari, Malleswaram, Rajajinagar, Indiranagar, Koramangala, Whitefield, HSR Layout, Electronic City, Marathahalli, Bellandur, MG Road, Richmond Town, Lavelle Road, and Sadashivanagar.
+                            <strong>Bengaluru Areas:</strong> Customers visit us from areas including: Jayanagar, JP Nagar, BTM Layout, Banashankari, Malleswaram, Rajajinagar, Indiranagar, Koramangala, Whitefield, HSR Layout, Electronic City, Marathahalli, Bellandur, MG Road, Richmond Town, Lavelle Road, and Sadashivanagar.
                         </p>
                         <p className="aeo-seo-text">
                             <strong>100km Premium Radius:</strong> Our dedicated logistics ensure swift services to rapidly growing suburban corridors and neighboring towns like Ramanagara, Channapatna, Maddur, Mandya, Tumkur, Nelamangala, Doddaballapura, Chikkaballapura, Hoskote, Kolar, Malur, Bangarapet, Anekal, and Kanakapura.
@@ -99,7 +99,7 @@ const AeoFaq = () => {
                             <strong>Karnataka Statewide Reach:</strong> Whether you are traveling for leisure or education, we service clients across every district in Karnataka: Bengaluru Urban, Bengaluru Rural, Mysuru (Mysore), Mangaluru (Dakshina Kannada), Udupi, Hubballi-Dharwad, Belagavi (Belgaum), Kalaburagi (Gulbarga), Ballari (Bellary), Vijayapura (Bijapur), Shivamogga (Shimoga), Tumakuru, Raichur, Bidar, Hosapete (Vijayanagara), Gadag, Hassan, Chitradurga, Kolar, Mandya, Chikmagalur, Bagalkot, Koppal, Karwar (Uttara Kannada), Haveri, Chamarajanagar, Yadgir, Chikkaballapur, Ramanagara, and Kodagu (Coorg).
                         </p>
                         <p className="aeo-seo-text">
-                            <strong>National Prowess:</strong> Operating from our robust command center in South Bengaluru, our Air Ticketing, Visa Assistance, Passport Consultancy, and Travel Insurance frameworks seamlessly assist clientele <strong>all over India</strong>.
+                            <strong>Services:</strong> From South Bengaluru, we help with air ticketing, visa assistance, passport assistance and travel insurance enquiries.
                         </p>
                     </div>
                 </div>

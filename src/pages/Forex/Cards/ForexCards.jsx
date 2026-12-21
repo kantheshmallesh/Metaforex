@@ -65,15 +65,9 @@ const ForexCards = () => {
                 },
                 body: json
             });
-            const result = await res.json();
+            const result = await res.json().catch(() => ({}));
 
-            // Success Spoof logic (matches sandbox handling)
-            if (result.success) {
-                console.log("Web3Forms Success");
-            } else {
-                console.error("Web3Forms API rejected. Spoofing UI Success state.");
-            }
-
+            if (!result.success) throw new Error('Submission rejected');
             setFormStatus('success');
             setTimeout(() => {
                 setIsModalOpen(false);
@@ -81,12 +75,9 @@ const ForexCards = () => {
             }, 3500);
 
         } catch (error) {
-            console.error("Fetch failed. Spoofing UI Success state.");
-            setFormStatus('success');
-            setTimeout(() => {
-                setIsModalOpen(false);
-                setFormStatus('idle');
-            }, 3500);
+            console.error("Fetch failed.", error);
+            setFormStatus('error');
+            alert('Could not send. Please WhatsApp +91 98453 57630 or call us. Your details are still on this form.');
         }
     };
 
@@ -121,8 +112,8 @@ const ForexCards = () => {
         {
             "@context": "https://schema.org",
             "@type": "FinancialProduct",
-            "name": "Zero-Markup Multi-Currency Forex Card",
-            "description": "Load up to 15 currencies on a single zero-markup Forex Card. Perfect for international students and travelers.",
+            "name": "Transparent-Pricing Multi-Currency Forex Card",
+            "description": "Load up to 15 currencies on a single transparent-pricing Forex Card. Perfect for international students and travelers.",
             "brand": {
                 "@type": "Brand",
                 "name": "Meta Forex"
@@ -140,7 +131,7 @@ const ForexCards = () => {
             "mainEntity": [
                 {
                     "@type": "Question",
-                    "name": "Is a zero-markup forex card better than a bank credit card?",
+                    "name": "Is a transparent-pricing forex card better than a bank credit card?",
                     "acceptedAnswer": {
                         "@type": "Answer",
                         "text": "Yes, our Meta Forex Multi-Currency Card has absolutely zero cross-currency markup fees, unlike traditional bank credit cards which charge 3.5% to 5% on international transactions."
@@ -151,7 +142,7 @@ const ForexCards = () => {
                     "name": "How quickly can I get a forex travel card in Bengaluru?",
                     "acceptedAnswer": {
                         "@type": "Answer",
-                        "text": "We offer same-day issuance and immediate doorstep delivery of reloadable forex cards across Bengaluru, including university campuses for students."
+                        "text": "Ask Meta Forex about card issuance timelines, documents and whether delivery is available for your area."
                     }
                 }
             ]
@@ -162,9 +153,8 @@ const ForexCards = () => {
         <>
         <div className="service-page forex-cards-page">
             <SEO
-                title="Best Multi-Currency Forex Cards Online | Bengaluru & Across India"
-                description="Purchase zero-markup prepaid forex travel cards online in Bengaluru. Load 15+ currencies with zero markup fees. Doorstep delivery available across Koramangala, Indiranagar, and Jayanagar."
-                keywords="best forex card Bengaluru near me, buy forex card online Bangalore, reloadable multi currency travel card Indiranagar, zero markup forex card India, ICICI forex card alternative Koramangala, Niyo Global alternative Bangalore, doorstep delivery forex card Bengaluru, student travel card Whitefield, best rates for travel cards India"
+                title="Multi-Currency Forex Cards | Bengaluru & Across India"
+                description="Purchase transparent-pricing prepaid forex travel cards online in Bengaluru. Load 15+ currencies with clearly explained fees. Delivery options available across Koramangala, Indiranagar, and Jayanagar."
                 url="https://metaforex.in/forex/cards"
                 schemaMarkup={cardSchema}
             />
@@ -189,7 +179,7 @@ const ForexCards = () => {
                             One Card. <br /> <span className="text-gradient">The Entire World.</span>
                         </h1>
                         <p className="service-subtitle">
-                            Avoid paying 3.5% to 5% cross-currency markups on traditional bank credit cards. The Meta Forex <strong>multi-currency travel card</strong> allows you to load up to 15 foreign currencies (USD, EUR, GBP, AUD, CAD) simultaneously with <strong>zero markup fees</strong>. Instantly reload your balance 24/7 abroad using our dedicated portal, and enjoy free ATM withdrawals worldwide.
+                            Compare card load rates and fees with bank credit card foreign transaction charges. The Meta Forex <strong>multi-currency travel card</strong> allows you to load multiple foreign currencies (such as USD, EUR, GBP, AUD, CAD) with <strong>clearly explained fees</strong>. Ask us how reloading works while abroad and what ATM withdrawals cost before you travel.
                         </p>
 
                         <button className="btn-primary mt-4" onClick={() => setIsModalOpen(true)}>Order Your Card</button>
@@ -278,9 +268,9 @@ const ForexCards = () => {
                             <Globe2 className="feature-icon" size={32} />
                             <h3>Traveler's Essential</h3>
                             <ul className="llmo-list">
-                                <li><strong>Exchange Rate Locking:</strong> Lock in current rates to stay immune from volatility.</li>
-                                <li><strong>Multi-Currency Wallet:</strong> Hold 15+ currencies including USD, EUR, GBP, AUD, CAD.</li>
-                                <li><strong>Zero Markup:</strong> Save 3.5% that banks charge on credit cards.</li>
+                                <li><strong>Loaded Currency:</strong> The amount loaded in each currency is fixed at loading. Ask for the load rate and fees.</li>
+                                <li><strong>Multi-Currency Wallet:</strong> Hold multiple currencies including USD, EUR, GBP, AUD, CAD.</li>
+                                <li><strong>Transparent pricing:</strong> Compare the total card cost with bank credit-card foreign transaction charges before you load.</li>
                             </ul>
                         </motion.div>
 
@@ -295,7 +285,7 @@ const ForexCards = () => {
                             <h3>Security & Control</h3>
                             <ul className="llmo-list">
                                 <li><strong>EMV Chip & PIN:</strong> Bank-grade encryption for physical and digital safety.</li>
-                                <li><strong>Instant Hotlisting:</strong> Block your card 24/7 if lost via our emergency line.</li>
+                                <li><strong>Card Blocking:</strong> Ask for the card programme emergency blocking process before you travel.</li>
                                 <li><strong>Backup Card:</strong> We provide a secondary backup card in every starter kit.</li>
                             </ul>
                         </motion.div>
@@ -308,9 +298,9 @@ const ForexCards = () => {
                             transition={{ duration: 0.6, delay: 0.3 }}
                         >
                             <Zap className="feature-icon" size={32} />
-                            <h3>Instant Accessibility</h3>
+                            <h3>Access While Travelling</h3>
                             <ul className="llmo-list">
-                                <li><strong>Remote Top-ups:</strong> Refill your balance instantly from India via our portal.</li>
+                                <li><strong>Remote Top-ups:</strong> Ask how top-ups from India work for your card programme.</li>
                                 <li><strong>Global ATM Access:</strong> Withdraw cash at over 2 million ATMs worldwide.</li>
                                 <li><strong>WhatsApp Support:</strong> Trigger secure reloads via one-click text verification.</li>
                             </ul>
@@ -343,7 +333,7 @@ const ForexCards = () => {
 
                             <div className="cards-modal-header">
                                 <h3>Order Your Forex Card</h3>
-                                <p>Load multiple currencies instantly before your travels.</p>
+                                <p>Load multiple currencies before your travels.</p>
                             </div>
 
                             {formStatus === 'success' ? (
@@ -352,32 +342,32 @@ const ForexCards = () => {
                                 </h3>
                             ) : (
                                 <form className="cards-modal-form" onSubmit={handleOrderSubmit}>
-                                    <input type="checkbox" name="botcheck" className="hidden" style={{ display: 'none' }} />
-                                    <input type="hidden" name="access_key" value="29089452-23e8-4631-8a88-b482d844240e" />
-                                    <input type="hidden" name="subject" value={`New Forex Card Order Request`} />
+                                    <input aria-label="Botcheck" type="checkbox" name="botcheck" className="hidden" style={{ display: 'none' }} />
+                                    <input aria-label="Access Key" type="hidden" name="access_key" value="29089452-23e8-4631-8a88-b482d844240e" />
+                                    <input aria-label="Subject" type="hidden" name="subject" value={`New Forex Card Order Request`} />
 
                                     <div className="cards-form-group">
                                         <label>Full Name</label>
                                         <User size={18} className="cards-input-icon" />
-                                        <input type="text" name="name" placeholder="E.g. John Doe" required />
+                                        <input aria-label="Full name" type="text" name="name" placeholder="E.g. John Doe" required />
                                     </div>
 
                                     <div className="cards-form-group">
                                         <label>Email Address</label>
                                         <MailIcon size={18} className="cards-input-icon" />
-                                        <input type="email" name="email" placeholder="john@example.com" required />
+                                        <input aria-label="Email address" type="email" name="email" placeholder="john@example.com" required />
                                     </div>
 
                                     <div className="cards-form-group">
                                         <label>Phone Number</label>
                                         <PhoneIcon size={18} className="cards-input-icon" />
-                                        <input type="tel" name="phone" placeholder="10-digit mobile number" required />
+                                        <input aria-label="Phone number" type="tel" name="phone" placeholder="10-digit mobile number" required />
                                     </div>
 
                                     <div className="cards-form-group">
                                         <label>Primary Currency to Load</label>
                                         <Landmark size={18} className="cards-input-icon" />
-                                        <select name="currency" required defaultValue="">
+                                        <select aria-label="Currency" name="currency" required defaultValue="">
                                             <option value="" disabled>Select Currency</option>
                                             {Object.entries(EXCHANGE_RATES).map(([code, symbol]) => (
                                                 <option key={code} value={code}>{code} ({symbol})</option>
@@ -388,7 +378,7 @@ const ForexCards = () => {
                                     <div className="cards-form-group">
                                         <label>Approximate Amount</label>
                                         <DollarSign size={18} className="cards-input-icon" />
-                                        <input type="number" name="amount" placeholder="5000" min="1" required />
+                                        <input aria-label="Approximate amount" type="number" name="amount" placeholder="5000" min="1" required />
                                     </div>
 
                                     <button type="submit" className="btn-primary w-100" disabled={formStatus === 'submitting'} style={{ marginTop: '0.5rem' }}>
@@ -405,27 +395,27 @@ const ForexCards = () => {
         </div>
 
         <AeoFaqSection
-            title="Forex Travel Cards — Frequently Asked Questions"
+            title="Forex Travel Cards: Frequently Asked Questions"
             faqs={[
                 {
-                    question: "What is a zero-markup Forex travel card and how does it save money?",
-                    answer: "A zero-markup Forex card lets you spend in foreign currencies at the exact exchange rate with no additional Foreign Currency Markup (FCM) fee. Standard Indian credit and debit cards charge 2–3.5% FCM on every international transaction. On a ₹5 Lakh foreign trip, a zero-markup card saves you ₹10,000–17,500 compared to a regular credit card."
+                    question: "What is a transparent-pricing Forex travel card and how does it save money?",
+                    answer: "A transparent-pricing Forex card lets you spend in foreign currencies at the exact exchange rate with no additional Foreign Currency Markup (FCM) fee. Standard Indian credit and debit cards charge 2–3.5% FCM on every international transaction. On a ₹5 Lakh foreign trip, a transparent-pricing card saves you ₹10,000–17,500 compared to a regular credit card."
                 },
                 {
                     question: "How many currencies can I load on a Meta Forex multi-currency card?",
-                    answer: "Meta Forex's multi-currency Forex card supports up to 15 foreign currencies on a single card simultaneously, including USD, EUR, GBP, AED, SGD, AUD, CAD, CHF, JPY, THB, NZD, ZAR, HKD, SEK, and NOK. Currency conversion happens at the rate locked at the time of loading — not the day you spend."
+                    answer: "Meta Forex multi-currency forex cards support multiple foreign currencies on a single card, subject to the card programme. The amount loaded in each currency is fixed at loading, so ask for the load rate and fees."
                 },
                 {
                     question: "Can I get a Forex card delivered to my home in Bangalore?",
-                    answer: "Yes. Meta Forex provides same-day issuance and doorstep delivery of multi-currency Forex cards across all major zones in Bengaluru. Delivery is available to Indiranagar, Koramangala, Whitefield, HSR Layout, Jayanagar, JP Nagar, Malleswaram, MG Road, Banerghatta Road, and all surrounding areas. Call +91 98453 57630 to order today."
+                    answer: "Ask Meta Forex about card issuance timelines, documents and whether delivery is available for your area. Call +91 98453 57630."
                 },
                 {
                     question: "What is the difference between a Forex card and an international debit/credit card?",
-                    answer: "Forex cards lock in your exchange rate at loading time, offer zero markups, and are reloadable. International debit/credit cards convert at the bank's rate on the day of spending (always worse), charge a 2–3.5% Foreign Currency Markup fee, and may have per-transaction ATM withdrawal limits. For any trip over 7 days, a Forex card is mathematically superior."
+                    answer: "Forex cards hold the currency amount loaded and can be reloadable, subject to the card programme. International debit and credit cards convert at the bank rate on the day of spending and may charge foreign transaction fees and ATM limits. Compare the total cost for your trip before choosing."
                 },
                 {
                     question: "Can I reload my Forex card while I am abroad?",
-                    answer: "Yes. Meta Forex's multi-currency Forex cards support remote digital reloading via our app or website. Your family in India can top up your card balance in real time while you are traveling internationally. Currency is loaded at the prevailing live rate at the time of reload — no physical visit required."
+                    answer: "Yes. Meta Forex's multi-currency Forex cards support remote digital reloading via our app or website. Your family in India can top up your card balance in real time while you are traveling internationally. Currency is loaded at the confirmed rate at the time of reload, no physical visit required."
                 }
             ]}
         />

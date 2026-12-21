@@ -8,25 +8,25 @@ import { BLOG_POSTS } from './BlogData.jsx';
 import './ArticleTemplate.css';
 
 // Import raw content payload components
-import ArticleLRS from './Articles/ArticleLRS';
-import ArticleForexCard from './Articles/ArticleForexCard';
-import ArticleVisa from './Articles/ArticleVisa';
-import ArticleSchengen from './Articles/ArticleSchengen';
-import ArticleCorporateForex from './Articles/ArticleCorporateForex';
-import ArticleNreNro from './Articles/ArticleNreNro';
-import ArticlePassportTatkaal from './Articles/ArticlePassportTatkaal';
-import ArticlePassportRenewal from './Articles/ArticlePassportRenewal';
-import ArticleTravelInsurance from './Articles/ArticleTravelInsurance';
-import ArticleImmigrationStudents from './Articles/ArticleImmigrationStudents';
-import ArticleForexExchange from './Articles/ArticleForexExchange';
-import ArticleGroupTours from './Articles/ArticleGroupTours';
-import ArticleDubaiUAEVisa from './Articles/ArticleDubaiUAEVisa';
-import ArticleMEAApostille from './Articles/ArticleMEAApostille';
-import ArticleAirportVsFFMC from './Articles/ArticleAirportVsFFMC';
-import ArticleTCSOnForex from './Articles/ArticleTCSOnForex';
-import ArticleJapanVisa from './Articles/ArticleJapanVisa';
-import ArticleBestTimeFlights from './Articles/ArticleBestTimeFlights';
-import ArticleEuropeMoneyGuide from './Articles/ArticleEuropeMoneyGuide';
+const ArticleLRS = React.lazy(() => import('./Articles/ArticleLRS'));
+const ArticleForexCard = React.lazy(() => import('./Articles/ArticleForexCard'));
+const ArticleVisa = React.lazy(() => import('./Articles/ArticleVisa'));
+const ArticleSchengen = React.lazy(() => import('./Articles/ArticleSchengen'));
+const ArticleCorporateForex = React.lazy(() => import('./Articles/ArticleCorporateForex'));
+const ArticleNreNro = React.lazy(() => import('./Articles/ArticleNreNro'));
+const ArticlePassportTatkaal = React.lazy(() => import('./Articles/ArticlePassportTatkaal'));
+const ArticlePassportRenewal = React.lazy(() => import('./Articles/ArticlePassportRenewal'));
+const ArticleTravelInsurance = React.lazy(() => import('./Articles/ArticleTravelInsurance'));
+const ArticleImmigrationStudents = React.lazy(() => import('./Articles/ArticleImmigrationStudents'));
+const ArticleForexExchange = React.lazy(() => import('./Articles/ArticleForexExchange'));
+const ArticleGroupTours = React.lazy(() => import('./Articles/ArticleGroupTours'));
+const ArticleDubaiUAEVisa = React.lazy(() => import('./Articles/ArticleDubaiUAEVisa'));
+const ArticleMEAApostille = React.lazy(() => import('./Articles/ArticleMEAApostille'));
+const ArticleAirportVsFFMC = React.lazy(() => import('./Articles/ArticleAirportVsFFMC'));
+const ArticleTCSOnForex = React.lazy(() => import('./Articles/ArticleTCSOnForex'));
+const ArticleJapanVisa = React.lazy(() => import('./Articles/ArticleJapanVisa'));
+const ArticleBestTimeFlights = React.lazy(() => import('./Articles/ArticleBestTimeFlights'));
+const ArticleEuropeMoneyGuide = React.lazy(() => import('./Articles/ArticleEuropeMoneyGuide'));
 
 const ArticleTemplate = () => {
     const { slug } = useParams();
@@ -59,11 +59,9 @@ const ArticleTemplate = () => {
             "name": "Meta Forex",
             "logo": {
                 "@type": "ImageObject",
-                "url": "https://metaforex.in/images/metaforex-logo.png"
+                "url": "https://metaforex.in/logo-icon.png"
             }
         },
-        "datePublished": "2026-03-12T08:00:00+08:00",
-        "dateModified": "2026-03-12T08:00:00+08:00",
         "mainEntityOfPage": {
             "@type": "WebPage",
             "@id": `https://metaforex.in/insights/${post.slug}`
@@ -117,7 +115,6 @@ const ArticleTemplate = () => {
             <SEO
                 title={`${post.title} | Meta Forex Insights`}
                 description={post.excerpt}
-                keywords={post.keywords}
                 url={`https://metaforex.in/insights/${post.slug}`}
                 schemaMarkup={schemas}
             />
@@ -159,7 +156,7 @@ const ArticleTemplate = () => {
                     </div>
                     
                     <div className="article-prose">
-                        {renderContent()}
+                        <React.Suspense fallback={<p>Loading article...</p>}>{renderContent()}</React.Suspense>
                     </div>
                 </motion.div>
             </div>

@@ -21,7 +21,7 @@ const ArticleGroupTours = () => {
             <p>By 8:00 PM, the tour bus drops you at this isolated hotel. You have zero access to public transport, local culture, or independent dining options, effectively trapping you in the hotel's expensive internal restaurant.</p>
 
             <h2>Dedicated Tour Managers vs Local Guides</h2>
-            <p>A major distinction is whether the tour provides a Dedicated Tour Manager who physically flies with you from Bangalore, stays in the same hotels, and manages your complete logistical safety bubble across international borders, or simply hands you off to fragmented "local guides" in each city who vanish at 5 PM. Meta Forex guarantees End-to-End Escorted handling for all major group departures.</p>
+            <p>A major distinction is whether the tour provides a Dedicated Tour Manager who physically flies with you from Bangalore, stays in the same hotels, and manages your complete logistical safety bubble across international borders, or simply hands you off to fragmented "local guides" in each city who vanish at 5 PM. Check whether a tour manager is included in the itinerary before booking.</p>
 
             <div className="article-cta-box">
                 <h3>Upgrade Your Vacation</h3>

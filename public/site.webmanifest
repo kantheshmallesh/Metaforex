@@ -1,5 +1,5 @@
 {
-  "name": "Meta Forex - RBI Authorized Currency Exchange",
+  "name": "Meta Forex - Currency Exchange in Bengaluru",
   "short_name": "Meta Forex",
   "icons": [
     {
@@ -9,8 +9,8 @@
       "purpose": "any maskable"
     }
   ],
-  "theme_color": "#000000",
-  "background_color": "#000000",
+  "theme_color": "#030816",
+  "background_color": "#030816",
   "display": "standalone",
   "start_url": "/"
 }

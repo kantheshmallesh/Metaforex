@@ -34,9 +34,8 @@ const BlogHub = () => {
     return (
         <div className="blog-hub-page">
             <SEO
-                title="Insights & Intelligence | Meta Forex Blog"
-                description="Stay ahead with exclusive intelligence on RBI LRS remittance limits, multi-currency forex cards, Schengen visa interview tips, and cheap international flights."
-                keywords="forex blog India, outward remittance guide, LRS limit 2024, US visa interview tips, forex card vs credit card, travel intelligence Bangalore"
+                title="Forex and Travel Guides | Meta Forex Blog"
+                description="Stay ahead with practical guides on RBI LRS remittance limits, multi-currency forex cards, Schengen visa interview tips, and cheap international flights."
                 url="https://metaforex.in/insights"
                 schemaMarkup={schemaMarkup}
             />

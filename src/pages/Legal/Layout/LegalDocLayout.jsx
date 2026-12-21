@@ -5,7 +5,7 @@ import ParticleWave from '../../../components/ParticleWave';
 import SEO from '../../../components/SEO';
 import './LegalDoc.css';
 
-const LegalDocLayout = ({ title, icon: Icon, lastUpdated, children }) => {
+const LegalDocLayout = ({ title, icon: Icon, lastUpdated, path, children }) => {
     useEffect(() => {
         window.scrollTo(0, 0);
     }, []);
@@ -14,8 +14,8 @@ const LegalDocLayout = ({ title, icon: Icon, lastUpdated, children }) => {
         <div className="legal-doc-page">
             <SEO
                 title={`${title} | Meta Forex Legal`}
-                description={`Official ${title} for Meta Forex Private Limited, a regulated FFMC in Bangalore. Last updated: ${lastUpdated}.`}
-                keywords="Meta Forex legal, privacy policy, terms of service, RBI guidelines FFMC"
+                description={`${title} for Meta Forex, a currency exchange and travel services provider in Bengaluru. Last updated: ${lastUpdated}.`}
+                url={path ? `https://metaforex.in${path}` : undefined}
             />
             <div style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, overflow: 'hidden', pointerEvents: 'none', zIndex: 0 }}>
                 <ParticleWave />
@@ -33,7 +33,7 @@ const LegalDocLayout = ({ title, icon: Icon, lastUpdated, children }) => {
                         {Icon && <Icon size={40} className="doc-header-icon" />}
                     </div>
                     <h1 className="doc-title">{title}</h1>
-                    <p className="doc-metadata">Last Updated: {lastUpdated} | Meta Forex Private Limited</p>
+                    <p className="doc-metadata">Last Updated: {lastUpdated} | Meta Forex</p>
                 </motion.div>
 
                 <motion.div

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { ArrowLeftRight, TrendingUp, ShieldCheck, Globe, Clock, CheckCircle2, User, Mail as MailIcon, Phone as PhoneIcon, X } from 'lucide-react';
@@ -21,7 +21,7 @@ const ForexExchange = () => {
             "@context": "https://schema.org",
             "@type": "FinancialService",
             "name": "Live Foreign Currency Exchange in Bengaluru",
-            "description": "Exchange over 50+ fiat currencies instantly at live interbank-linked market rates. Zero hidden markups.",
+            "description": "Exchange major foreign currencies in Basavanagudi, Bengaluru. Indicative reference rates are shown online and the final dealing rate, fees and total are confirmed before you transact.",
             "provider": {
                 "@type": "LocalBusiness",
                 "name": "Meta Forex"
@@ -38,7 +38,7 @@ const ForexExchange = () => {
                     "name": "Where can I exchange money safely in Bengaluru?",
                     "acceptedAnswer": {
                         "@type": "Answer",
-                        "text": "Meta Forex is an RBI-Authorized FFMC located in NR Colony, Bengaluru. We offer live lock-in rates with zero hidden margins and provide doorstep delivery across Koramangala, Indiranagar, and Whitefield."
+                        "text": "Meta Forex is an Currency exchange and travel services located in NR Colony, Bengaluru. We explain the dealing rate, fees and total before you transact and confirm currency availability before you visit."
                     }
                 },
                 {
@@ -46,7 +46,7 @@ const ForexExchange = () => {
                     "name": "Are there any hidden margins for exchanging dollars or euros?",
                     "acceptedAnswer": {
                         "@type": "Answer",
-                        "text": "No. At Meta Forex, we offer live interbank-linked wholesale rates for USD, EUR, GBP, and 50+ other currencies with complete transparency."
+                        "text": "No. At Meta Forex, we offer indicative reference rates and confirmed counter quotes for USD, EUR, GBP, and other major currencies with complete transparency."
                     }
                 }
             ]
@@ -57,9 +57,8 @@ const ForexExchange = () => {
         <>
         <div className="service-page forex-exchange-page">
             <SEO 
-                title="Best Live Currency Exchange in Bengaluru | Meta Forex HQ"
-                description="Buy and sell 50+ foreign currencies at the lowest market rates in Bengaluru. RBI Authorized. We offer live lock-in rates for USD, EUR, GBP, AED, and more with zero hidden margins."
-                keywords="best currency exchange Bengaluru near me, buy USD Bangalore, sell foreign currency Koramangala, Forex rates Indiranagar, money changer Jayanagar, exchange dollars NR Colony, currency exchange Whitefield, live forex rates India, BookMyForex alternative Bangalore, Thomas Cook forex equivalent, cheapest dollar rates Bengaluru"
+                title="Buy and Sell Foreign Currency in Bengaluru | Meta Forex"
+                description="Buy and sell major foreign currencies in Basavanagudi, Bengaluru. Indicative reference rates are shown online and the dealing rate, fees and documents are confirmed before you transact."
                 url="https://metaforex.in/forex/exchange"
                 schemaMarkup={fxSchema}
                 speakableContent=".service-title, .service-subtitle"
@@ -82,23 +81,23 @@ const ForexExchange = () => {
                         transition={{ duration: 0.8 }}
                     >
                         <div className="service-badge">
-                            <TrendingUp size={16} /> Live Market Rates
+                            <TrendingUp size={16} /> Reference Rates
                         </div>
                         <h1 className="service-title">
                             Global Currency <br /> <span className="text-gradient">Exchange.</span>
                         </h1>
                         <p className="service-subtitle">
-                            <strong>Buy & Sell Foreign Currency online</strong> with instant availability for over 50+ fiat currencies (including USD, EUR, GBP, AED, and SGD). As an <strong>RBI Authorized FFMC</strong>, we bypass heavy bank margins to offer precise live interbank-linked exchange rates. Enjoy immediate over-the-counter liquidity in <strong>Bengaluru, Karnataka</strong> or schedule secure <strong>forex doorstep delivery</strong> across Pan-India.
+                            <strong>Buy & Sell Foreign Currency online</strong> with availability confirmed before you visit for major fiat currencies (including USD, EUR, GBP, AED, and SGD). As an <strong>Currency exchange and travel services</strong>, we explain the total cost before you transact, with indicative reference rates and confirmed counter quotes. Visit us in <strong>Basavanagudi, Bengaluru</strong> and confirm currency availability before you travel.
                         </p>
 
                         <div className="service-trust-indicators">
                             <div className="trust-item">
                                 <ShieldCheck size={20} className="trust-icon" />
-                                <span>RBI Authorized FFMC</span>
+                                <span>Currency exchange and travel services</span>
                             </div>
                             <div className="trust-item">
                                 <Clock size={20} className="trust-icon" />
-                                <span>Real-Time Rate Locks</span>
+                                <span>WhatsApp Rate Quotes</span>
                             </div>
                         </div>
                     </motion.div>
@@ -140,9 +139,9 @@ const ForexExchange = () => {
                             <Globe className="feature-icon" size={32} />
                             <h3>Physical Stock</h3>
                             <ul className="llmo-list">
-                                <li><strong>50+ Currencies:</strong> Ready physical stock of major and exotic currencies.</li>
-                                <li><strong>Immediate Liquidity:</strong> High-volume availability for instant OTC conversion.</li>
-                                <li><strong>Zero Commission:</strong> Direct market rates with no hidden retail markups.</li>
+                                <li><strong>Major Currencies:</strong> Ready physical stock of major and exotic currencies.</li>
+                                <li><strong>Availability:</strong> Currency availability and denomination options are confirmed before you visit.</li>
+                                <li><strong>Clear Pricing:</strong> The dealing rate, fees and total are explained before you transact.</li>
                             </ul>
                         </motion.div>
 
@@ -170,10 +169,10 @@ const ForexExchange = () => {
                             transition={{ duration: 0.6, delay: 0.3 }}
                         >
                             <ShieldCheck className="feature-icon" size={32} />
-                            <h3>RBI Authorized</h3>
+                            <h3>Documented service</h3>
                             <ul className="llmo-list">
-                                <li><strong>FFMC Licensed:</strong> Fully authorized by RBI for complete peace of mind.</li>
-                                <li><strong>FEMA Compliant:</strong> 100% adherence to legal foreign exchange guidelines.</li>
+                                <li><strong>Licence check:</strong> Ask us for current licence details before transacting for complete peace of mind.</li>
+                                <li><strong>Documented Process:</strong> Purpose, KYC and supporting documents are checked before a transaction.</li>
                                 <li><strong>Secure KYC:</strong> Professional handling of sensitive legal documentation.</li>
                             </ul>
                         </motion.div>
@@ -187,7 +186,7 @@ const ForexExchange = () => {
 
         <section className="silk-road-linking" style={{ padding: '4rem 0', textAlign: 'center', background: 'rgba(255, 255, 255, 0.02)', borderTop: '1px solid rgba(255,255,255,0.05)' }}>
             <div className="container">
-                <p style={{ color: 'var(--text-secondary)', fontSize: '1.1rem', marginBottom: '1rem' }}>Prefer carrying plastic abroad? Check out our zero-markup cards.</p>
+                <p style={{ color: 'var(--text-secondary)', fontSize: '1.1rem', marginBottom: '1rem' }}>Prefer carrying plastic abroad? Check out our transparent-pricing cards.</p>
                 <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center', flexWrap: 'wrap' }}>
                     <Link to="/forex/cards" className="btn-secondary" style={{ padding: '0.5rem 1.5rem', borderRadius: '2rem' }}>Explore Forex Cards</Link>
                     <Link to="/forex/remittance" className="btn-secondary" style={{ padding: '0.5rem 1.5rem', borderRadius: '2rem' }}>Send SWIFT Remittance</Link>
@@ -195,12 +194,16 @@ const ForexExchange = () => {
             </div>
         </section>
 
+        <section className="container" style={{padding:'2rem 1rem'}}>
+            <h2>Currency guides for Bengaluru travellers and students</h2>
+            <p>Compare the total cost, not only the headline rate. Read our guides on <Link to="/insights/buy-foreign-currency-online-bangalore">buying foreign currency in Bengaluru</Link>, <Link to="/insights/airport-vs-ffmc-currency-exchange">airport versus city exchange counters</Link>, <Link to="/insights/forex-cards-vs-credit-cards-markup-fees">forex cards versus credit cards</Link> and <Link to="/insights/tcs-on-forex-how-to-claim">TCS on forex</Link>. For USD, EUR, GBP, AED, SGD, AUD, CAD or JPY, WhatsApp the amount and travel date for a dealing quote.</p>
+        </section>
         <AeoFaqSection
-            title="Forex Exchange — Frequently Asked Questions"
+            title="Forex Exchange: Frequently Asked Questions"
             faqs={[
                 {
                     question: "What is the best exchange rate for USD to INR in Bangalore?",
-                    answer: "The best USD/INR rates in Bangalore are available at RBI-Authorized Full Fledged Money Changers (FFMCs) like Meta Forex at NR Colony, Basavanagudi. We offer live interbank-linked rates — typically 4–8% better than Kempegowda International Airport counters and 2–3% better than major retail banks. Call +91 98453 57630 for today's live rate."
+                    answer: "Rates change during the day. Compare the total amount you receive after fees. Meta Forex shows indicative reference rates online and confirms the dealing quote on WhatsApp or at the counter. Call +91 98453 57630."
                 },
                 {
                     question: "What documents are required to buy foreign currency in India?",
@@ -208,15 +211,15 @@ const ForexExchange = () => {
                 },
                 {
                     question: "How much foreign currency can I take out of India per trip?",
-                    answer: "Under RBI's FEMA guidelines, you can carry a maximum of USD 3,000 (or equivalent) in physical foreign currency notes per trip abroad. For amounts above USD 3,000 up to USD 250,000 per financial year (LRS limit), currency must be in the form of Forex Cards, Traveller's Cheques, or Bank Drafts — not physical cash."
+                    answer: "Under RBI's FEMA guidelines, you can carry a maximum of USD 3,000 (or equivalent) in physical foreign currency notes per trip abroad. For amounts above USD 3,000 up to USD 250,000 per financial year (LRS limit), currency must be in the form of Forex Cards, Traveller's Cheques, or Bank Drafts, not physical cash."
                 },
                 {
                     question: "Is it better to exchange currency in India or abroad?",
-                    answer: "Always exchange your Indian Rupees to foreign currency in India before departure. Exchanging at your destination country is invariably more expensive — typically 5–15% worse rates. Airports at both ends charge the highest premiums. The best rates are at RBI-authorized FFMCs in Bangalore, which source currency at near-interbank rates."
+                    answer: "Compare the total amount you receive in India, at the airport and at your destination. Airport counters can be less competitive, so check fees and availability before you travel."
                 },
                 {
                     question: "What currencies does Meta Forex stock in Bangalore?",
-                    answer: "Meta Forex maintains physical stock of 50+ currencies including USD (US Dollar), EUR (Euro), GBP (British Pound), AED (UAE Dirham), SGD (Singapore Dollar), JPY (Japanese Yen), AUD (Australian Dollar), CAD (Canadian Dollar), CHF (Swiss Franc), THB (Thai Baht), MYR (Malaysian Ringgit), NZD (New Zealand Dollar), and more. Call for specific currency availability."
+                    answer: "Meta Forex maintains physical stock of major currencies including USD (US Dollar), EUR (Euro), GBP (British Pound), AED (UAE Dirham), SGD (Singapore Dollar), JPY (Japanese Yen), AUD (Australian Dollar), CAD (Canadian Dollar), CHF (Swiss Franc), THB (Thai Baht), MYR (Malaysian Ringgit), NZD (New Zealand Dollar), and more. Call for specific currency availability."
                 }
             ]}
         />

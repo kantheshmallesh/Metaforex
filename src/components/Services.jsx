@@ -1,5 +1,5 @@
 import React, { useRef } from 'react';
-import { motion, useScroll, useTransform } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { RefreshCcw, CreditCard, Plane, Map, FileCheck, BookOpen, Key, ArrowRight, ShieldCheck } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import './Services.css';
@@ -7,25 +7,25 @@ import './Services.css';
 const services = [
     {
         title: 'Global Currency Exchange',
-        description: 'RBI-Authorized OTC conversion for 50+ fiat currencies (USD, EUR, GBP, AED, SGD) at live interbank-linked rates. Zero hidden commission. Physical stock of $100,000 equivalent maintained daily.',
+        description: 'Documented service OTC conversion for major fiat currencies (USD, EUR, GBP, AED, SGD) at indicative reference rates and counter quotes. Fees explained before you transact. Availability is confirmed before you visit.',
         icon: RefreshCcw,
         path: '/forex/exchange'
     },
     {
         title: 'Multi-Currency Forex Cards',
-        description: 'Load up to 15 currencies on a single reloadable card. 0% cross-currency markup — saving 3.5–5% vs standard bank credit cards. Accepted globally including USA, UK, Europe, and UAE.',
+        description: 'Load multiple currencies on a single reloadable card, subject to card terms. Card fees and load rates are explained before you load. Accepted globally including USA, UK, Europe, and UAE.',
         icon: CreditCard,
         path: '/forex/cards'
     },
     {
         title: 'Air Ticketing & Tours',
-        description: 'IATA-compliant flight bookings from 250+ global airlines at corporate B2B rates. Bespoke international tour packages to Europe, Dubai, Maldives, and Southeast Asia.',
+        description: 'Flight bookings from major global airlines. Compare total fare and conditions. Tour enquiries for Europe, Dubai, Maldives, and Southeast Asia.',
         icon: Plane,
         path: '/travel/air-ticketing'
     },
     {
         title: 'Comprehensive Travel Insurance',
-        description: 'Zero-deductible international travel insurance with up to $500,000 emergency medical cover. Cashless direct billing at 10,000+ hospitals globally. Covers trip cancellations and lost baggage.',
+        description: 'International travel insurance options with emergency medical cover, cashless hospital network options and trip cancellation or baggage cover, subject to policy terms and deductible.',
         icon: ShieldCheck,
         path: '/travel/insurance'
     }
@@ -33,10 +33,6 @@ const services = [
 
 const Services = () => {
     const containerRef = useRef(null);
-    const { scrollYProgress } = useScroll({
-        target: containerRef,
-        offset: ["0.2 1", "1 1"]
-    });
 
     const handleMouseMove = (e) => {
         const cards = document.querySelectorAll('.service-card');
@@ -67,7 +63,6 @@ const Services = () => {
                 <div className="services-grid">
                     {services.map((service, index) => {
                         const Icon = service.icon;
-                        const isEven = index % 2 === 0;
                         return (
                             <motion.div
                                 key={index}

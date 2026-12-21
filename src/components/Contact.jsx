@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { MapPin, Phone, Mail, Send, Instagram, Linkedin } from 'lucide-react';
+import { MapPin, Phone, Mail, Send, Instagram } from 'lucide-react';
 import './Contact.css';
 
 const Contact = () => {
@@ -32,8 +32,8 @@ const Contact = () => {
                 })
             });
 
-            const result = await response.json();
-            if (result.success) {
+            const result = await response.json().catch(() => ({}));
+            if (response.ok && result.success) {
                 setButtonState('sent');
                 // Clear form
                 setFullName('');
@@ -43,12 +43,12 @@ const Contact = () => {
             } else {
                 console.error("Web3Forms Error:", result);
                 setButtonState('default');
-                alert("Failed to send message. Please try again.");
+                alert("Failed to send message. Please WhatsApp +91 98453 57630 or try again. Your message is still on this form.");
             }
         } catch (error) {
             console.error("Network Error:", error);
             setButtonState('default');
-            alert("Network error. Please try again.");
+            alert("Network error. Please WhatsApp +91 98453 57630 or try again. Your message is still on this form.");
         }
 
         // Reset button after 4 seconds
@@ -70,8 +70,7 @@ const Contact = () => {
                         <span className="services-subtitle">Get in Touch</span>
                         <h2 className="contact-title">Let's Talk Global.</h2>
                         <p className="contact-desc">
-                            Have questions about live LRS exchange rates, corporate telegraphic transfers, or Schengen visa processing?
-                            Reach out to Meta Forex, Bangalore's premier RBI-Authorized currency exchange provider.
+                            Have questions about currency exchange, outward remittance, forex cards or visa processing? Reach out to Meta Forex in Basavanagudi, Bengaluru. Confirm the dealing rate, fees and documents before you transact.
                         </p>
                     </div>
 
@@ -80,7 +79,7 @@ const Contact = () => {
                             <div className="method-icon"><MapPin size={24} /></div>
                             <div className="method-text">
                                 <span className="method-label">Headquarters</span>
-                                <a href="https://maps.app.goo.gl/GRDiC7ambtFyxN3P9" target="_blank" rel="noopener noreferrer" className="method-value" style={{ lineHeight: '1.4', textDecoration: 'none', transition: 'color 0.2s', cursor: 'pointer' }} onMouseOver={(e) => e.target.style.color = 'var(--accent)'} onMouseOut={(e) => e.target.style.color = 'var(--text-primary)'}>
+                                <a href="https://www.google.com/maps/search/?api=1&query=Meta+Forex+15%2F1+2nd+Main+Road+N.R.+Colony+Basavanagudi+Bengaluru+560004" target="_blank" rel="noopener noreferrer" aria-label="Open Meta Forex address in Google Maps" className="method-value" style={{ lineHeight: '1.4', textDecoration: 'none', transition: 'color 0.2s', cursor: 'pointer' }} onMouseOver={(e) => e.target.style.color = 'var(--accent)'} onMouseOut={(e) => e.target.style.color = 'var(--text-primary)'}>
                                     #15/1, 2nd main road, 7th cross,<br />N.R Colony, Bengaluru - 560004
                                 </a>
                             </div>
@@ -108,9 +107,6 @@ const Contact = () => {
                                         <a href="https://www.instagram.com/metaforexindia" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--accent)', transition: 'color 0.2s', padding: '0.25rem' }} onMouseOver={(e) => e.target.style.color = '#fff'} onMouseOut={(e) => e.target.style.color = 'var(--accent)'} aria-label="Visit Meta Forex Instagram" title="Meta Forex Instagram">
                                             <Instagram size={20} />
                                         </a>
-                                        <a href="https://www.linkedin.com/company/meta-forex/" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--accent)', transition: 'color 0.2s', padding: '0.25rem' }} onMouseOver={(e) => e.target.style.color = '#fff'} onMouseOut={(e) => e.target.style.color = 'var(--accent)'} aria-label="Visit Meta Forex LinkedIn" title="Meta Forex LinkedIn">
-                                            <Linkedin size={20} />
-                                        </a>
                                     </div>
                                 </div>
                             </div>
@@ -126,10 +122,10 @@ const Contact = () => {
                     transition={{ duration: 0.7, delay: 0.2 }}
                 >
                     <form className="contact-form" onSubmit={handleSubmit}>
-                        <input type="checkbox" name="botcheck" className="hidden" style={{ display: 'none' }} />
+                        <input aria-label="Botcheck" type="checkbox" name="botcheck" className="hidden" style={{ display: 'none' }} />
                         <div className="form-group">
                             <label className="form-label">Full Name</label>
-                            <input
+                            <input aria-label="Full name"
                                 name="name"
                                 type="text"
                                 className="form-input"
@@ -141,7 +137,7 @@ const Contact = () => {
                         </div>
                         <div className="form-group">
                             <label className="form-label">Email Address</label>
-                            <input
+                            <input aria-label="Email address"
                                 name="email"
                                 type="email"
                                 className="form-input"
@@ -153,11 +149,11 @@ const Contact = () => {
                         </div>
                         <div className="form-group full-width">
                             <label className="form-label">Phone Number</label>
-                            <input
+                            <input aria-label="Phone number"
                                 name="phone"
                                 type="tel"
                                 className="form-input"
-                                placeholder="+91 90000 00000"
+                                placeholder="+91 90000 00000" pattern="[+0-9][0-9\s-]{9,14}" title="Enter a valid phone number with at least 10 digits"
                                 value={phoneNumber}
                                 onChange={(e) => setPhoneNumber(e.target.value)}
                                 required
@@ -165,7 +161,7 @@ const Contact = () => {
                         </div>
                         <div className="form-group full-width">
                             <label className="form-label">How can we help?</label>
-                            <textarea
+                            <textarea aria-label="How can we help"
                                 name="message"
                                 className="form-textarea"
                                 placeholder="I am looking for foreign currency exchange rates for..."

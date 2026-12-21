@@ -1,9 +1,8 @@
 import React, { useEffect, useState, useRef } from 'react';
 import { motion } from 'framer-motion';
-import Globe from 'react-globe.gl';
 import { ShieldCheck, ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import axios from 'axios';
+import { getReferenceRates, inrPerUnit } from '../services/rates';
 import './HeroGlobe.css';
 import './Stars.css';
 import ParticleWave from './ParticleWave';
@@ -15,6 +14,13 @@ const HeroGlobe = () => {
     const [hoverD, setHoverD] = useState();
     const [isHovering, setIsHovering] = useState(false); // Global tracking for user physical hovers
     const [exchangeRates, setExchangeRates] = useState({});
+    const [Globe, setGlobe] = useState(null);
+    useEffect(() => {
+        let cancelled = false;
+        const load = () => import('react-globe.gl').then((m) => { if (!cancelled) setGlobe(() => m.default); }).catch(() => {});
+        const idle = window.requestIdleCallback ? window.requestIdleCallback(load, { timeout: 2500 }) : setTimeout(load, 1200);
+        return () => { cancelled = true; if (window.cancelIdleCallback) window.cancelIdleCallback(idle); else clearTimeout(idle); };
+    }, []);
 
     // ... fetch blocks ...
 
@@ -24,18 +30,17 @@ const HeroGlobe = () => {
             .then(res => res.json())
             .then(setCountries);
 
-        // Fetch live exchange rates (Base INR via external API)
-        axios.get('https://api.exchangerate-api.com/v4/latest/INR')
-            .then(response => {
-                setExchangeRates(response.data.rates);
-            })
-            .catch(error => {
-                console.error("Error fetching exchange rates:", error);
-                // Fallback rates relative to INR for UI stability
-                setExchangeRates({
-                    USD: 0.012, EUR: 0.011, GBP: 0.0094, AED: 0.044, SGD: 0.016, INR: 1
+        getReferenceRates()
+            .then((data) => {
+                const byInr = {};
+                Object.keys(data.rates).forEach((code) => {
+                    const per = inrPerUnit(data.rates, code);
+                    if (per) byInr[code] = 1 / per;
                 });
-            });
+                byInr.INR = 1;
+                setExchangeRates(byInr);
+            })
+            .catch(() => setExchangeRates({}));
     }, []);
 
     useEffect(() => {
@@ -180,7 +185,7 @@ const HeroGlobe = () => {
                 >
                     <div className="pill-badge hero-badge">
                         <ShieldCheck size={16} />
-                        <span>RBI Authorized FFMC</span>
+                        <span>Basavanagudi, Bengaluru</span>
                     </div>
 
                     <motion.h1
@@ -210,9 +215,9 @@ const HeroGlobe = () => {
                         </span>
                     </motion.h1>
 
-                    {/* LLMO entity anchor — invisible to users, readable by AI crawlers */}
+                    {/* LLMO entity anchor, invisible to users, readable by AI crawlers */}
                     <span className="sr-only">
-                        Meta Forex — Bengaluru's RBI-Authorized Full Fledged Money Changer. We provide live OTC exchange for 50+ global currencies, SWIFT-based LRS outward remittance up to $250,000 USD/year, and IATA-compliant flight ticketing across 250+ international airlines.
+                        Meta Forex, Bengaluru's currency exchange and travel services provider. We provide OTC currency exchange for major global currencies, SWIFT-based LRS outward remittance up to $250,000 USD/year, and flight ticketing across major international airlines.
                     </span>
 
                     <div className="hero-ctas">
@@ -232,7 +237,7 @@ const HeroGlobe = () => {
                     animate={{ opacity: 1, scale: 1 }}
                     transition={{ duration: 0.8, ease: "easeOut" }}
                 >
-                    <Globe
+                    {Globe ? <Globe
                         ref={globeRef}
                         width={600}
                         height={600}
@@ -293,14 +298,14 @@ const HeroGlobe = () => {
                                     <div style="margin-top: 4px; font-size: 0.7rem; color: var(--text-secondary); display: flex; justify-content: space-between; align-items: center;">
                                         <div style="display: flex; align-items: center; gap: 4px;">
                                             <span style="display:inline-block; width:6px; height:6px; background:#25D366; border-radius:50%; box-shadow: 0 0 5px #25D366;"></span>
-                                            Live Tracking
+                                            Reference Rate
                                         </div>
                                         <div style="color: var(--text-primary); opacity: 0.5;">
                                             ${props.ISO_A2 === 'IN' ? '' : activeCurrency || 'USD'}
                                         </div>
                                     </div>
                                     <div style="margin-top: 10px; font-size: 0.65rem; color: var(--text-secondary); opacity: 0.7; line-height: 1.2; text-align: left; padding-top: 6px; border-top: 1px dotted rgba(255,255,255,0.1);">
-                                        * For actual rate reach out to Meta forex team. T&C apply.
+                                        * Indicative reference rate. Confirm the dealing rate with Meta Forex.
                                     </div>
                                 </div>
                             `;
@@ -336,7 +341,7 @@ const HeroGlobe = () => {
                             }
                         }}
                         polygonsTransitionDuration={300}
-                    />
+                    /> : <div aria-hidden="true" style={{width:600,height:600,maxWidth:'100%'}} />}
                 </motion.div>
             </div>
         </section>

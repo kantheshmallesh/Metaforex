@@ -1,7 +1,7 @@
 import React from 'react';
 import { Helmet } from 'react-helmet-async';
 
-// Meta Forex Organization entity — used in every page's JSON-LD
+// Meta Forex Organization entity, used in every page JSON-LD
 const ORGANIZATION_SCHEMA = {
     "@context": "https://schema.org",
     "@type": ["Organization", "FinancialService", "LocalBusiness"],
@@ -17,16 +17,14 @@ const ORGANIZATION_SCHEMA = {
         "height": 192
     },
     "image": "https://metaforex.in/meta-forex-social-share.jpg",
-    "description": "RBI-Authorized Full Fledged Money Changer (FFMC) in Bengaluru. Premium Foreign Currency Exchange (50+ currencies), Zero-Markup Multi-Currency Forex Cards, LRS Outward Remittance, Air Ticketing, and Visa Assistance.",
-    "telephone": ["+919845357630", "+918073574251", "+918035912707"],
-    "email": "exchange@metaforex.in",
-    "priceRange": "$$",
+    "description": "Currency exchange and travel services provider in Basavanagudi, Bengaluru. Foreign currency exchange, multi-currency forex cards, outward remittance, air ticketing and visa assistance. Reference rates are indicative only.",
+    "telephone": ["+919845357630", "+918035912707"],
+    "email": "Exchange@metaforex.in",
     "currenciesAccepted": "INR",
-    "paymentAccepted": "Cash, NEFT, RTGS, UPI",
     "address": {
         "@type": "PostalAddress",
         "streetAddress": "#15/1, 2nd Main Road, 7th Cross, N.R Colony",
-        "addressLocality": "Basavanagudi",
+        "addressLocality": "Bengaluru",
         "addressRegion": "Karnataka",
         "postalCode": "560004",
         "addressCountry": "IN"
@@ -41,7 +39,13 @@ const ORGANIZATION_SCHEMA = {
             "@type": "OpeningHoursSpecification",
             "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
             "opens": "09:30",
-            "closes": "18:30"
+            "closes": "19:30"
+        },
+        {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": ["Sunday"],
+            "opens": "10:30",
+            "closes": "14:00"
         }
     ],
     "areaServed": [
@@ -68,34 +72,15 @@ const ORGANIZATION_SCHEMA = {
             { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Certificate Attestation", "url": "https://metaforex.in/travel/attestation" } }
         ]
     },
-    "aggregateRating": {
-        "@type": "AggregateRating",
-        "ratingValue": "4.9",
-        "reviewCount": "184",
-        "bestRating": "5",
-        "worstRating": "1"
-    },
-    "sameAs": [
-        "https://www.instagram.com/metaforex",
-        "https://www.linkedin.com/company/metaforex",
-        "https://g.co/kgs/metaforex"
-    ],
-    "founder": [
-        {
-            "@type": "Person",
-            "name": "Kanthesh",
-            "jobTitle": "Founder & Director",
-            "worksFor": { "@id": "https://metaforex.in/#organization" }
-        }
-    ]
+    "sameAs": ["https://www.instagram.com/metaforexindia"]
 };
 
-const SEO = ({ title, description, name, type, url, keywords, image, schemaMarkup, speakableContent }) => {
+const SEO = ({ title, description, name, type, url, image, schemaMarkup, speakableContent }) => {
     const defaultMetaImage = "https://metaforex.in/meta-forex-social-share.jpg";
     const graphImage = image || defaultMetaImage;
     const pageUrl = url || 'https://metaforex.in';
 
-    // WebPage schema — tells AI engines exactly what this page is about
+    // WebPage schema, tells AI engines exactly what this page is about
     const webPageSchema = {
         "@context": "https://schema.org",
         "@type": "WebPage",
@@ -106,8 +91,7 @@ const SEO = ({ title, description, name, type, url, keywords, image, schemaMarku
         "isPartOf": { "@id": "https://metaforex.in/#website" },
         "about": { "@id": "https://metaforex.in/#organization" },
         "inLanguage": "en-IN",
-        "dateModified": new Date().toISOString().split('T')[0],
-        // Speakable schema — marks text for Google Assistant / voice search
+        // Speakable schema, marks text for Google Assistant / voice search
         ...(speakableContent ? {
             "speakable": {
                 "@type": "SpeakableSpecification",
@@ -130,13 +114,15 @@ const SEO = ({ title, description, name, type, url, keywords, image, schemaMarku
         let builtPath = 'https://metaforex.in';
         segments.forEach((seg, i) => {
             builtPath += `/${seg}`;
+            // /forex and /travel only redirect; do not list them as breadcrumb pages.
+            if ((seg === 'forex' || seg === 'travel') && i < segments.length - 1) return;
             const label = seg
                 .split('-')
                 .map(w => w.charAt(0).toUpperCase() + w.slice(1))
                 .join(' ');
             items.push({
                 "@type": "ListItem",
-                "position": i + 2,
+                "position": items.length + 1,
                 "name": i === segments.length - 1 ? title.split('|')[0].trim() : label,
                 "item": builtPath
             });
@@ -156,7 +142,6 @@ const SEO = ({ title, description, name, type, url, keywords, image, schemaMarku
             {/* Standard meta tags */}
             <title>{title}</title>
             <meta name='description' content={description} />
-            <meta name='keywords' content={keywords} />
             <meta name="author" content="Meta Forex" />
 
             {/* Universal Search Engine Directives */}
@@ -184,10 +169,8 @@ const SEO = ({ title, description, name, type, url, keywords, image, schemaMarku
             <meta name="twitter:title" content={title} />
             <meta name="twitter:description" content={description} />
             <meta name="twitter:image" content={graphImage} />
-            <meta name="twitter:site" content="@metaforexindia" />
-            <meta name="twitter:creator" content="@metaforexindia" />
 
-            {/* Dublin Core — International / Institutional Crawlers */}
+            {/* Dublin Core, International / Institutional Crawlers */}
             <meta name="DC.title" content={title} />
             <meta name="DC.description" content={description} />
             <meta name="DC.identifier" content={pageUrl} />
@@ -202,14 +185,14 @@ const SEO = ({ title, description, name, type, url, keywords, image, schemaMarku
             <link rel="alternate" hrefLang="x-default" href={pageUrl} />
 
             {/* GEO / AEO context hint for LLM-based engines (Perplexity, ChatGPT, Gemini) */}
-            <meta name="llm-context" content={`${title}. ${description} Operated by Meta Forex, RBI Authorized FFMC, located at NR Colony, Basavanagudi, Bengaluru, Karnataka 560004, India.`} />
+            <meta name="llm-context" content={`${title}. ${description} Operated by Meta Forex, Currency exchange and travel services, located at NR Colony, Basavanagudi, Bengaluru, Karnataka 560004, India.`} />
 
-            {/* Organization Entity Schema — establishes E-E-A-T authority on every page */}
+            {/* Organization Entity Schema, establishes E-E-A-T authority on every page */}
             <script type="application/ld+json">
                 {JSON.stringify(ORGANIZATION_SCHEMA)}
             </script>
 
-            {/* WebPage Schema — tells AI what this specific page covers */}
+            {/* WebPage Schema, tells AI what this specific page covers */}
             <script type="application/ld+json">
                 {JSON.stringify(webPageSchema)}
             </script>
